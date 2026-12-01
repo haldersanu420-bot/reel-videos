@@ -7,4 +7,6 @@ Hosting + render toolkit for the Bengali YouTube Shorts agents.
 - `videos/` — finished MP4s. Public raw link for YouTube upload:
   `https://raw.githubusercontent.com/haldersanu420-bot/reel-videos/main/videos/<file>.mp4`
 - `tools/tts.py "<text>" out.mp3 [bn-IN-BashkarNeural|bn-IN-TanishaaNeural]` — free Microsoft Bengali voice (needs speech.platform.bing.com allowed).
+- `tools/gen_image.py "<English scene prompt>" out.png [seed]` — free AI scene image (Pollinations), watermark cropped, 1080x1920. Use the same seed range within one reel for a consistent look. Falls back: draw SVG.
+- `music/` — royalty-free tracks from YouTube Audio Library (owner supplied). Pick by mood; set "music": "../music/<file>" (path relative to project.json) or copy next to it.
 - No emoji in on-screen text (no emoji font).
