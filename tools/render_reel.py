@@ -69,6 +69,26 @@ def main(proj_path, out_path):
     weights = [max(len(s.get("text", "")), 8) for s in scenes]
     lens = [total * w / sum(weights) for w in weights]
 
+    # Word timings written by tools/tts.py (voice.mp3.words.json) -> exact scene cuts + word-by-word subtitles
+    words = []
+    wpath = voice + ".words.json" if voice else None
+    if wpath and os.path.exists(wpath):
+        try:
+            words = [w for w in json.load(open(wpath, encoding="utf-8")) if str(w.get("text", "")).strip()]
+        except Exception:
+            words = []
+    if words:
+        counts = [max(len(s.get("text", "").split()), 1) for s in scenes]
+        tot = sum(counts)
+        cuts, acc = [0.0], 0
+        for c in counts[:-1]:
+            acc += c
+            k = min(int(round(acc / tot * len(words))), len(words) - 1)
+            cuts.append(words[k]["start"])
+        cuts.append(total)
+        new = [max(cuts[i + 1] - cuts[i], 0.5) for i in range(len(scenes))]
+        lens = [x * total / sum(new) for x in new]
+
     # 1) per-scene Ken Burns clips
     clips = []
     for i, (s, d) in enumerate(zip(scenes, lens)):
@@ -92,13 +112,37 @@ def main(proj_path, out_path):
            "[V4+ Styles]",
            "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
            "Style: Sub,Hind Siliguri,82,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,3,2,70,70,430,1",
+           "Style: SubK,Hind Siliguri,84,&H0000E5FF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,3,2,70,70,430,1",
            "Style: Hook,Hind Siliguri,104,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,3,16,0,8,60,60,260,1",
            "Style: Cta,Hind Siliguri,86,&H00FFFFFF,&H00FFFFFF,&H00000000,&H961E1EDC,-1,0,0,0,100,100,0,0,3,18,0,5,80,80,0,1",
            "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
     if p.get("hook_text"):
         ass.append(f"Dialogue: 1,{ts(0)},{ts(3.0)},Hook,,0,0,0,,{{\\fad(0,250)}}{esc(p['hook_text'])}")
     t = 0.0
-    for s, d in zip(scenes, lens):
+    if words:
+        # 2-4 word lines; the word being spoken turns yellow (karaoke)
+        lines, cur = [], []
+        for i, w in enumerate(words):
+            cur.append(w)
+            gap = words[i + 1]["start"] - w["end"] if i + 1 < len(words) else 9
+            if len(cur) >= 4 or gap > 0.35 or (len(cur) >= 3 and len("".join(x["text"] for x in cur)) > 16):
+                lines.append(cur); cur = []
+        if cur:
+            lines.append(cur)
+        for j, ln in enumerate(lines):
+            st = ln[0]["start"]
+            en = lines[j + 1][0]["start"] if j + 1 < len(lines) else min(ln[-1]["end"] + 0.6, total)
+            parts, prev = [], st
+            for k, w in enumerate(ln):
+                nxt = ln[k + 1]["start"] if k + 1 < len(ln) else en
+                lead = max(int(round((w["start"] - prev) * 100)), 0)
+                dur = max(int(round((nxt - w["start"]) * 100)), 1)
+                if lead:
+                    parts.append(f"{{\\k{lead}}}")
+                parts.append(f"{{\\k{dur}}}{esc(w['text'])} ")
+                prev = nxt
+            ass.append(f"Dialogue: 0,{ts(st)},{ts(en)},SubK,,0,0,0,,{{\\fscx92\\fscy92\\t(0,100,\\fscx100\\fscy100)}}{''.join(parts).strip()}")
+    for s, d in ([] if words else zip(scenes, lens)):
         parts = chunks(s.get("text", ""))
         if parts:
             pw = [max(len(x), 4) for x in parts]
