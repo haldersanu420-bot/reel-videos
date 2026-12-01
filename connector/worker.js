@@ -3,7 +3,7 @@
 //   GEMINI_API_KEY  (Secret)  your Google AI Studio API key
 //   PATH_SECRET     (Secret)  a long random word; the connector URL is /mcp/<PATH_SECRET>
 //   IMAGES          (KV namespace binding) stores generated images for 2 days
-// Optional plain variables: TEXT_MODEL (default gemini-2.5-flash), IMAGE_MODEL (default gemini-2.5-flash-image)
+// Optional plain variables: TEXT_MODEL (default gemini-3.8-flash), IMAGE_MODEL (default gemini-2.5-flash-image)
 
 const TOOLS = [
   {
@@ -51,7 +51,7 @@ async function gemini(env, model, body) {
 
 async function callTool(env, origin, name, args) {
   if (name === "gemini_generate_text") {
-    const data = await gemini(env, args.model || env.TEXT_MODEL || "gemini-2.5-flash", {
+    const data = await gemini(env, args.model || env.TEXT_MODEL || "gemini-3.8-flash", {
       contents: [{ role: "user", parts: [{ text: String(args.prompt || "") }] }],
     });
     const parts = data?.candidates?.[0]?.content?.parts || [];
