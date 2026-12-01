@@ -1,7 +1,7 @@
 {
   // Cloudflare Workers config for the Gemini MCP connector.
   // "name" must match the Worker's name in the Cloudflare dashboard.
-  "name": "gemini-reel",
+  "name": "reel-videos",
   "main": "connector/worker.js",
   "compatibility_date": "2026-11-01",
   "keep_vars": true,
