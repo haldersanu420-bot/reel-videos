@@ -1,0 +1,809 @@
+#!/usr/bin/env python3
+"""Flat 2D cartoon "story-lesson" reel renderer — 100% free (Python + rsvg-convert + ffmpeg + edge-tts).
+
+Usage:  python3 tools/cartoon_reel.py cartoon.json videos/<date>-<slug>.mp4 [--frames 0,50,120 sheet.png]
+
+The owner's chosen house style (2 Dec 2026): bold outlined flat vector characters in a warm Bengali
+home, character name tags, dialogue bubbles with red key words, big headline at the top,
+word-by-word yellow captions, lip-synced mouths, pop-in props, slow camera push-in.
+Our own original characters only (never copy another channel's mascots).
+
+See examples/cartoon_project.json for a full example and references/cartoon-style.md for the spec.
+"""
+import hashlib, json, math, os, re, subprocess, sys, shutil, asyncio, ssl
+from multiprocessing import Pool
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+W, H, FPS, SR = 1080, 1920, 24, 24000
+FLOOR = 1300
+OL, SW = "#2B2B2B", 8
+CACHE = "/tmp/cartoon_tts_cache"
+
+# ------------------------------------------------------------------ fonts
+def install_fonts():
+    d = os.path.expanduser("~/.fonts"); os.makedirs(d, exist_ok=True)
+    changed = False
+    for f in os.listdir(os.path.join(ROOT, "fonts")):
+        if f.endswith(".ttf") and not os.path.exists(os.path.join(d, f)):
+            shutil.copy(os.path.join(ROOT, "fonts", f), d); changed = True
+    if changed:
+        subprocess.run(["fc-cache", "-f"], capture_output=True)
+
+# ------------------------------------------------------------------ TTS
+def _tts(text, voice, rate, pitch, out):
+    ca = "/root/.ccr/ca-bundle.crt"
+    if os.path.exists(ca):
+        orig = ssl.create_default_context
+        def ctx(*a, **k):
+            c = orig(*a, **k); c.load_verify_locations(ca); return c
+        ssl.create_default_context = ctx
+    import edge_tts
+    async def go():
+        words = []
+        com = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary")
+        with open(out, "wb") as f:
+            async for ch in com.stream():
+                if ch["type"] == "audio":
+                    f.write(ch["data"])
+                elif ch["type"] == "WordBoundary":
+                    s = ch["offset"] / 1e7
+                    words.append({"start": s, "end": s + ch["duration"] / 1e7, "text": ch["text"]})
+        json.dump(words, open(out + ".json", "w"), ensure_ascii=False)
+    for attempt in range(3):
+        try:
+            asyncio.run(go()); return
+        except Exception as e:  # network hiccup
+            err = e
+    raise SystemExit(f"TTS failed: {err}")
+
+def pcm(path):
+    raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"])
+    return np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+
+def sentence_split(text):
+    return [s.strip() for s in re.split(r"(?<=[।!?])\s+", text.strip()) if s.strip()]
+
+def build_audio(spec):
+    """Returns (audio float32 array, scene_ranges, sentences) with global timings."""
+    os.makedirs(CACHE, exist_ok=True)
+    cast = spec["cast"]
+    rate = spec.get("rate", "+12%")
+    gap_s, gap_l, gap_sc = 0.16, 0.28, 0.32
+    pieces, t = [], 0.25
+    pieces.append(np.zeros(int(SR * t), np.float32))
+    scenes, sents = [], []
+    for si, sc in enumerate(spec["scenes"]):
+        s_start = t
+        for li, ln in enumerate(sc.get("lines", [])):
+            who = ln.get("who", "narrator")
+            v = cast.get(who, {})
+            voice = v.get("voice", spec.get("voice", "bn-IN-BashkarNeural"))
+            pitch = v.get("pitch", "+0Hz")
+            for s in sentence_split(ln["text"]):
+                key = hashlib.md5(f"{s}|{voice}|{rate}|{pitch}".encode()).hexdigest()
+                f = os.path.join(CACHE, key + ".mp3")
+                if not os.path.exists(f + ".json"):
+                    _tts(s, voice, rate, pitch, f)
+                words = json.load(open(f + ".json"))
+                a = pcm(f)
+                if words:
+                    a0 = max(0, int((words[0]["start"] - 0.05) * SR))
+                    a1 = min(len(a), int((words[-1]["end"] + 0.14) * SR))
+                    off = words[0]["start"] - 0.05
+                else:
+                    a0, a1, off = 0, len(a), 0
+                clip = a[a0:a1]
+                toks = s.split()
+                disp = toks if len(toks) == len(words) else [w["text"] for w in words]
+                if disp and len(toks) != len(words):
+                    disp[-1] += s[-1] if s[-1] in "।!?" else ""
+                ws = [{"s": t + w["start"] - off, "e": t + w["end"] - off, "t": d} for w, d in zip(words, disp)]
+                sents.append({"who": who, "scene": si, "line": li, "s": t, "e": t + len(clip) / SR, "words": ws})
+                pieces.append(clip)
+                t += len(clip) / SR
+                pieces.append(np.zeros(int(SR * gap_s), np.float32)); t += gap_s
+            pieces.append(np.zeros(int(SR * (gap_l - gap_s)), np.float32)); t += gap_l - gap_s
+        hold = float(sc.get("hold", 0))
+        if hold:
+            pieces.append(np.zeros(int(SR * hold), np.float32)); t += hold
+        pieces.append(np.zeros(int(SR * gap_sc), np.float32)); t += gap_sc
+        scenes.append((s_start if si else 0.0, t))
+    pieces.append(np.zeros(int(SR * 0.5), np.float32)); t += 0.5
+    scenes[-1] = (scenes[-1][0], t)
+    return np.concatenate(pieces), scenes, sents
+
+# ------------------------------------------------------------------ helpers
+def esc(s):
+    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+def clamp(x, a=0.0, b=1.0):
+    return max(a, min(b, x))
+
+def ease_out(x):
+    x = clamp(x); return 1 - (1 - x) ** 3
+
+def ease_io(x):
+    x = clamp(x); return x * x * (3 - 2 * x)
+
+def back(x):
+    x = clamp(x); c1, c3 = 1.70158, 2.70158
+    return 1 + c3 * (x - 1) ** 3 + c1 * (x - 1) ** 2
+
+def txt(x, y, s, size, fill="#fff", stroke=OL, sw=12, anchor="middle", font="Hind Siliguri", extra=""):
+    st = f' stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round" paint-order="stroke"' if stroke else ""
+    return (f'<text xml:space="preserve" x="{x:.1f}" y="{y:.1f}" font-family="{font}" font-weight="700" font-size="{size}" '
+            f'fill="{fill}" text-anchor="{anchor}"{st} {extra}>{esc(s)}</text>')
+
+def pop(cx, cy, k, inner):
+    return f'<g transform="translate({cx:.1f},{cy:.1f}) scale({k:.3f}) translate({-cx:.1f},{-cy:.1f})">{inner}</g>'
+
+# ------------------------------------------------------------------ character styles
+TYPES = {
+    "dad":     dict(skin="#E9B98F", hair="bald_grey", glasses=True, moustache="#9E9E9E", top="sweater", top_c="#9C5B2E", bottom="dhoti", bottom_c="#F3EBD3"),
+    "son":     dict(skin="#E0A878", hair="short_black", top="tshirt", top_c="#2E86DE", bottom="jeans", bottom_c="#34558B"),
+    "mom":     dict(skin="#E8AE84", hair="bun_black", bindi=True, female=True, top="saree", top_c="#E8505B", border_c="#FFC93C", bottom="saree", bottom_c="#E8505B"),
+    "daughter":dict(skin="#E6AC80", hair="long_black", female=True, bindi=False, top="kurti", top_c="#8E5BD0", bottom="pants", bottom_c="#F2E6FF"),
+    "uncle":   dict(skin="#D79E72", hair="short_grey", moustache="#3A3A3A", top="shirt", top_c="#3BAA6E", bottom="pants", bottom_c="#5A5A5A"),
+    "grandma": dict(skin="#E4B48E", hair="bun_grey", glasses=True, female=True, bindi=False, top="saree", top_c="#F5F1E6", border_c="#C62828", bottom="saree", bottom_c="#F5F1E6"),
+    "man":     dict(skin="#D9A273", hair="short_black", moustache="#2B2B2B", top="shirt", top_c="#F39C12", bottom="pants", bottom_c="#4A4A6A"),
+    "woman":   dict(skin="#E2A87C", hair="long_black", female=True, bindi=True, top="kurti", top_c="#16A085", bottom="pants", bottom_c="#F7F1E3"),
+}
+
+def style_of(c):
+    st = dict(TYPES.get(c.get("type", "man"), TYPES["man"]))
+    st.update({k: v for k, v in c.items() if k in ("skin", "hair", "glasses", "moustache", "top_c", "bottom_c", "border_c", "bindi")})
+    return st
+
+def hair_back(st):
+    h = st["hair"]
+    col = "#9E9E9E" if "grey" in h else "#1F1F1F"
+    if h.startswith("bun"):
+        return f'<circle cx="0" cy="-112" r="46" fill="{col}" stroke="{OL}" stroke-width="6"/>'
+    if h == "long_black":
+        return f'<path d="M-118,-20 Q-130,170 -70,190 L70,190 Q130,170 118,-20 Z" fill="{col}" stroke="{OL}" stroke-width="6"/>'
+    return ""
+
+def hair_front(st):
+    h = st["hair"]
+    if h == "bald_grey":
+        return ('<path d="M-112,-20 Q-118,-95 -60,-100 Q-95,-60 -96,-5 Z" fill="#B0B0B0" stroke="#2B2B2B" stroke-width="5"/>'
+                '<path d="M112,-20 Q118,-95 60,-100 Q95,-60 96,-5 Z" fill="#B0B0B0" stroke="#2B2B2B" stroke-width="5"/>')
+    col = "#9E9E9E" if "grey" in h else "#1F1F1F"
+    if h.startswith("short"):
+        return (f'<path d="M-108,5 Q-118,-120 0,-118 Q118,-120 108,5 Q90,-50 40,-62 Q10,-40 -30,-60 Q-80,-55 -108,5 Z" '
+                f'fill="{col}" stroke="{OL}" stroke-width="6"/>')
+    # bun / long: smooth cap with middle parting
+    return (f'<path d="M-110,10 Q-120,-118 0,-112 Q120,-118 110,10 Q100,-58 6,-66 L0,-50 L-6,-66 Q-100,-58 -110,10 Z" '
+            f'fill="{col}" stroke="{OL}" stroke-width="6"/>')
+
+BROWS = {
+    "smile": ((-62, -42, -40, -50, -18, -42), (18, -42, 40, -50, 62, -42)),
+    "neutral": ((-62, -44, -40, -48, -18, -44), (18, -44, 40, -48, 62, -44)),
+    "worry": ((-64, -36, -42, -44, -18, -54), (18, -54, 42, -44, 64, -36)),
+    "sad": ((-64, -34, -42, -42, -18, -52), (18, -52, 42, -42, 64, -34)),
+    "angry": ((-64, -56, -42, -48, -18, -36), (18, -36, 42, -48, 64, -56)),
+    "shock": ((-64, -58, -42, -72, -18, -60), (18, -60, 42, -72, 64, -58)),
+    "happy": ((-62, -46, -40, -56, -18, -46), (18, -46, 40, -56, 62, -46)),
+}
+
+def mouth(o, mood, w=46):
+    if o >= 0.08:
+        ry = 8 + o * 24
+        return (f'<ellipse cx="0" cy="{ry*0.5:.1f}" rx="{w*0.5}" ry="{ry:.1f}" fill="#7A1F2B" stroke="{OL}" stroke-width="6"/>'
+                f'<ellipse cx="0" cy="{ry*1.02:.1f}" rx="{w*0.3}" ry="{ry*0.4:.1f}" fill="#E8707A"/>')
+    if mood in ("smile", "happy"):
+        if mood == "happy":
+            return f'<path d="M{-w/2},-4 Q0,34 {w/2},-4 Z" fill="#7A1F2B" stroke="{OL}" stroke-width="6" stroke-linejoin="round"/>'
+        return f'<path d="M{-w/2},0 Q0,22 {w/2},0" fill="none" stroke="{OL}" stroke-width="7" stroke-linecap="round"/>'
+    if mood in ("worry", "sad"):
+        return f'<path d="M{-w/2},10 Q0,-8 {w/2},10" fill="none" stroke="{OL}" stroke-width="7" stroke-linecap="round"/>'
+    if mood == "shock":
+        return f'<ellipse cx="0" cy="8" rx="15" ry="20" fill="#7A1F2B" stroke="{OL}" stroke-width="6"/>'
+    if mood == "angry":
+        return f'<path d="M{-w/2},6 Q0,-4 {w/2},6" fill="none" stroke="{OL}" stroke-width="8" stroke-linecap="round"/>'
+    return f'<path d="M{-w/2},2 L{w/2},2" stroke="{OL}" stroke-width="7" stroke-linecap="round"/>'
+
+def head(st, mood="smile", talk=0.0, look=(0, 0), blink=False, sleep=False, t=0.0):
+    """Head centred at (0,0), radius 105."""
+    skin = st["skin"]
+    fx, fy = look[0] * 12, look[1] * 8   # turn the face toward what they look at
+    g = [hair_back(st),
+         f'<circle cx="-104" cy="8" r="25" fill="{skin}" stroke="{OL}" stroke-width="6"/>',
+         f'<circle cx="104" cy="8" r="25" fill="{skin}" stroke="{OL}" stroke-width="6"/>']
+    if st.get("female"):
+        g.append('<circle cx="-104" cy="40" r="9" fill="#F2C14E" stroke="#2B2B2B" stroke-width="3"/>'
+                 '<circle cx="104" cy="40" r="9" fill="#F2C14E" stroke="#2B2B2B" stroke-width="3"/>')
+    g.append(f'<circle cx="0" cy="0" r="108" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/>')
+    g.append(hair_front(st))
+    g.append(f'<g transform="translate({fx:.1f},{fy:.1f})">')
+    if sleep:
+        for d in (-1, 1):
+            g.append(f'<path d="M{d*40-14},0 Q{d*40},10 {d*40+14},0" fill="none" stroke="{OL}" stroke-width="6" stroke-linecap="round"/>')
+    elif mood == "shock" and not blink:
+        for d in (-1, 1):
+            g.append(f'<ellipse cx="{d*40}" cy="-4" rx="20" ry="24" fill="#fff" stroke="{OL}" stroke-width="5"/>'
+                     f'<circle cx="{d*40 + look[0]*4:.1f}" cy="{-2 + look[1]*4:.1f}" r="9" fill="{OL}"/>')
+    else:
+        ry = 2 if blink else 16
+        for d in (-1, 1):
+            g.append(f'<ellipse cx="{d*40 + look[0]*5:.1f}" cy="{-4 + look[1]*5:.1f}" rx="12.5" ry="{ry}" fill="{OL}"/>')
+            if not blink:
+                g.append(f'<circle cx="{d*40 + look[0]*5 + 4:.1f}" cy="{-9 + look[1]*5:.1f}" r="4" fill="#fff"/>')
+    if st.get("glasses"):
+        g.append(f'<circle cx="-40" cy="-4" r="33" fill="none" stroke="{OL}" stroke-width="6"/>'
+                 f'<circle cx="40" cy="-4" r="33" fill="none" stroke="{OL}" stroke-width="6"/>'
+                 f'<line x1="-8" y1="-8" x2="8" y2="-8" stroke="{OL}" stroke-width="6"/>')
+    bcol = "#8F8F8F" if "grey" in st["hair"] else OL
+    for b in BROWS.get("neutral" if sleep else mood, BROWS["neutral"]):
+        g.append(f'<path d="M{b[0]},{b[1]} Q{b[2]},{b[3]} {b[4]},{b[5]}" fill="none" stroke="{bcol}" stroke-width="9" stroke-linecap="round"/>')
+    if st.get("bindi"):
+        g.append('<circle cx="0" cy="-62" r="8" fill="#D32F2F"/>')
+    g.append('<circle cx="-70" cy="40" r="16" fill="#F28B82" opacity="0.55"/><circle cx="70" cy="40" r="16" fill="#F28B82" opacity="0.55"/>')
+    g.append(f'<path d="M0,10 Q10,28 0,34" fill="none" stroke="{OL}" stroke-width="5" stroke-linecap="round"/>')
+    g.append(f'<g transform="translate(0,60)">{mouth(0 if sleep else talk, mood)}</g>')
+    if st.get("moustache"):
+        m = st["moustache"]
+        g.append(f'<path d="M-56,50 Q-30,28 0,42 Q30,28 56,50 Q30,58 0,50 Q-30,58 -56,50 Z" fill="{m}" stroke="{OL}" stroke-width="5"/>')
+    if mood in ("worry", "shock") and not sleep:
+        g.append('<path d="M86,-50 Q100,-26 86,-18 Q72,-26 86,-50 Z" fill="#7FD3F7" stroke="#2B2B2B" stroke-width="4"/>')
+    if mood == "sad" and not sleep:
+        yy = 20 + (t * 60) % 60
+        g.append(f'<path d="M-40,{yy-14:.1f} Q-30,{yy+4:.1f} -40,{yy+10:.1f} Q-50,{yy+4:.1f} -40,{yy-14:.1f} Z" fill="#7FD3F7" stroke="#2B2B2B" stroke-width="3"/>')
+    g.append("</g>")
+    return "".join(g)
+
+def arm(x0, y0, ang, color, skin, length=230):
+    return (f'<g transform="rotate({ang:.1f},{x0},{y0})"><rect x="{x0-26}" y="{y0-10}" width="52" height="{length}" rx="26" '
+            f'fill="{color}" stroke="{OL}" stroke-width="{SW}"/>'
+            f'<circle cx="{x0}" cy="{y0+length-10}" r="28" fill="{skin}" stroke="{OL}" stroke-width="6"/></g>')
+
+def body_parts(st, pose, armmode, t, run, hold_phone_glow):
+    """Returns (behind, legs, torso, front_arms) svg in local coords (feet at y=0)."""
+    skin, top, topc, bot, botc = st["skin"], st["top"], st["top_c"], st["bottom"], st["bottom_c"]
+    behind, legs, torso, front = [], [], [], []
+    dy = 60 if pose == "sit" else 0
+    if pose == "sit":
+        behind.append(f'<rect x="-165" y="-560" width="330" height="360" rx="22" fill="#9A6234" stroke="{OL}" stroke-width="{SW}"/>'
+                      f'<rect x="-120" y="-520" width="240" height="270" rx="14" fill="#B5773F"/>'
+                      f'<rect x="-175" y="-250" width="30" height="250" fill="#8A5A34" stroke="{OL}" stroke-width="6"/>'
+                      f'<rect x="145" y="-250" width="30" height="250" fill="#8A5A34" stroke="{OL}" stroke-width="6"/>'
+                      f'<rect x="-190" y="-270" width="380" height="50" rx="12" fill="#A86B37" stroke="{OL}" stroke-width="{SW}"/>')
+        legs.append(f'<rect x="-110" y="-290" width="220" height="90" rx="40" fill="{botc}" stroke="{OL}" stroke-width="{SW}"/>')
+        for lx in (-95, 20):
+            legs.append(f'<rect x="{lx}" y="-230" width="75" height="215" rx="30" fill="{botc}" stroke="{OL}" stroke-width="{SW}"/>')
+        for fx in (-62, 62):
+            legs.append(f'<ellipse cx="{fx}" cy="-10" rx="55" ry="22" fill="#6B3E1F" stroke="{OL}" stroke-width="6"/>')
+    else:
+        sw = math.sin(t * 14) * 25 * run
+        if bot == "saree":
+            legs.append(f'<path d="M-100,-300 L100,-300 L150,-12 L-150,-12 Z" fill="{botc}" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+                        f'<path d="M-146,-40 L146,-40 L150,-12 L-150,-12 Z" fill="{st.get("border_c", "#FFC93C")}" stroke="{OL}" stroke-width="5"/>'
+                        f'<ellipse cx="-50" cy="-6" rx="40" ry="16" fill="#8D5524" stroke="{OL}" stroke-width="5"/>'
+                        f'<ellipse cx="50" cy="-6" rx="40" ry="16" fill="#8D5524" stroke="{OL}" stroke-width="5"/>')
+        else:
+            shoe = "#FFFFFF" if bot == "jeans" else "#6B3E1F"
+            for d, s in ((-1, sw), (1, -sw)):
+                lx = -62 if d < 0 else 4
+                legs.append(f'<g transform="rotate({s:.1f},{d*30},-280)"><rect x="{lx}" y="-290" width="58" height="270" rx="26" fill="{botc}" stroke="{OL}" stroke-width="{SW}"/>'
+                            f'<ellipse cx="{d*38}" cy="-15" rx="48" ry="22" fill="{shoe}" stroke="{OL}" stroke-width="6"/></g>')
+    # torso
+    breath = 1 + 0.012 * math.sin(t * 2.4)
+    torso.append(f'<g transform="translate(0,{-270+dy}) scale(1,{breath:.4f}) translate(0,{270-dy})">')
+    torso.append(f'<rect x="-120" y="{-590+dy}" width="240" height="{320}" rx="62" fill="{topc}" stroke="{OL}" stroke-width="{SW}"/>')
+    if top == "sweater":
+        torso.append(f'<path d="M-45,{-588+dy} L0,{-520+dy} L45,{-588+dy} Z" fill="#FFFFFF" stroke="{OL}" stroke-width="6"/>')
+        for yy in (-440, -380, -320):
+            torso.append(f'<line x1="-100" y1="{yy+dy}" x2="100" y2="{yy+dy}" stroke="#000" stroke-opacity="0.15" stroke-width="7"/>')
+    elif top == "tshirt":
+        torso.append(f'<path d="M-40,{-588+dy} Q0,{-548+dy} 40,{-588+dy}" fill="none" stroke="{OL}" stroke-width="6"/>'
+                     f'<rect x="-70" y="{-470+dy}" width="140" height="18" rx="9" fill="#FFFFFF" opacity="0.8"/>')
+    elif top == "shirt":
+        torso.append(f'<path d="M-50,{-590+dy} L0,{-540+dy} L50,{-590+dy} L30,{-600+dy} L0,{-570+dy} L-30,{-600+dy} Z" fill="#FFFFFF" stroke="{OL}" stroke-width="5"/>'
+                     f'<line x1="0" y1="{-545+dy}" x2="0" y2="{-280+dy}" stroke="{OL}" stroke-width="5"/>'
+                     + "".join(f'<circle cx="12" cy="{yy+dy}" r="6" fill="#fff" stroke="{OL}" stroke-width="3"/>' for yy in (-500, -440, -380, -320)))
+    elif top == "kurti":
+        torso.append(f'<path d="M-30,{-588+dy} L0,{-540+dy} L30,{-588+dy}" fill="none" stroke="{OL}" stroke-width="6"/>'
+                     f'<path d="M-118,{-330+dy} Q0,{-300+dy} 118,{-330+dy}" fill="none" stroke="#FFFFFF" stroke-width="10" opacity="0.7"/>')
+    elif top == "saree":
+        torso.append(f'<path d="M-120,{-560+dy} L60,{-580+dy} L120,{-300+dy} L60,{-280+dy} Z" fill="{st.get("border_c","#FFC93C")}" opacity="0.95" stroke="{OL}" stroke-width="5"/>'
+                     f'<path d="M-105,{-560+dy} L50,{-578+dy} L105,{-305+dy} L65,{-292+dy} Z" fill="{topc}"/>')
+    torso.append("</g>")
+    # neck
+    torso.append(f'<rect x="-28" y="{-650+dy}" width="56" height="70" fill="{skin}" stroke="{OL}" stroke-width="6"/>')
+    # arms
+    sx, sy = 95, -545 + dy
+    armc = topc if top != "tshirt" else topc
+    if armmode == "phone":
+        py = -430 + dy
+        for d in (-1, 1):
+            p = f"M{d*120},{-540+dy} Q{d*175},{-430+dy} {d*55},{py+10}"
+            front.append(f'<path d="{p}" fill="none" stroke="{OL}" stroke-width="64" stroke-linecap="round"/>'
+                         f'<path d="{p}" fill="none" stroke="{armc}" stroke-width="48" stroke-linecap="round"/>')
+        front.append(f'<rect x="-42" y="{py-95}" width="84" height="140" rx="14" fill="#263238" stroke="{OL}" stroke-width="6"/>'
+                     f'<rect x="-32" y="{py-84}" width="64" height="112" rx="6" fill="{"#B9F6CA" if hold_phone_glow else "#80DEEA"}"/>'
+                     f'<circle cx="-50" cy="{py+15}" r="26" fill="{skin}" stroke="{OL}" stroke-width="6"/>'
+                     f'<circle cx="50" cy="{py+15}" r="26" fill="{skin}" stroke="{OL}" stroke-width="6"/>'
+                     f'<circle cx="{18 - 8*hold_phone_glow}" cy="{py-30 + 6*hold_phone_glow}" r="15" fill="{skin}" stroke="{OL}" stroke-width="5"/>')
+    else:
+        sw = math.sin(t * 14) * 25 * run
+        if armmode == "point":       # viewer-left arm reaches out
+            left, right = 112 + math.sin(t * 6) * 4, -15 - sw * 0.6
+        elif armmode == "up":
+            left, right = 150 + math.sin(t * 9) * 6, -150 - math.sin(t * 9) * 6
+        elif armmode == "wave":
+            left, right = 150 + math.sin(t * 10) * 18, -15
+        elif armmode == "explain":
+            left, right = 60 + math.sin(t * 4) * 12, -15
+        else:
+            left, right = 15 + sw * 0.6, -15 - sw * 0.6
+        torso.insert(0, arm(sx, sy, right, armc, skin))
+        front.append(arm(-sx, sy, left, armc, skin))
+    return behind, legs, torso, front
+
+def person(c, st, t, x, sc, pose, mood, armmode, talk, look, face, run, hop, glow, tilt):
+    flip = -1 if face == "right" else 1
+    lx = look[0] * flip
+    behind, legs, torso, front = body_parts(st, pose, armmode, t, run, glow)
+    dy = 60 if pose == "sit" else 0
+    bob = abs(math.sin(t * 14)) * 18 * run + hop
+    blink = ((t + (sum(map(ord, c.get("id", ""))) % 7) * 0.37) % 3.4) < 0.12
+    hd = head(st, mood, talk, (lx, look[1]), blink, t=t)
+    hy = -735 + dy
+    return (f'<g transform="translate({x:.1f},{FLOOR}) scale({sc * flip:.3f},{sc:.3f})">'
+            f'<ellipse cx="0" cy="8" rx="{200 if pose == "sit" else 130}" ry="20" fill="#000" opacity="0.15"/>'
+            f'<g transform="translate(0,{-bob:.1f}) rotate({-8 * run:.1f})">'
+            + "".join(behind) + "".join(legs) + "".join(torso)
+            + f'<g transform="translate(0,{hy}) rotate({tilt:.2f})">{hd}</g>'
+            + "".join(front) + "</g></g>")
+
+def sleeper(c, st, t, x, sc):
+    """Person asleep in bed under a quilt."""
+    zz = "".join(txt(-150 + i * 55, -470 - ((t * 40 + i * 30) % 90), "z", 60 + i * 12, "#FFFFFF", OL, 8, font="DejaVu Sans")
+                 for i in range(3))
+    return (f'<g transform="translate({x:.1f},{FLOOR}) scale({sc:.3f})">'
+            f'<rect x="-360" y="-330" width="40" height="330" rx="10" fill="#7A4A26" stroke="{OL}" stroke-width="{SW}"/>'
+            f'<rect x="-340" y="-200" width="680" height="120" rx="16" fill="#8A5A34" stroke="{OL}" stroke-width="{SW}"/>'
+            f'<rect x="-330" y="-80" width="30" height="80" fill="#6B3E1F"/><rect x="300" y="-80" width="30" height="80" fill="#6B3E1F"/>'
+            f'<rect x="-320" y="-240" width="640" height="60" rx="20" fill="#FFFFFF" stroke="{OL}" stroke-width="6"/>'
+            f'<ellipse cx="-220" cy="-260" rx="100" ry="45" fill="#FFF8E7" stroke="{OL}" stroke-width="6"/>'
+            f'<g transform="translate(-200,-330) rotate(-12) scale(0.8)">{head(st, "neutral", 0, (0, 0), False, True, t)}</g>'
+            f'<path d="M-130,-{300 + 6*math.sin(t*2):.1f} Q120,-{360 + 6*math.sin(t*2):.1f} 330,-300 L330,-200 L-130,-200 Z" fill="#5C6BC0" stroke="{OL}" stroke-width="{SW}"/>'
+            + "".join(f'<circle cx="{-60 + i*90}" cy="-245" r="14" fill="#FFFFFF" opacity="0.5"/>' for i in range(5))
+            + zz + "</g>")
+
+# ------------------------------------------------------------------ backgrounds
+def bg(kind, dim=0.0):
+    s = []
+    if kind in ("room", "night"):
+        wall1, wall2 = ("#FFD9A0", "#FFCC85") if kind == "room" else ("#2C2F5B", "#262A52")
+        s.append(f'<rect width="{W}" height="{H}" fill="{wall1}"/>')
+        s += [f'<rect x="{x}" y="0" width="45" height="{FLOOR}" fill="{wall2}"/>' for x in range(0, W, 90)]
+        sky = "#7EC8F2" if kind == "room" else "#14183A"
+        s.append(f'<rect x="770" y="470" width="250" height="260" rx="10" fill="{sky}" stroke="{OL}" stroke-width="{SW}"/>')
+        if kind == "room":
+            s.append('<circle cx="830" cy="530" r="28" fill="#FFE04A"/>'
+                     '<path d="M774,650 Q840,610 900,650 T1016,640 L1016,726 L774,726 Z" fill="#7BC96F"/>')
+        else:
+            s.append('<circle cx="960" cy="530" r="30" fill="#FFF3B0"/><circle cx="972" cy="522" r="26" fill="#14183A"/>'
+                     + "".join(f'<circle cx="{x}" cy="{y}" r="4" fill="#fff"/>' for x, y in ((810, 510), (860, 560), (830, 650), (930, 640), (990, 690))))
+        s.append(f'<line x1="895" y1="470" x2="895" y2="730" stroke="{OL}" stroke-width="{SW}"/>'
+                 f'<line x1="770" y1="600" x2="1020" y2="600" stroke="{OL}" stroke-width="{SW}"/>')
+        s.append(f'<rect x="80" y="520" width="150" height="190" rx="8" fill="#F6EEDC" stroke="{OL}" stroke-width="7"/>'
+                 f'<circle cx="155" cy="595" r="40" fill="#F29E4C" stroke="{OL}" stroke-width="5"/>'
+                 f'<rect x="100" y="660" width="110" height="14" rx="6" fill="#D9C9A8"/>')
+        s.append(f'<rect x="0" y="{FLOOR-10}" width="{W}" height="22" fill="#8A5A34"/>'
+                 f'<rect x="0" y="{FLOOR+10}" width="{W}" height="{H-FLOOR}" fill="{"#B87745" if kind == "room" else "#5B3A26"}"/>')
+        s += [f'<line x1="0" y1="{y}" x2="{W}" y2="{y}" stroke="#000" stroke-opacity="0.12" stroke-width="5"/>' for y in range(FLOOR + 100, H, 115)]
+        if kind == "night":
+            s.append(f'<rect width="{W}" height="{H}" fill="#0B0E2A" opacity="0.25"/>')
+    elif kind in ("veranda", "village"):
+        s.append(f'<rect width="{W}" height="{H}" fill="#9ED8F5"/>'
+                 '<circle cx="880" cy="560" r="60" fill="#FFE04A"/>'
+                 '<ellipse cx="250" cy="520" rx="110" ry="40" fill="#FFFFFF"/><ellipse cx="330" cy="500" rx="80" ry="40" fill="#FFFFFF"/>'
+                 f'<path d="M0,1000 Q270,900 540,980 T1080,940 L1080,{FLOOR} L0,{FLOOR} Z" fill="#7BC96F" stroke="{OL}" stroke-width="6"/>'
+                 # hut
+                 f'<rect x="80" y="880" width="320" height="{FLOOR-880}" fill="#E7B98A" stroke="{OL}" stroke-width="{SW}"/>'
+                 f'<path d="M40,900 L240,740 L440,900 Z" fill="#C8963E" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+                 f'<rect x="200" y="1050" width="90" height="{FLOOR-1050}" fill="#8A5A34" stroke="{OL}" stroke-width="6"/>'
+                 # palm / tree
+                 f'<rect x="860" y="820" width="40" height="{FLOOR-820}" fill="#8A5A34" stroke="{OL}" stroke-width="6"/>'
+                 f'<circle cx="880" cy="800" r="110" fill="#43A047" stroke="{OL}" stroke-width="{SW}"/>'
+                 f'<rect x="0" y="{FLOOR}" width="{W}" height="{H-FLOOR}" fill="#C98B55"/>'
+                 + "".join(f'<ellipse cx="{x}" cy="{y}" rx="40" ry="10" fill="#B0763F"/>' for x, y in ((120, 1450), (520, 1560), (880, 1480), (300, 1750), (800, 1800))))
+    else:
+        s.append(f'<rect width="{W}" height="{H}" fill="{kind if kind.startswith("#") else "#FFD9A0"}"/>')
+    if dim:
+        s.append(f'<rect width="{W}" height="{H}" fill="#120E26" opacity="{dim}"/>')
+    return "".join(s)
+
+# ------------------------------------------------------------------ props
+def phone_frame(cx=540, cy=1000, w=620, h=1060):
+    x, y = cx - w / 2, cy - h / 2
+    return (f'<rect x="{x+14}" y="{y+18}" width="{w}" height="{h}" rx="70" fill="#000" opacity="0.25"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="70" fill="#263238" stroke="{OL}" stroke-width="{SW}"/>'
+            f'<rect x="{x+30}" y="{y+70}" width="{w-60}" height="{h-140}" rx="24" fill="#ECEFF1"/>'
+            f'<rect x="{cx-60}" y="{y+28}" width="120" height="16" rx="8" fill="#455A64"/>'), (x, y, w, h)
+
+def finger(fx, fy):
+    return (f'<g transform="translate({fx:.1f},{fy:.1f}) rotate(-25)">'
+            f'<rect x="-45" y="0" width="90" height="460" rx="45" fill="#9C5B2E" stroke="{OL}" stroke-width="{SW}"/>'
+            f'<rect x="-40" y="-40" width="80" height="120" rx="40" fill="#E9B98F" stroke="{OL}" stroke-width="{SW}"/>'
+            f'<rect x="-24" y="-30" width="48" height="34" rx="14" fill="#F6D6BA"/></g>')
+
+def ripple(x, y, k):
+    if 0 <= k < 0.6:
+        return f'<circle cx="{x}" cy="{y}" r="{30 + k*260:.1f}" fill="none" stroke="#E53935" stroke-width="10" opacity="{1-k/0.6:.2f}"/>'
+    return ""
+
+def prop_svg(p, t, at, tap):
+    kind = p["type"]
+    k = back((t - at) / 0.35)
+    out = []
+    if kind == "chat":
+        x, y = p.get("x", 30), p.get("y", 520)
+        tapped = tap is not None and t >= tap
+        name, msg, fname = p.get("name", ""), p.get("msg", ""), p.get("file", "")
+        inner = [f'<rect x="{x+10}" y="{y+14}" width="480" height="500" rx="36" fill="#000" opacity="0.18"/>',
+                 f'<rect x="{x}" y="{y}" width="480" height="500" rx="36" fill="#ECE5DD" stroke="{OL}" stroke-width="{SW}"/>',
+                 f'<path d="M{x},{y+36} Q{x},{y} {x+36},{y} L{x+444},{y} Q{x+480},{y} {x+480},{y+36} L{x+480},{y+110} L{x},{y+110} Z" fill="#1E8E5A" stroke="{OL}" stroke-width="{SW}"/>',
+                 f'<circle cx="{x+70}" cy="{y+56}" r="34" fill="#FFCC80" stroke="{OL}" stroke-width="5"/>',
+                 txt(x + 125, y + 72, name, 52, "#fff", None, anchor="start"),
+                 f'<rect x="{x+30}" y="{y+150}" width="420" height="250" rx="24" fill="#DCF8C6" stroke="{OL}" stroke-width="6"/>',
+                 txt(x + 60, y + 215, msg, 40, OL, None, anchor="start")]
+        if fname:
+            inner += [f'<rect x="{x+55}" y="{y+245}" width="370" height="110" rx="16" fill="{"#81C784" if tapped else "#C8E6C9"}" stroke="{OL}" stroke-width="5"/>',
+                      f'<rect x="{x+75}" y="{y+262}" width="62" height="76" rx="8" fill="#7CB342" stroke="{OL}" stroke-width="4"/>',
+                      f'<circle cx="{x+93}" cy="{y+290}" r="6" fill="#fff"/><circle cx="{x+119}" cy="{y+290}" r="6" fill="#fff"/>',
+                      txt(x + 155, y + 310, fname, 25, OL, None, anchor="start", font="DejaVu Sans")]
+        if tap is not None:
+            inner.append(ripple(x + 240, y + 300, t - tap))
+        out.append(pop(x + 240, y + 260, k, "".join(inner)))
+    elif kind == "popup":
+        frame, (x, y, w, h) = phone_frame()
+        pk = back((t - at - 0.25) / 0.35)
+        pressed = tap is not None and t >= tap
+        lines = p.get("lines", [])
+        red = p.get("red", "")
+        body = (f'<rect x="{x+60}" y="{y+250}" width="{w-120}" height="560" rx="30" fill="#FFFFFF" stroke="{OL}" stroke-width="6"/>'
+                f'<rect x="465" y="{y+300}" width="150" height="110" rx="12" fill="#FFE082" stroke="{OL}" stroke-width="6"/>'
+                f'<path d="M465,{y+305} L540,{y+365} L615,{y+305}" fill="none" stroke="{OL}" stroke-width="6"/>')
+        for i, ln in enumerate(lines[:3]):
+            body += txt(540, y + 490 + i * 68, ln, 54 if ln == red else 48, "#E53935" if ln == red else OL, None)
+        body += (f'<rect x="{x+95}" y="{y+680}" width="190" height="90" rx="45" fill="#ECEFF1" stroke="{OL}" stroke-width="5"/>'
+                 + txt(x + 190, y + 740, p.get("no", "না"), 44, "#607D8B", None)
+                 + f'<rect x="{x+315}" y="{y+680}" width="210" height="90" rx="45" fill="{"#1B5E20" if pressed else "#43A047"}" stroke="{OL}" stroke-width="5"/>'
+                 + txt(x + 420, y + 740, p.get("yes", "হ্যাঁ"), 46, "#fff", None))
+        out.append(pop(540, 1000, k, frame + pop(540, 1000, pk, body)))
+        if tap is not None and t >= tap - 0.9:
+            q = ease_out((t - (tap - 0.9)) / 0.85)
+            out.append(finger(900 - 250 * q, 1950 - 745 * q))
+    elif kind == "sms":
+        frame, (x, y, w, h) = phone_frame()
+        bk = back((t - at - 0.3) / 0.35)
+        body = (f'<rect x="{x+55}" y="{y+200}" width="{w-110}" height="300" rx="26" fill="#FFEBEE" stroke="#E53935" stroke-width="7"/>'
+                f'<circle cx="{x+120}" cy="{y+270}" r="34" fill="#E53935"/>' + txt(x + 120, y + 290, "₹", 50, "#fff", None, font="DejaVu Sans")
+                + txt(x + 175, y + 285, p.get("from", "ব্যাংক"), 44, OL, None, anchor="start"))
+        for i, ln in enumerate(p.get("lines", [])[:2]):
+            body += txt(540, y + 375 + i * 62, ln, 46, "#C62828" if i == 1 else OL, None)
+        out.append(pop(540, 1000, k, frame + pop(540, y + 350, bk, body)))
+        for i in range(7):  # falling coins
+            ct = t - at - 0.6 - i * 0.18
+            if ct > 0:
+                cy = y + 560 + ct * 380
+                if cy < 1700:
+                    cx = 330 + (i * 97) % 420
+                    out.append(f'<g transform="translate({cx},{cy:.1f}) rotate({ct*200:.1f})"><circle r="38" fill="#FFC93C" stroke="{OL}" stroke-width="6"/>'
+                               + txt(0, 16, "₹", 44, "#B7791F", None, font="DejaVu Sans") + '</g>')
+    elif kind == "compare":
+        good, bad = p.get("good", ".jpg / .pdf"), p.get("bad", ".apk")
+        inner = ""
+        for i, (lab, ok) in enumerate(((good, True), (bad, False))):
+            cx = 290 + i * 500
+            col = "#43A047" if ok else "#E53935"
+            inner += (f'<rect x="{cx-200}" y="560" width="400" height="520" rx="36" fill="#FFFFFF" stroke="{OL}" stroke-width="{SW}"/>')
+            if ok:
+                inner += (f'<rect x="{cx-110}" y="620" width="220" height="200" rx="16" fill="#90CAF9" stroke="{OL}" stroke-width="6"/>'
+                          f'<path d="M{cx-110},800 L{cx-40},720 L{cx+10},770 L{cx+50},730 L{cx+110},800 Z" fill="#66BB6A" stroke="{OL}" stroke-width="5"/>'
+                          f'<circle cx="{cx+60}" cy="670" r="22" fill="#FFE04A"/>')
+            else:
+                inner += (f'<rect x="{cx-90}" y="620" width="180" height="200" rx="26" fill="#7CB342" stroke="{OL}" stroke-width="6"/>'
+                          f'<circle cx="{cx-38}" cy="690" r="12" fill="#fff"/><circle cx="{cx+38}" cy="690" r="12" fill="#fff"/>'
+                          f'<line x1="{cx-60}" y1="625" x2="{cx-80}" y2="595" stroke="{OL}" stroke-width="7"/><line x1="{cx+60}" y1="625" x2="{cx+80}" y2="595" stroke="{OL}" stroke-width="7"/>')
+            inner += txt(cx, 910, lab, 64, col, None, font="DejaVu Sans")
+            mk = back((t - at - 0.5 - i * 0.4) / 0.3)
+            sym = (f'<circle cx="{cx}" cy="1010" r="52" fill="{col}" stroke="{OL}" stroke-width="6"/>'
+                   + (f'<path d="M{cx-26},1010 L{cx-6},1032 L{cx+28},990" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>' if ok
+                      else f'<path d="M{cx-22},988 L{cx+22},1032 M{cx+22},988 L{cx-22},1032" stroke="#fff" stroke-width="14" stroke-linecap="round"/>'))
+            if t >= at + 0.5 + i * 0.4:
+                inner += pop(cx, 1010, mk, sym)
+        out.append(pop(540, 820, k, inner))
+    elif kind == "helpline":
+        num, sub = p.get("number", "1930"), p.get("sub", "")
+        inner = (f'<rect x="170" y="560" width="740" height="560" rx="50" fill="#FFFFFF" stroke="{OL}" stroke-width="{SW}"/>'
+                 f'<g transform="translate(540,700) rotate({math.sin(t*14)*8 if t-at<1.5 else 0:.1f})">'
+                 f'<path d="M-70,-40 Q-80,-80 -40,-80 L-20,-80 L0,-30 L-25,-10 Q-10,30 25,45 L45,20 L95,40 L95,60 Q95,100 55,90 Q-50,70 -70,-40 Z" fill="#43A047" stroke="{OL}" stroke-width="6"/></g>'
+                 + txt(540, 920, num, 190, "#E53935", OL, 10, font="DejaVu Sans")
+                 + (txt(540, 1040, sub, 46, OL, None, font="DejaVu Sans") if sub else ""))
+        out.append(pop(540, 840, k, inner))
+    elif kind == "warning":
+        x, y, s = p.get("x", 540), p.get("y", 760), p.get("size", 1.0)
+        pulse = 1 + 0.05 * math.sin((t - at) * 10)
+        inner = (f'<path d="M{x},{y-150*s} L{x+160*s},{y+120*s} L{x-160*s},{y+120*s} Z" fill="#E53935" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+                 + txt(x, y + 100 * s, "!", int(190 * s), "#fff", None))
+        out.append(pop(x, y, k * pulse, inner))
+        if p.get("border", True):
+            out.append(f'<rect width="{W}" height="{H}" fill="none" stroke="#E53935" stroke-width="{24 + 10*math.sin((t-at)*10):.1f}" opacity="0.8"/>')
+    elif kind == "card":   # pill info card / big text, e.g. lesson line
+        x, y = p.get("x", 540), p.get("y", 760)
+        lines, size = p.get("lines", [p.get("text", "")]), p.get("size", 64)
+        col = p.get("color", OL)
+        wmax = max(len(l) for l in lines) * size * 0.46 + 110
+        hh = len(lines) * size * 1.25 + 70
+        inner = (f'<rect x="{x-wmax/2+10}" y="{y-hh/2+12}" width="{wmax}" height="{hh}" rx="40" fill="#000" opacity="0.18"/>'
+                 f'<rect x="{x-wmax/2}" y="{y-hh/2}" width="{wmax}" height="{hh}" rx="40" fill="{p.get("bg", "#FFF8E7")}" stroke="{OL}" stroke-width="{SW}"/>')
+        for i, l in enumerate(lines):
+            inner += txt(x, y - hh / 2 + 35 + size * 1.05 + i * size * 1.25, l, size, "#E53935" if l == p.get("red") else col, None)
+        out.append(pop(x, y, k, inner))
+    elif kind == "svg":
+        out.append(pop(p.get("cx", 540), p.get("cy", 900), k, p["svg"]))
+    elif kind == "hearts":
+        kk = t - at
+        for i, dx in enumerate((-60, 40, 120)):
+            if kk < 1.6:
+                out.append(txt(p.get("x", 860) + dx, p.get("y", 560) - kk * 120 - i * 40, "♥", 60, "#E53935", None, font="DejaVu Sans",
+                               extra=f'opacity="{max(0, 1-kk/1.6):.2f}"'))
+    return "".join(out)
+
+# ------------------------------------------------------------------ bubble, tags, header, captions
+def wrap_words(words, maxc):
+    lines, cur, n = [], [], 0
+    for w in words:
+        if n + len(w) > maxc and cur:
+            lines.append(cur); cur, n = [], 0
+        cur.append(w); n += len(w) + 1
+    if cur:
+        lines.append(cur)
+    return lines
+
+def bubble(cx, bottom, text, red, k, tail_x):
+    words = text.split()
+    reds = set(red.split()) if red else set()
+    lines = wrap_words(words, 20)
+    size = 56
+    maxlen = max(sum(len(w) + 1 for w in l) for l in lines)
+    w = clamp(maxlen * 26 + 90, 280, 960)
+    h = len(lines) * 72 + 52
+    x = clamp(cx - w / 2, 30, W - 30 - w)
+    y = max(445, bottom - h)
+    tx = clamp(tail_x, x + 60, x + w - 60)
+    body = (f'<rect x="{x+10}" y="{y+12}" width="{w}" height="{h}" rx="34" fill="#000" opacity="0.18"/>'
+            f'<path d="M{tx-30},{y+h-4} L{tx+5},{y+h+62} L{tx+34},{y+h-4} Z" fill="#FFF8E7" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="34" fill="#FFF8E7" stroke="{OL}" stroke-width="{SW}"/>'
+            f'<rect x="{tx-27}" y="{y+h-14}" width="58" height="22" fill="#FFF8E7"/>')
+    for i, l in enumerate(lines):
+        spans = "".join(f'<tspan fill="{"#E53935" if (wd in reds or wd.rstrip("!?।,") in reds) else OL}">{esc(wd)} </tspan>' for wd in l)
+        body += (f'<text xml:space="preserve" x="{x + w/2:.1f}" y="{y + 74 + i*72:.1f}" font-family="Hind Siliguri" font-weight="700" '
+                 f'font-size="{size}" text-anchor="middle">{spans}</text>')
+    return pop(tx, y + h + 60, k, body)
+
+def name_tag(x, y, label):
+    w = len(label) * 21 + 60
+    return (f'<rect x="{x-w/2:.1f}" y="{y-44}" width="{w:.1f}" height="62" rx="31" fill="#FFF8E7" stroke="{OL}" stroke-width="6"/>'
+            + txt(x, y + 2, label, 40, OL, None))
+
+def header(spec):
+    s = ""
+    if spec.get("badge"):
+        b = spec["badge"]; bw = len(b) * 24 + 120
+        s += f'<rect x="{540-bw/2}" y="80" width="{bw}" height="70" rx="35" fill="#E53935" stroke="{OL}" stroke-width="7"/>' + txt(540, 130, b, 46, "#fff", None)
+    hl = spec.get("headline", [])
+    if len(hl) >= 1:
+        s += txt(540, 250, hl[0], 86, "#fff", OL, 16)
+    if len(hl) >= 2:
+        s += txt(540, 368, hl[1], 120, "#FFD23F", OL, 20)
+    return s
+
+def caption(sents, t):
+    for c in sents:
+        if c["words"] and c["words"][0]["s"] - 0.1 <= t <= c["words"][-1]["e"] + 0.3:
+            lines = wrap_words([w["t"] for w in c["words"]], 19)
+            out, idx = [], 0
+            y0 = 1650 - (len(lines) - 1) * 52
+            for i, l in enumerate(lines):
+                spans = ""
+                for _ in l:
+                    wd = c["words"][idx]; idx += 1
+                    on = wd["s"] <= t < wd["e"] + 0.08
+                    spans += f'<tspan fill="{"#FFD23F" if on else "#FFFFFF"}">{esc(wd["t"])} </tspan>'
+                out.append(f'<text xml:space="preserve" x="540" y="{y0 + i*105}" font-family="Hind Siliguri" font-weight="700" font-size="84" '
+                           f'text-anchor="middle" stroke="{OL}" stroke-width="16" stroke-linejoin="round" paint-order="stroke">{spans}</text>')
+            return "".join(out)
+    return ""
+
+# ------------------------------------------------------------------ timeline
+class Show:
+    def __init__(self, spec, scenes, sents, env):
+        self.spec, self.scenes, self.sents, self.env = spec, scenes, sents, env
+        self.cast = spec["cast"]
+
+    def word_time(self, si, key, default):
+        if isinstance(key, (int, float)):
+            return self.scenes[si][0] + key
+        if isinstance(key, str) and key.startswith("line:"):
+            n = int(key[5:])
+            for s in self.sents:
+                if s["scene"] == si and s["line"] == n:
+                    return s["s"] - 0.1
+            return default
+        if isinstance(key, str):
+            for s in self.sents:
+                if s["scene"] == si:
+                    for w in s["words"]:
+                        if w["t"].startswith(key) or key in w["t"]:
+                            return w["s"]
+        return default
+
+    def level(self, t):
+        i = int(t * FPS)
+        return float(self.env[i]) if 0 <= i < len(self.env) else 0.0
+
+    def speaking(self, t):
+        for s in self.sents:
+            if s["s"] <= t <= s["e"]:
+                return s
+        return None
+
+    def frame_svg(self, t):
+        si = next((i for i, (a, b) in enumerate(self.scenes) if a <= t < b), len(self.scenes) - 1)
+        sc = self.spec["scenes"][si]
+        s0, s1 = self.scenes[si]
+        lt = t - s0
+        sp = self.speaking(t)
+        # states from line "set" overrides
+        state = {c["id"]: dict(c) for c in sc.get("chars", [])}
+        for s in self.sents:
+            if s["scene"] == si and s["s"] <= t:
+                ln = sc["lines"][s["line"]]
+                for cid, ch in ln.get("set", {}).items():
+                    if cid in state:
+                        if ch.get("mood") and state[cid].get("mood") != ch["mood"] and ch["mood"] == "shock":
+                            state[cid]["_hop_t"] = s["s"]
+                        state[cid].update(ch)
+        world = [bg(sc.get("bg", "room"), sc.get("dim", 0))]
+        # characters
+        pos = {}
+        for c in sc.get("chars", []):
+            st = state[c["id"]]
+            x, scl = st.get("x", 540), st.get("scale", 0.82)
+            run = 0.0
+            if st.get("enter") in ("left", "right"):
+                p = ease_out(lt / 0.6)
+                start = -250 if st["enter"] == "left" else W + 250
+                x = start + (x - start) * p
+                run = 1 - p
+            pos[c["id"]] = (x, scl, st.get("pose", "stand"))
+        for c in sc.get("chars", []):
+            st = state[c["id"]]
+            cs = self.cast.get(c["id"], {})
+            sty = style_of(cs)
+            x, scl, pose = pos[c["id"]]
+            if pose == "sleep":
+                world.append(sleeper(c, sty, t, x, scl)); continue
+            talking = sp is not None and sp["who"] == c["id"]
+            talk = self.level(t) if talking else 0.0
+            look = {"down": (0, 1), "left": (-1, 0), "right": (1, 0), "up": (0, -1), "front": (0, 0)}.get(st.get("look", "front"), (0, 0))
+            if sp is not None and sp["who"] in pos and sp["who"] != c["id"] and st.get("look") != "down":
+                look = (1 if pos[sp["who"]][0] > x else -1, 0)
+            face = st.get("face", "left")
+            hop = 0.0
+            if "_hop_t" in st and 0 <= t - st["_hop_t"] < 0.35:
+                hop = math.sin((t - st["_hop_t"]) / 0.35 * math.pi) * 45
+            glow = 0
+            tap = st.get("tap")
+            if tap is not None:
+                tt = self.word_time(si, tap, None)
+                glow = 1 if tt is not None and tt <= t < tt + 0.3 else 0
+            tilt = math.sin(t * 7) * 3 if talking else math.sin(t * 1.3 + x) * 1.2
+            world.append(person(c, sty, t, x, scl, pose, st.get("mood", "smile"), st.get("arm", "down"), talk, look, face,
+                                run if pose != "sit" else 0, hop, glow, tilt))
+        # name tags
+        for c in sc.get("chars", []):
+            lab = self.cast.get(c["id"], {}).get("label")
+            if lab and state[c["id"]].get("tag", True) and pos[c["id"]][2] != "sleep":
+                x = pos[c["id"]][0]
+                if not state[c["id"]].get("enter") or lt > 0.6:
+                    world.append(name_tag(x, FLOOR + 110, lab))
+        # props
+        for p in sc.get("props", []):
+            at = self.word_time(si, p.get("at", 0.15), s0 + 0.15)
+            until = self.word_time(si, p["until"], None) if p.get("until") is not None else None
+            if t >= at and (until is None or t < until):
+                tap = self.word_time(si, p["tap"], None) if p.get("tap") is not None else None
+                world.append(prop_svg(p, t, at, tap))
+        # bubble for current spoken line
+        for s in self.sents:
+            if s["scene"] != si:
+                continue
+            ln = sc["lines"][s["line"]]
+            if not ln.get("bubble") or s["who"] not in pos:
+                continue
+            same = [q for q in self.sents if q["scene"] == si and q["line"] == s["line"]]
+            if same[0] is not s:
+                continue
+            a, b = same[0]["s"], same[-1]["e"] + 0.5
+            if a - 0.05 <= t <= b:
+                x, scl, pose = pos[s["who"]]
+                head_top = FLOOR + scl * ((-735 + (60 if pose == "sit" else 0)) - 108)
+                bx = clamp(x + (-140 if x > 540 else 140), 200, 880)
+                world.append(bubble(bx, head_top - 70, ln.get("bubble_text", ln["text"]), ln.get("red", ""),
+                                    back((t - a) / 0.3), x))
+        # camera push-in
+        z0, z1 = sc.get("zoom", [1.0, 1.06]) if isinstance(sc.get("zoom"), list) else (1.0, sc.get("zoom", 1.06))
+        z = z0 + (z1 - z0) * ease_io(lt / max(0.1, s1 - s0))
+        fy = sc.get("focus_y", 1000)
+        body = [f'<g transform="translate(540,{fy}) scale({z:.4f}) translate(-540,{-fy})">' + "".join(world) + "</g>",
+                header(self.spec), caption(self.sents, t)]
+        if si > 0 and lt < 0.22:
+            body.append(f'<rect width="{W}" height="{H}" fill="#FFF" opacity="{1 - lt/0.22:.2f}"/>')
+        return f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">' + "".join(body) + "</svg>"
+
+SHOW = None
+
+def render_one(args):
+    i, d = args
+    fn = os.path.join(d, f"f{i:05d}")
+    open(fn + ".svg", "w", encoding="utf-8").write(SHOW.frame_svg(i / FPS))
+    r = subprocess.run(["rsvg-convert", "-o", fn + ".png", fn + ".svg"], capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit(f"rsvg failed frame {i}: {r.stderr[:300]}")
+    os.remove(fn + ".svg")
+
+def main():
+    global SHOW
+    spec_path, out = sys.argv[1], sys.argv[2]
+    spec = json.load(open(spec_path, encoding="utf-8"))
+    base = os.path.dirname(os.path.abspath(spec_path))
+    install_fonts()
+    audio, scenes, sents = build_audio(spec)
+    total = len(audio) / SR
+    step = SR // FPS
+    n = len(audio) // step
+    env = np.array([np.sqrt(np.mean(audio[i*step:(i+1)*step] ** 2)) for i in range(n)])
+    env = np.clip(env / (np.percentile(env[env > 0.005], 90) + 1e-6 if (env > 0.005).any() else 1), 0, 1)
+    SHOW = Show(spec, scenes, sents, env)
+    nf = int(total * FPS)
+    work = os.path.join("/tmp", "cartoon_frames_" + hashlib.md5(out.encode()).hexdigest()[:8])
+    shutil.rmtree(work, ignore_errors=True); os.makedirs(work)
+    if "--frames" in sys.argv:   # quick preview: contact sheet of chosen frames
+        idx = [int(x) for x in sys.argv[sys.argv.index("--frames") + 1].split(",")]
+        for i in idx:
+            render_one((i, work))
+        ins = sum((["-i", os.path.join(work, f"f{i:05d}.png")] for i in idx), [])
+        subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", f"hstack=inputs={len(idx)},scale={min(2400, 360*len(idx))}:-1", out], check=True)
+        print(f"sheet {out}  total {total:.2f}s  frames {nf}  scenes " + ", ".join(f"{a:.2f}-{b:.2f}" for a, b in scenes))
+        return
+    with Pool(os.cpu_count() or 2) as p:
+        p.map(render_one, [(i, work) for i in range(nf)], chunksize=8)
+    wav = os.path.join(work, "voice.wav")
+    import wave
+    with wave.open(wav, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((np.clip(audio, -1, 1) * 32767).astype(np.int16).tobytes())
+    music = spec.get("music")
+    cmd = ["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", os.path.join(work, "f%05d.png"), "-i", wav]
+    if music:
+        mp = music if os.path.isabs(music) else (os.path.join(ROOT, music) if os.path.exists(os.path.join(ROOT, music)) else os.path.join(base, music))
+        vol = spec.get("music_volume", 0.12)
+        cmd += ["-i", mp, "-filter_complex",
+                f"[2:a]volume={vol},atrim=0:{total:.2f},afade=t=out:st={max(0, total-1.2):.2f}:d=1.2[m];[1:a]aresample=44100[v];[v][m]amix=inputs=2:normalize=0[a]",
+                "-map", "0:v", "-map", "[a]"]
+    cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
+            "-t", f"{total:.2f}", "-movflags", "+faststart", out]
+    subprocess.run(cmd, check=True)
+    json.dump({"duration": round(total, 2), "scenes": scenes, "sentences": sents}, open(out + ".timing.json", "w"), ensure_ascii=False)
+    shutil.rmtree(work, ignore_errors=True)
+    print(f"OK {out}  {total:.2f}s  {nf} frames")
+
+if __name__ == "__main__":
+    main()

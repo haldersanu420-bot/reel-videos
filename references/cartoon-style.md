@@ -1,0 +1,49 @@
+# কার্টুন স্টাইল — চ্যানেলের ডিফল্ট স্টাইল (owner-approved 2 Dec 2026)
+
+মালিক এই স্টাইল পছন্দ করেছেন, **এখন থেকে প্রতিটা রিল এই স্টাইলে** (`tools/cartoon_reel.py`)।
+মোটা কালো বর্ডারের ফ্ল্যাট 2D চরিত্র, বাঙালি ঘর, ওপরে বড় হেডলাইন, চরিত্রের নাম-ট্যাগ, লাল শব্দওয়ালা ডায়লগ বাবল,
+নিচে শব্দে শব্দে হলুদ ক্যাপশন, কথার সাথে মুখ নড়া, পপ-ইন জিনিস, ধীরে ক্যামেরা জুম। সব ফ্রি: Python + rsvg-convert + ffmpeg + edge-tts।
+AI ছবি (gen_image.py) আর লাগবে না। চরিত্র আমাদের নিজস্ব — অন্য চ্যানেলের চরিত্র কপি নয়।
+
+```
+pip install --break-system-packages edge-tts
+python3 tools/cartoon_reel.py cartoon.json out.mp4 --frames 30,200,400,600 sheet.png   # quick preview sheet, LOOK at it
+python3 tools/cartoon_reel.py cartoon.json videos/<YYYY-MM-DD>-<slug>.mp4               # full render (~1–2 min)
+```
+Full working example: `examples/cartoon_project.json` (wedding-card APK scam, 50 s). Copy it and change it.
+The renderer makes the voice itself (one TTS clip per sentence, pauses trimmed) — no separate voice.mp3 needed.
+It also writes `out.mp4.timing.json` (duration, scene times).
+
+## JSON spec
+Top level:
+- `badge` (small red pill, e.g. "#সাবধান", "#টাকার_শিক্ষা"), `headline`: [white line, big yellow line] — the hook, shown the whole time (max ~18 chars per line).
+- `music` (path in `music/`), `music_volume` (0.10–0.13), `rate` (voice speed, "+12%").
+- `cast`: id → `{type, label, voice, pitch}`. `narrator` has only voice/pitch.
+  - types: `dad` (glasses, grey moustache, sweater, dhoti), `mom` (saree, bun, bindi), `son` (blue t-shirt), `daughter` (kurti, long hair),
+    `uncle` (green shirt), `grandma` (white saree, glasses), `man`, `woman`. Override colours with `top_c`, `bottom_c`, `border_c`, `hair`, `glasses`, `moustache`, `bindi`.
+  - Keep the SAME cast ids/types for a recurring family so viewers recognise them (বাবা, মা, ছেলে, মেয়ে).
+  - Voices: `bn-IN-BashkarNeural` (male; pitch "+22Hz" = young man, "-6Hz" = older man), `bn-IN-TanishaaNeural` (female; good narrator, mom/daughter; pitch "-8Hz" for grandma).
+- `scenes`: list, each:
+  - `bg`: `room` | `night` | `veranda` | `village` | a hex colour. `dim` 0–0.5 darkens. `zoom`: [start, end] (default 1.0→1.06). `focus_y`. `hold`: extra silent seconds.
+  - `chars`: `{id, x (100–980), scale (0.8 default), pose: stand|sit|sleep, arm: down|point|up|wave|explain|phone, mood: smile|happy|neutral|worry|sad|angry|shock,
+     look: front|down|left|right|up, face: left|right, enter: left|right, tap: word (phone glow when this word is said)}`.
+     Max 2 characters standing at x≈300 and x≈790; a single character at x≈540–720.
+     Characters automatically look at whoever is speaking; the speaker's mouth moves with the voice.
+  - `lines`: `{who, text, bubble: true/false, red: "words to colour red", bubble_text, set: {charId: {mood/arm/look…}}}` — `set` changes a character from that line on (shock = small jump).
+     Dialogue of a character → `bubble: true`. Narrator lines have no bubble.
+  - `props` (appear with a pop at `at` = seconds from scene start, a word in that scene, or "line:N"; optional `until`, `tap`):
+    - `chat` {name, msg, file, x, y, tap} — WhatsApp-style chat card (no brand logos).
+    - `popup` {lines[3], red, yes, no, tap} — big phone with a permission popup; a finger presses "yes" on `tap`.
+    - `sms` {from, lines[2]} — big phone with a red bank alert + falling ₹ coins.
+    - `compare` {good, bad} — ✓ card vs ✗ card (e.g. ".jpg / .pdf" vs ".apk"; any short text).
+    - `helpline` {number, sub} — big phone number card.
+    - `warning` {x, y, size, border} — red ⚠ + pulsing red frame.
+    - `card` {lines, red, size, bg, x, y} — pill info card (amount, date, lesson line).
+    - `hearts` {x, y}; `svg` {svg, cx, cy} — any custom SVG drawn by you (no copyrighted logos/characters).
+- Bengali text in props must be short. English/digits use font DejaVu Sans automatically only in `chat.file`, `compare`, `helpline`.
+
+## Story rules for this style
+- 8–10 scenes, 40–50 s, 90–110 spoken words. Scene changes every 3–7 s.
+- Open mid-action with a character's shouted line (bubble). One twist. End: lesson by narrator + last bubble line that loops back to the first line.
+- The headline = the hook text (sound-off viewers).
+- Check the preview sheet: nothing covered (bubbles vs headline/props), Bengali correct, props readable. Fix x / `until` / `at` and re-check.
