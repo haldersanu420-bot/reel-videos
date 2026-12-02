@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""YouTube thumbnail (1280x720) maker in the house cartoon style — reuses cartoon_reel.py's characters.
+
+Usage:  python3 tools/thumbnail.py thumb.json out.jpg
+
+thumb.json:
+{
+  "badge": "রায়বাড়ি • পর্ব ১",            # optional
+  "lines": ["কার্ড খুলতেই", "ব্যাংক ফাঁকা!"],   # 2 lines, 2–4 words total ideally
+  "hi": "ফাঁকা", "hi_color": "#FFD400",       # word to colour (yellow/red)
+  "bg": ["#1E88E5", "#0D47A1"],               # gradient
+  "char": {"type": "dad", "mood": "shock", "arm": "phone", "x": 960},
+  "prop": "rupee_fly" | "gold_chain" | null
+}
+"""
+import json, os, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cartoon_reel as cr
+
+TW, TH = 1280, 720
+
+def line_svg(x, y, text, size, hi, hi_color):
+    # draw word by word so one word can be coloured; Bengali shaping stays inside each word
+    parts, out = text.split(" "), []
+    tsp = []
+    for i, w in enumerate(parts):
+        col = hi_color if hi and hi in w else "#FFFFFF"
+        tsp.append(f'<tspan fill="{col}">{cr.esc(w)}{" " if i < len(parts) - 1 else ""}</tspan>')
+    return (f'<text xml:space="preserve" x="{x}" y="{y}" font-family="Hind Siliguri" font-weight="700" font-size="{size}" '
+            f'text-anchor="start" stroke="#1A1A1A" stroke-width="16" stroke-linejoin="round" paint-order="stroke">{"".join(tsp)}</text>')
+
+def prop(kind):
+    if kind == "rupee_fly":
+        s = []
+        for x, y, r, a in ((560, 560, 46, -15), (650, 640, 38, 20), (480, 655, 32, 5)):
+            s.append(f'<g transform="rotate({a},{x},{y})"><circle cx="{x}" cy="{y}" r="{r}" fill="#FFC107" stroke="#2B2B2B" stroke-width="6"/>'
+                     + cr.txt(x, y + r * 0.42, "₹", int(r * 1.2), "#8D6E00", None, 0, font="DejaVu Sans") + "</g>")
+        return "".join(s)
+    if kind == "gold_chain":
+        s = []
+        import math
+        for i in range(14):
+            a = math.pi * (0.1 + 0.8 * i / 13)
+            x, y = 600 + 120 * math.cos(a), 470 + 110 * math.sin(a)
+            s.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="17" fill="#FFC93C" stroke="#2B2B2B" stroke-width="5"/>')
+        s.append('<path d="M600,570 L630,610 L600,650 L570,610 Z" fill="#E53935" stroke="#2B2B2B" stroke-width="5"/>')
+        return "".join(s)
+    return ""
+
+def build(spec):
+    bg1, bg2 = spec.get("bg", ["#1E88E5", "#0D47A1"])
+    c = spec["char"]
+    st = cr.style_of(c)
+    sc = c.get("scale", 0.78)
+    # person() draws feet at FLOOR (1300); lift it so the head sits near the top of the frame
+    fig = cr.person({"id": "t"}, st, 0.3, 0, sc, "stand", c.get("mood", "shock"), c.get("arm", "phone"),
+                    0.0, (0, 0), c.get("face", "left"), 0, 0, True, -4)
+    head_y = cr.FLOOR - 735 * sc
+    dy = 250 - head_y
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{TW}" height="{TH}" viewBox="0 0 {TW} {TH}">',
+         f'<defs><radialGradient id="g" cx="0.75" cy="0.45" r="0.8"><stop offset="0" stop-color="{bg1}"/>'
+         f'<stop offset="1" stop-color="{bg2}"/></radialGradient></defs>',
+         f'<rect width="{TW}" height="{TH}" fill="url(#g)"/>']
+    # burst rays behind the face
+    import math
+    cx, cy = c.get("x", 960), 260
+    for i in range(16):
+        a1, a2 = i * math.pi / 8, i * math.pi / 8 + math.pi / 16
+        s.append(f'<path d="M{cx},{cy} L{cx+900*math.cos(a1):.0f},{cy+900*math.sin(a1):.0f} L{cx+900*math.cos(a2):.0f},{cy+900*math.sin(a2):.0f} Z" fill="#FFFFFF" opacity="0.08"/>')
+    s.append(prop(spec.get("prop")))
+    s.append(f'<g transform="translate({c.get("x", 960)},{dy:.0f})">{fig}</g>')
+    # text block (left)
+    lines, size = spec["lines"], spec.get("size", 112)
+    y0 = 300 if spec.get("badge") else 260
+    for i, ln in enumerate(lines):
+        s.append(line_svg(48, y0 + i * (size + 30), ln, size, spec.get("hi"), spec.get("hi_color", "#FFD400")))
+    if spec.get("badge"):
+        s.append(f'<rect x="40" y="40" width="{len(spec["badge"]) * 22 + 60}" height="78" rx="39" fill="#E53935" stroke="#1A1A1A" stroke-width="6"/>'
+                 + cr.txt(70, 96, spec["badge"], 44, "#FFFFFF", None, 0, anchor="start"))
+    s.append("</svg>")
+    return "".join(s)
+
+def main():
+    spec = json.load(open(sys.argv[1])); out = sys.argv[2]
+    cr.install_fonts()
+    svg = out.rsplit(".", 1)[0] + ".svg"
+    open(svg, "w").write(build(spec))
+    png = out.rsplit(".", 1)[0] + ".png"
+    subprocess.run(["rsvg-convert", "-w", str(TW), "-h", str(TH), svg, "-o", png], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", png, "-q:v", "2", out], check=True)
+    os.remove(svg); os.remove(png)
+    print(out, os.path.getsize(out))
+
+if __name__ == "__main__":
+    main()
