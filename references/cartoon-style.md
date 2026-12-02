@@ -70,7 +70,7 @@ The renderer adds synthesised sound effects (free, no licence): boom + whoosh on
 whoosh on every scene change, pop on every bubble/prop, ding for chat/SMS, click on taps, buzz + screen shake for warnings,
 boom + shake + small jump when someone goes into "shock", coins clinking, error beep on ✗, phone ring for helplines.
 Extra per scene: `"sfx": [{"type": "heartbeat"|"riser"|"sparkle"|"ding"|"boom"|"whoosh"|"pop"|"click"|"coin"|"buzz"|"ring"|"error", "at": word|seconds}]`
-— use `riser` just before a twist and `heartbeat` for suspense. `"sfx": false` at top level turns them off, `"sfx_volume"` scales them.
+— use `riser` just before a twist and `heartbeat` for suspense. MORE real sounds (laughs, victory/fail stingers, boing, door, dog, notification…) and `"ambience": "amb_village"|"amb_night"|…` loops: list in music/CREDITS.md. Use 2–4 extra ones per reel where they fit the story (a laugh on a joke, `fail` on a mistake, `victory` on the lesson) — not on every line. `"sfx": false` at top level turns them off, `"sfx_volume"` scales them.
 Music is louder between lines and automatically ducked under the voice; final mix normalised to −14 LUFS (Shorts loudness).
 A yellow progress bar runs along the bottom (people watch to the end).
 

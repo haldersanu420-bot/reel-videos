@@ -690,6 +690,20 @@ def _t(d):
 def _dec(d, tau):
     return np.exp(-_t(d) / tau)
 
+SFX_DIR = os.path.join(ROOT, "music", "sfx")
+
+def sfx_file(name, max_s=None):
+    """Real CC0 sound from music/sfx/<name>.ogg (see music/CREDITS.md) as mono float at SRF."""
+    p = os.path.join(SFX_DIR, name + ".ogg")
+    if not os.path.exists(p):
+        return None
+    cmd = ["ffmpeg", "-v", "error", "-nostdin", "-i", p, "-ac", "1", "-ar", str(SRF)]
+    if max_s:
+        cmd += ["-t", str(max_s)]
+    raw = subprocess.run(cmd + ["-f", "f32le", "-"], capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, np.float32).copy()
+    return (x / (np.abs(x).max() + 1e-9) * 0.6).astype(np.float32) if len(x) else None
+
 def sfx(name):
     rng = np.random.default_rng(7)
     if name == "whoosh":
@@ -736,7 +750,11 @@ def sfx(name):
             st = int(SRF * 0.08 * i); seg = np.sin(2 * np.pi * f * _t(0.25)) * _dec(0.25, 0.05)
             x[st:st + len(seg)] += seg[:len(x) - st]
     else:
-        return np.zeros(1)
+        x = sfx_file(name, 6)
+        if x is None:
+            print(f"WARNING: unknown sfx '{name}' (no synth, no music/sfx/{name}.ogg)")
+            return np.zeros(1)
+        return x
     return (x / (np.abs(x).max() + 1e-9) * 0.6).astype(np.float32)
 
 GAIN = {"whoosh": 0.55, "pop": 0.6, "boom": 0.9, "ding": 0.5, "click": 0.6, "buzz": 0.45, "coin": 0.35,
@@ -983,6 +1001,14 @@ def main():
                 cache[n] = sfx(n) * GAIN.get(n, 0.5) * spec.get("sfx_volume", 1.0)
             a = int(e * SRF); seg = cache[n][:len(fx) - a]
             fx[a:a + len(seg)] += seg
+    amb = spec.get("ambience")   # e.g. "amb_village" / "amb_night" — quiet background loop for the whole reel
+    if amb:
+        a = sfx_file(amb)
+        if a is not None:
+            a = np.tile(a, int(len(fx) / len(a)) + 1)[:len(fx)] * spec.get("ambience_volume", 0.18)
+            fx += a
+        else:
+            print(f"WARNING: ambience '{amb}' not found")
     fxw = os.path.join(work, "fx.wav")
     with wave.open(fxw, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SRF)
