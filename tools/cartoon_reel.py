@@ -621,11 +621,130 @@ def caption(sents, t):
             return "".join(out)
     return ""
 
+
+# ------------------------------------------------------------------ sound effects (synthesised, free, no licence needed)
+SRF = 44100
+
+def _t(d):
+    return np.arange(int(SRF * d)) / SRF
+
+def _dec(d, tau):
+    return np.exp(-_t(d) / tau)
+
+def sfx(name):
+    rng = np.random.default_rng(7)
+    if name == "whoosh":
+        d = 0.42; n = rng.standard_normal(int(SRF * d))
+        n = np.convolve(n, np.ones(12) / 12, "same")
+        x = n * np.sin(np.pi * _t(d) / d) ** 2
+    elif name == "pop":
+        d = 0.09; tt = _t(d); f = 420 + 900 * tt / d
+        x = np.sin(2 * np.pi * np.cumsum(f) / SRF) * _dec(d, 0.03)
+    elif name == "boom":
+        d = 0.9; tt = _t(d); f = 95 - 50 * tt / d
+        x = np.sin(2 * np.pi * np.cumsum(f) / SRF) * _dec(d, 0.28) + 0.5 * rng.standard_normal(len(tt)) * _dec(d, 0.025)
+        x = np.tanh(2.2 * x)
+    elif name == "ding":
+        d = 0.7
+        x = (np.sin(2 * np.pi * 1568 * _t(d)) + 0.7 * np.sin(2 * np.pi * 2093 * _t(d)) + 0.2 * np.sin(2 * np.pi * 3136 * _t(d))) * _dec(d, 0.22)
+    elif name == "click":
+        d = 0.05
+        x = rng.standard_normal(int(SRF * d)) * _dec(d, 0.004) + 0.6 * np.sin(2 * np.pi * 2600 * _t(d)) * _dec(d, 0.01)
+    elif name == "buzz":
+        d = 0.55; tt = _t(d)
+        x = np.sign(np.sin(2 * np.pi * 150 * tt)) * (np.sin(2 * np.pi * 9 * tt) > 0) * 0.5
+        x = np.convolve(x, np.ones(6) / 6, "same") * np.minimum(1, (d - tt) * 20)
+    elif name == "coin":
+        d = 0.35
+        x = (np.sin(2 * np.pi * 2637 * _t(d)) + 0.8 * np.sin(2 * np.pi * 3951 * _t(d))) * _dec(d, 0.07)
+    elif name == "error":
+        a = np.sign(np.sin(2 * np.pi * 420 * _t(0.13))) * 0.5; b = np.sign(np.sin(2 * np.pi * 300 * _t(0.2))) * 0.5
+        x = np.convolve(np.concatenate([a, np.zeros(400), b]), np.ones(5) / 5, "same")
+    elif name == "ring":
+        d = 0.9; tt = _t(d)
+        x = (np.sin(2 * np.pi * 440 * tt) + np.sin(2 * np.pi * 480 * tt)) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 20 * tt))) * 0.4
+        x *= np.minimum(1, (d - tt) * 15)
+    elif name == "heartbeat":
+        d = 0.18; th = np.sin(2 * np.pi * 52 * _t(d)) * _dec(d, 0.05)
+        x = np.concatenate([th, np.zeros(int(SRF * 0.1)), 0.7 * th, np.zeros(int(SRF * 0.5))])
+        x = np.tile(x, 3)
+    elif name == "riser":
+        d = 1.2; tt = _t(d); f = 200 + 1000 * (tt / d) ** 2
+        x = (0.4 * np.sin(2 * np.pi * np.cumsum(f) / SRF) + 0.3 * np.convolve(rng.standard_normal(len(tt)), np.ones(8) / 8, "same")) * (tt / d) ** 2
+    elif name == "sparkle":
+        x = np.zeros(int(SRF * 0.6))
+        for i, f in enumerate((2093, 2637, 3136, 4186)):
+            st = int(SRF * 0.08 * i); seg = np.sin(2 * np.pi * f * _t(0.25)) * _dec(0.25, 0.05)
+            x[st:st + len(seg)] += seg[:len(x) - st]
+    else:
+        return np.zeros(1)
+    return (x / (np.abs(x).max() + 1e-9) * 0.6).astype(np.float32)
+
+GAIN = {"whoosh": 0.55, "pop": 0.6, "boom": 0.9, "ding": 0.5, "click": 0.6, "buzz": 0.45, "coin": 0.35,
+        "error": 0.45, "ring": 0.45, "heartbeat": 0.9, "riser": 0.5, "sparkle": 0.4}
+
 # ------------------------------------------------------------------ timeline
 class Show:
-    def __init__(self, spec, scenes, sents, env):
-        self.spec, self.scenes, self.sents, self.env = spec, scenes, sents, env
+    def __init__(self, spec, scenes, sents, env, total=60.0):
+        self.spec, self.scenes, self.sents, self.env, self.total = spec, scenes, sents, env, total
         self.cast = spec["cast"]
+        self.events = self.collect_events()
+
+    def collect_events(self):
+        ev = [(0.0, "boom"), (0.02, "whoosh")]
+        for si, sc in enumerate(self.spec["scenes"]):
+            s0 = self.scenes[si][0]
+            if si:
+                ev.append((max(0, s0 - 0.12), "whoosh"))
+            for li, ln in enumerate(sc.get("lines", [])):
+                first = next((q for q in self.sents if q["scene"] == si and q["line"] == li), None)
+                if first is None:
+                    continue
+                if ln.get("bubble"):
+                    ev.append((first["s"], "pop"))
+                for cid, ch in ln.get("set", {}).items():
+                    if ch.get("mood") == "shock":
+                        ev.append((first["s"], "boom"))
+            for p in sc.get("props", []):
+                at = self.word_time(si, p.get("at", 0.15), s0 + 0.15)
+                k = p["type"]
+                if k == "chat":
+                    ev.append((at, "ding"))
+                elif k == "sms":
+                    ev += [(at + 0.3, "ding"), (at + 0.35, "buzz")] + [(at + 0.6 + i * 0.18, "coin") for i in range(7)]
+                elif k == "popup":
+                    ev += [(at, "pop"), (at + 0.25, "pop")]
+                elif k == "warning":
+                    ev.append((at, "buzz"))
+                elif k == "compare":
+                    ev += [(at, "pop"), (at + 0.5, "ding"), (at + 0.9, "error")]
+                elif k == "helpline":
+                    ev.append((at, "ring"))
+                elif k == "hearts":
+                    ev.append((at, "sparkle"))
+                else:
+                    ev.append((at, "pop"))
+                if p.get("tap") is not None:
+                    tt = self.word_time(si, p["tap"], None)
+                    if tt is not None:
+                        ev.append((tt, "click"))
+            for c in sc.get("chars", []):
+                if c.get("tap") is not None:
+                    tt = self.word_time(si, c["tap"], None)
+                    if tt is not None:
+                        ev.append((tt, "click"))
+                if c.get("mood") == "shock" and si:
+                    ev.append((s0 + 0.05, "boom"))
+            for x in sc.get("sfx", []):   # extra sound effects chosen in the spec
+                ev.append((self.word_time(si, x.get("at", 0), s0), x["type"]))
+        return sorted(ev)
+
+    def shake(self, t):
+        a = 0.0
+        for e, n in self.events:
+            if n in ("boom", "buzz") and 0 <= t - e < 0.3:
+                a = max(a, (16 if n == "boom" else 10) * (1 - (t - e) / 0.3))
+        return a
 
     def word_time(self, si, key, default):
         if isinstance(key, (int, float)):
@@ -741,9 +860,16 @@ class Show:
         # camera push-in
         z0, z1 = sc.get("zoom", [1.0, 1.06]) if isinstance(sc.get("zoom"), list) else (1.0, sc.get("zoom", 1.06))
         z = z0 + (z1 - z0) * ease_io(lt / max(0.1, s1 - s0))
+        sh = self.shake(t)
+        z += sh * 0.003
+        dx, dy = sh * math.sin(t * 93), sh * math.cos(t * 71)
         fy = sc.get("focus_y", 1000)
-        body = [f'<g transform="translate(540,{fy}) scale({z:.4f}) translate(-540,{-fy})">' + "".join(world) + "</g>",
-                header(self.spec), caption(self.sents, t)]
+        hk = back(t / 0.35) if t < 0.35 else 1.0
+        prog = clamp(t / self.total)
+        body = [f'<g transform="translate({540+dx:.1f},{fy+dy:.1f}) scale({z:.4f}) translate(-540,{-fy})">' + "".join(world) + "</g>",
+                pop(540, 260, hk, header(self.spec)), caption(self.sents, t),
+                f'<rect x="0" y="{H-16}" width="{W}" height="16" fill="#000" opacity="0.35"/>'
+                f'<rect x="0" y="{H-16}" width="{W*prog:.1f}" height="16" fill="#FFD23F"/>']
         if si > 0 and lt < 0.22:
             body.append(f'<rect width="{W}" height="{H}" fill="#FFF" opacity="{1 - lt/0.22:.2f}"/>')
         return f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">' + "".join(body) + "</svg>"
@@ -771,7 +897,7 @@ def main():
     n = len(audio) // step
     env = np.array([np.sqrt(np.mean(audio[i*step:(i+1)*step] ** 2)) for i in range(n)])
     env = np.clip(env / (np.percentile(env[env > 0.005], 90) + 1e-6 if (env > 0.005).any() else 1), 0, 1)
-    SHOW = Show(spec, scenes, sents, env)
+    SHOW = Show(spec, scenes, sents, env, total)
     nf = int(total * FPS)
     work = os.path.join("/tmp", "cartoon_frames_" + hashlib.md5(out.encode()).hexdigest()[:8])
     shutil.rmtree(work, ignore_errors=True); os.makedirs(work)
@@ -785,18 +911,37 @@ def main():
         return
     with Pool(os.cpu_count() or 2) as p:
         p.map(render_one, [(i, work) for i in range(nf)], chunksize=8)
-    wav = os.path.join(work, "voice.wav")
     import wave
+    wav = os.path.join(work, "voice.wav")
     with wave.open(wav, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((np.clip(audio, -1, 1) * 32767).astype(np.int16).tobytes())
+    fx = np.zeros(int(total * SRF) + SRF, np.float32)
+    if spec.get("sfx", True):
+        cache = {}
+        for e, n in SHOW.events:
+            if n not in cache:
+                cache[n] = sfx(n) * GAIN.get(n, 0.5) * spec.get("sfx_volume", 1.0)
+            a = int(e * SRF); seg = cache[n][:len(fx) - a]
+            fx[a:a + len(seg)] += seg
+    fxw = os.path.join(work, "fx.wav")
+    with wave.open(fxw, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SRF)
+        w.writeframes((np.clip(fx, -1, 1) * 32767).astype(np.int16).tobytes())
     music = spec.get("music")
-    cmd = ["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", os.path.join(work, "f%05d.png"), "-i", wav]
+    cmd = ["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", os.path.join(work, "f%05d.png"), "-i", wav, "-i", fxw]
     if music:
         mp = music if os.path.isabs(music) else (os.path.join(ROOT, music) if os.path.exists(os.path.join(ROOT, music)) else os.path.join(base, music))
-        vol = spec.get("music_volume", 0.12)
-        cmd += ["-i", mp, "-filter_complex",
-                f"[2:a]volume={vol},atrim=0:{total:.2f},afade=t=out:st={max(0, total-1.2):.2f}:d=1.2[m];[1:a]aresample=44100[v];[v][m]amix=inputs=2:normalize=0[a]",
+        vol = spec.get("music_volume", 0.12) * 1.8   # louder between lines, ducked under the voice
+        cmd += ["-stream_loop", "-1", "-i", mp, "-filter_complex",
+                "[1:a]aresample=44100,aformat=channel_layouts=stereo,asplit=2[v][vsc];"
+                f"[3:a]aresample=44100,aformat=channel_layouts=stereo,volume={vol:.3f},atrim=0:{total:.2f},afade=t=out:st={max(0, total-1.2):.2f}:d=1.2[m0];"
+                "[m0][vsc]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=350[m];"
+                "[2:a]aformat=channel_layouts=stereo[fx];"
+                "[v][m][fx]amix=inputs=3:normalize=0,alimiter=limit=0.95,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[a]",
+                "-map", "0:v", "-map", "[a]"]
+    else:
+        cmd += ["-filter_complex", "[1:a]aresample=44100[v];[2:a]aresample=44100[fx];[v][fx]amix=inputs=2:normalize=0,alimiter=limit=0.95,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[a]",
                 "-map", "0:v", "-map", "[a]"]
     cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
             "-t", f"{total:.2f}", "-movflags", "+faststart", out]

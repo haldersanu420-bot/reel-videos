@@ -42,6 +42,15 @@ Top level:
     - `hearts` {x, y}; `svg` {svg, cx, cy} — any custom SVG drawn by you (no copyrighted logos/characters).
 - Bengali text in props must be short. English/digits use font DejaVu Sans automatically only in `chat.file`, `compare`, `helpline`.
 
+## Sound effects + retention editing (automatic)
+The renderer adds synthesised sound effects (free, no licence): boom + whoosh on the first frame (headline slams in),
+whoosh on every scene change, pop on every bubble/prop, ding for chat/SMS, click on taps, buzz + screen shake for warnings,
+boom + shake + small jump when someone goes into "shock", coins clinking, error beep on ✗, phone ring for helplines.
+Extra per scene: `"sfx": [{"type": "heartbeat"|"riser"|"sparkle"|"ding"|"boom"|"whoosh"|"pop"|"click"|"coin"|"buzz"|"ring"|"error", "at": word|seconds}]`
+— use `riser` just before a twist and `heartbeat` for suspense. `"sfx": false` at top level turns them off, `"sfx_volume"` scales them.
+Music is louder between lines and automatically ducked under the voice; final mix normalised to −14 LUFS (Shorts loudness).
+A yellow progress bar runs along the bottom (people watch to the end).
+
 ## Story rules for this style
 - 8–10 scenes, 40–50 s, 90–110 spoken words. Scene changes every 3–7 s.
 - Open mid-action with a character's shouted line (bubble). One twist. End: lesson by narrator + last bubble line that loops back to the first line.
