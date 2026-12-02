@@ -47,7 +47,44 @@ def prop(kind):
         return "".join(s)
     return ""
 
+def build_center(spec):
+    """Shorts-safe layout: YouTube shows only the middle ~405 px strip (x 438–842) on Shorts surfaces,
+    so headline + face sit in the centre; props/rays fill the sides for the wide view."""
+    import math
+    bg1, bg2 = spec.get("bg", ["#1E88E5", "#0D47A1"])
+    c = spec["char"]; st = cr.style_of(c); sc = c.get("scale", 0.62)
+    fig = cr.person({"id": "t"}, st, 0.3, 0, sc, "stand", c.get("mood", "shock"), c.get("arm", "phone"),
+                    0.0, (0, 0), c.get("face", "left"), 0, 0, True, 0)
+    head_y = cr.FLOOR - 735 * sc
+    dy = spec.get("head_y", 450) - head_y
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{TW}" height="{TH}" viewBox="0 0 {TW} {TH}">',
+         f'<defs><radialGradient id="g" cx="0.5" cy="0.6" r="0.75"><stop offset="0" stop-color="{bg1}"/>'
+         f'<stop offset="1" stop-color="{bg2}"/></radialGradient></defs>',
+         f'<rect width="{TW}" height="{TH}" fill="url(#g)"/>']
+    cx, cy = 640, 470
+    for i in range(16):
+        a1, a2 = i * math.pi / 8, i * math.pi / 8 + math.pi / 16
+        s.append(f'<path d="M{cx},{cy} L{cx+900*math.cos(a1):.0f},{cy+900*math.sin(a1):.0f} L{cx+900*math.cos(a2):.0f},{cy+900*math.sin(a2):.0f} Z" fill="#FFFFFF" opacity="0.09"/>')
+    p = spec.get("prop")
+    if p:  # side props, mirrored
+        s.append(f'<g transform="translate(-330,80)">{prop(p)}</g><g transform="translate(1280,80) scale(-1,1) translate(-330,0)">{prop(p)}</g>')
+    s.append(f'<g transform="translate(640,{dy:.0f})">{fig}</g>')
+    size = spec.get("size", 74)
+    for i, ln in enumerate(spec["lines"]):
+        parts = ln.split(" ")
+        tsp = "".join(f'<tspan fill="{spec.get("hi_color", "#FFD400") if spec.get("hi") and spec["hi"] in w else "#FFFFFF"}">{cr.esc(w)}{" " if j < len(parts)-1 else ""}</tspan>'
+                      for j, w in enumerate(parts))
+        s.append(f'<text xml:space="preserve" x="640" y="{110 + i * (size + 22)}" font-family="Hind Siliguri" font-weight="700" font-size="{size}" '
+                 f'text-anchor="middle" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round" paint-order="stroke">{tsp}</text>')
+    if spec.get("badge"):
+        s.append(f'<rect x="460" y="{TH-78}" width="360" height="58" rx="29" fill="#E53935" stroke="#1A1A1A" stroke-width="5"/>'
+                 + cr.txt(640, TH - 36, spec["badge"], 34, "#FFFFFF", None, 0))
+    s.append("</svg>")
+    return "".join(s)
+
 def build(spec):
+    if spec.get("layout") == "center":
+        return build_center(spec)
     bg1, bg2 = spec.get("bg", ["#1E88E5", "#0D47A1"])
     c = spec["char"]
     st = cr.style_of(c)

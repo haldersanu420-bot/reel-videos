@@ -1,2 +1,24 @@
-{"badge":"রায়বাড়ি • পর্ব ১","lines":["বিয়ের কার্ড খুলতেই","ব্যাংক ফাঁকা!"],"hi":"ফাঁকা","hi_color":"#FFD400","size":100,
- "bg":["#29B6F6","#0D47A1"],"char":{"type":"dad","mood":"shock","arm":"phone","x":1010,"scale":0.8},"prop":"rupee_fly"}
+{
+ "badge": "রায়বাড়ি • পর্ব ১",
+ "lines": [
+  "কার্ড খুলতেই",
+  "ব্যাংক ফাঁকা!"
+ ],
+ "hi": "ফাঁকা",
+ "hi_color": "#FFD400",
+ "size": 76,
+ "bg": [
+  "#29B6F6",
+  "#0D47A1"
+ ],
+ "char": {
+  "type": "dad",
+  "mood": "shock",
+  "arm": "phone",
+  "x": 1010,
+  "scale": 0.7
+ },
+ "prop": "rupee_fly",
+ "layout": "center",
+ "head_y": 400
+}
