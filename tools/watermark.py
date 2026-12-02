@@ -2,7 +2,7 @@
 """Copyright watermark for every reel (owner's rule, 2 Dec 2026).
 
 Two burned-in layers:
-  1. Corner badge, top-left (x36, y150), 75% opacity: dark terracotta pill with a
+  1. Corner badge, very top-left (x24, y6, 80% size), 75% opacity: dark terracotta pill with a
      cream border, the round "বাঁকুড়ার ঘোড়া" logo + "© শুভ্রনীল হালদার".
   2. Moving mark: faint white "© শুভ্রনীল হালদার" that jumps every 6 s between
      5 spots (y = 30/48/62/40/22 % of height) so it can't be cropped or blurred out.
@@ -26,7 +26,8 @@ LOGO_SVG = os.path.join(ASSETS, "logo_horse.svg")
 BADGE = os.path.join(ASSETS, "watermark_badge.png")
 MOVING = os.path.join(ASSETS, "watermark_moving.png")
 TEXT = "© শুভ্রনীল হালদার"
-BADGE_XY = (36, 150)
+BADGE_XY = (24, 6)    # top strip above the "রায়বাড়ি • পর্ব N" pill — (36,150) covered the headline
+BADGE_SCALE = 0.8
 SPOTS_Y = [0.30, 0.48, 0.62, 0.40, 0.22]   # fraction of video height
 SPOTS_X = [0.10, 0.22, 0.08, 0.18, 0.14]   # fraction of width (left side, away from right buttons)
 STEP = 6                                   # seconds per spot
@@ -65,6 +66,7 @@ def make():
     d.text((pad + logo_s + gap, h / 2 - th / 2 - tb[1]), TEXT, font=f, fill=(255, 255, 255, 255))
     a = img.getchannel("A").point(lambda v: int(v * 0.75))
     img.putalpha(a)
+    img = img.resize((int(w * BADGE_SCALE), int(h * BADGE_SCALE)), Image.LANCZOS)
     img.save(BADGE)
     # 2. moving mark
     f2 = _font(44)
