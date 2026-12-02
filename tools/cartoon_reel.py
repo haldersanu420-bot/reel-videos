@@ -203,6 +203,7 @@ TYPES = {
     "mom":     dict(skin="#E8AE84", hair="bun_black", bindi=True, female=True, top="saree", top_c="#E8505B", border_c="#FFC93C", bottom="saree", bottom_c="#E8505B"),
     "daughter":dict(skin="#E6AC80", hair="long_black", female=True, bindi=False, top="kurti", top_c="#8E5BD0", bottom="pants", bottom_c="#F2E6FF"),
     "uncle":   dict(skin="#D79E72", hair="short_grey", moustache="#3A3A3A", top="shirt", top_c="#3BAA6E", bottom="pants", bottom_c="#5A5A5A"),
+    "grandpa": dict(skin="#E2AE85", hair="bald_grey", glasses=True, moustache="#F2F2F2", top="shirt", top_c="#F5F1E6", bottom="dhoti", bottom_c="#F5F1E6"),
     "grandma": dict(skin="#E4B48E", hair="bun_grey", glasses=True, female=True, bindi=False, top="saree", top_c="#F5F1E6", border_c="#C62828", bottom="saree", bottom_c="#F5F1E6"),
     "man":     dict(skin="#D9A273", hair="short_black", moustache="#2B2B2B", top="shirt", top_c="#F39C12", bottom="pants", bottom_c="#4A4A6A"),
     "woman":   dict(skin="#E2A87C", hair="long_black", female=True, bindi=True, top="kurti", top_c="#16A085", bottom="pants", bottom_c="#F7F1E3"),
