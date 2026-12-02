@@ -17,7 +17,7 @@ It also writes `out.mp4.timing.json` (duration, scene times).
 ## JSON spec
 Top level:
 - `badge` (small red pill, e.g. "#সাবধান", "#টাকার_শিক্ষা"), `headline`: [white line, big yellow line] — the hook, shown the whole time (max ~18 chars per line).
-- `music` (path in `music/`), `music_volume` (0.10–0.13), `rate` (voice speed, "+12%").
+- `music` (path in `music/`), `music_volume` (0.10–0.13), `rate` (free-voice speed, default "+20%"), `premade_speed` (ElevenLabs tempo, default 1.12).
 - `cast`: id → `{type, label, voice, pitch}`. `narrator` has only voice/pitch.
   - types: `dad` (glasses, grey moustache, sweater, dhoti), `mom` (saree, bun, bindi), `son` (blue t-shirt), `daughter` (kurti, long hair),
     `uncle` (green shirt), `grandma` (white saree, glasses), `man`, `woman`. Override colours with `top_c`, `bottom_c`, `border_c`, `hair`, `glasses`, `moustache`, `bindi`.
@@ -41,6 +41,29 @@ Top level:
     - `card` {lines, red, size, bg, x, y} — pill info card (amount, date, lesson line).
     - `hearts` {x, y}; `svg` {svg, cx, cy} — any custom SVG drawn by you (no copyrighted logos/characters).
 - Bengali text in props must be short. English/digits use font DejaVu Sans automatically only in `chat.file`, `compare`, `helpline`.
+
+## Voice — fast, punchy delivery; ElevenLabs while free credits last (owner, 2 Dec)
+Owner wants a FAST, energetic way of talking. Default free voice: edge-tts at `"rate": "+20%"` with very short pauses (built in).
+ElevenLabs (better, more natural) is used ONLY while the free monthly credits last — never buy credits/upgrade:
+1. Network check (free): `curl -sS -o /dev/null -w "%{http_code}" https://elevenlabsusercontent.com/` — if curl fails with
+   "CONNECT tunnel failed, response 403", the sandbox cannot download ElevenLabs audio → skip ElevenLabs, use edge-tts. Note it in the log.
+2. Credits check: ElevenLabs `account_get_usage` → left = character_limit − character_count. Count the characters of all line texts.
+   Use ElevenLabs only if left ≥ total + 1500. Otherwise edge-tts.
+3. For EACH line: `creative_generate_speech` (model_id `eleven_v4`, `generations_count` 1, one shared flow_id for the reel;
+   never call twice for the same line — that charges twice), then ONE `creative_get_flow_run_status` call when done to read
+   `media[0].url` and `media[0].words`. Put them on the line: `"audio": {"url": "<media url>", "words": [<words array as given>]}`.
+   You can add ElevenLabs v4 tags in the prompt text for emotion, e.g. `[shouting] বাবা, ওটা খুলো না!`, `[whispering]`, `[excited]`.
+4. Render as usual. The renderer downloads the clips, speeds them up (`"premade_speed": 1.12`), trims pauses and syncs mouths/captions.
+   If ANY clip can't be downloaded it prints `WARN … -> free voice for whole reel` and uses edge-tts for everything (never mixed).
+   The log line "voice engine: elevenlabs|edge-tts" says which was used — write it in the reel log.
+ElevenLabs voice casting (same every reel):
+| role | voice_id | name |
+|---|---|---|
+| narrator | TMEKx8dp8tMyjFHMU2YO | Palak M (Kolkata, upbeat) |
+| dad / older man | focRz1Qun8dVsHF20Ca4 | owner's West-Bengal village-uncle voice |
+| son / young man | 43eZeUNnv7baPqgMdKGX | Mahtab Sayem |
+| mom / woman / daughter | bAflOx3qWJ0dSskWpOUH | Israt |
+Keep the `voice`/`pitch` edge-tts fields in cast too (used for fallback).
 
 ## Sound effects + retention editing (automatic)
 The renderer adds synthesised sound effects (free, no licence): boom + whoosh on the first frame (headline slams in),

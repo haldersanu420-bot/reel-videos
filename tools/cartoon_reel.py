@@ -64,45 +64,102 @@ def pcm(path):
 def sentence_split(text):
     return [s.strip() for s in re.split(r"(?<=[।!?])\s+", text.strip()) if s.strip()]
 
+def fetch_premade(spec):
+    """Download ElevenLabs (or any) pre-made line audio given as line["audio"] = {"url", "words"}.
+    All-or-nothing: if any line can't be fetched, every line falls back to the free edge-tts voice
+    (mixing two voice engines in one reel sounds wrong). Returns {(si, li): (pcm, words)} or {}."""
+    out = {}
+    for si, sc in enumerate(spec["scenes"]):
+        for li, ln in enumerate(sc.get("lines", [])):
+            au = ln.get("audio")
+            if not au:
+                continue
+            if not isinstance(au, dict) or not au.get("url") or not au.get("words"):
+                print("WARN premade audio missing url/words -> free voice for whole reel"); return {}
+            f = os.path.join(CACHE, "el_" + hashlib.md5(au["url"].split("?")[0].encode()).hexdigest() + ".mp3")
+            if not os.path.exists(f) or os.path.getsize(f) < 1000:
+                r = subprocess.run(["curl", "-sSfL", "--max-time", "60", "-o", f, au["url"]], capture_output=True, text=True)
+                if r.returncode or not os.path.exists(f) or os.path.getsize(f) < 1000:
+                    print(f"WARN cannot download premade audio ({r.stderr.strip()[:120]}) -> free voice for whole reel")
+                    return {}
+            out[(si, li)] = (pcm(f), [w for w in au["words"] if w.get("type", "word") == "word"])
+    return out
+
 def build_audio(spec):
     """Returns (audio float32 array, scene_ranges, sentences) with global timings."""
     os.makedirs(CACHE, exist_ok=True)
     cast = spec["cast"]
-    rate = spec.get("rate", "+12%")
-    gap_s, gap_l, gap_sc = 0.16, 0.28, 0.32
-    pieces, t = [], 0.25
+    rate = spec.get("rate", "+20%")            # owner wants fast, punchy delivery
+    speed = float(spec.get("premade_speed", 1.12))  # tempo-up for pre-made (ElevenLabs) clips, pitch kept
+    gap_s, gap_l, gap_sc = 0.08, 0.14, 0.22
+    premade = fetch_premade(spec)
+    spec["_voice_engine"] = "elevenlabs" if premade else "edge-tts"
+    pieces, t = [], 0.2
     pieces.append(np.zeros(int(SR * t), np.float32))
     scenes, sents = [], []
+
+    def add_clip(clip, words, who, si, li):
+        nonlocal t
+        ws = [{"s": t + w["start"], "e": t + w["end"], "t": w["text"]} for w in words]
+        sents.append({"who": who, "scene": si, "line": li, "s": t, "e": t + len(clip) / SR, "words": ws})
+        pieces.append(clip); t += len(clip) / SR
+        pieces.append(np.zeros(int(SR * gap_s), np.float32)); t += gap_s
+
     for si, sc in enumerate(spec["scenes"]):
         s_start = t
         for li, ln in enumerate(sc.get("lines", [])):
             who = ln.get("who", "narrator")
             v = cast.get(who, {})
-            voice = v.get("voice", spec.get("voice", "bn-IN-BashkarNeural"))
-            pitch = v.get("pitch", "+0Hz")
-            for s in sentence_split(ln["text"]):
-                key = hashlib.md5(f"{s}|{voice}|{rate}|{pitch}".encode()).hexdigest()
-                f = os.path.join(CACHE, key + ".mp3")
-                if not os.path.exists(f + ".json"):
-                    _tts(s, voice, rate, pitch, f)
-                words = json.load(open(f + ".json"))
-                a = pcm(f)
-                if words:
-                    a0 = max(0, int((words[0]["start"] - 0.05) * SR))
-                    a1 = min(len(a), int((words[-1]["end"] + 0.14) * SR))
-                    off = words[0]["start"] - 0.05
-                else:
-                    a0, a1, off = 0, len(a), 0
+            if (si, li) in premade:
+                a, words = premade[(si, li)]
+                a0 = max(0, int((words[0]["start"] - 0.04) * SR)); a1 = min(len(a), int((words[-1]["end"] + 0.12) * SR))
+                off = words[0]["start"] - 0.04
                 clip = a[a0:a1]
-                toks = s.split()
-                disp = toks if len(toks) == len(words) else [w["text"] for w in words]
-                if disp and len(toks) != len(words):
-                    disp[-1] += s[-1] if s[-1] in "।!?" else ""
-                ws = [{"s": t + w["start"] - off, "e": t + w["end"] - off, "t": d} for w, d in zip(words, disp)]
-                sents.append({"who": who, "scene": si, "line": li, "s": t, "e": t + len(clip) / SR, "words": ws})
-                pieces.append(clip)
-                t += len(clip) / SR
+                if abs(speed - 1) > 0.01:
+                    tmp = os.path.join(CACHE, "sp.wav"); tmp2 = os.path.join(CACHE, "sp2.wav")
+                    import wave
+                    with wave.open(tmp, "wb") as w:
+                        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+                        w.writeframes((np.clip(clip, -1, 1) * 32767).astype(np.int16).tobytes())
+                    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-filter:a", f"atempo={speed}", tmp2], check=True)
+                    clip = pcm(tmp2)
+                ws = [{"start": (w["start"] - off) / speed, "end": (w["end"] - off) / speed, "text": w["text"]} for w in words]
+                # split captions into sentences at ।!? but keep the audio as one piece
+                chunk, c0 = [], 0.0
+                groups = []
+                for w in ws:
+                    chunk.append(w)
+                    if w["text"][-1:] in "।!?":
+                        groups.append(chunk); chunk = []
+                if chunk:
+                    groups.append(chunk)
+                for gi, g in enumerate(groups):
+                    gs = max(0, g[0]["start"] - 0.02)
+                    ge = groups[gi + 1][0]["start"] - 0.02 if gi + 1 < len(groups) else len(clip) / SR
+                    part = clip[int(gs * SR):int(ge * SR)]
+                    add_clip(part, [{"start": w["start"] - gs, "end": w["end"] - gs, "text": w["text"]} for w in g], who, si, li)
+                    t -= gap_s; pieces.pop()           # no extra gap inside one ElevenLabs line
                 pieces.append(np.zeros(int(SR * gap_s), np.float32)); t += gap_s
+            else:
+                voice = v.get("voice", spec.get("voice", "bn-IN-BashkarNeural"))
+                pitch = v.get("pitch", "+0Hz")
+                for s in sentence_split(ln["text"]):
+                    key = hashlib.md5(f"{s}|{voice}|{rate}|{pitch}".encode()).hexdigest()
+                    f = os.path.join(CACHE, key + ".mp3")
+                    if not os.path.exists(f + ".json"):
+                        _tts(s, voice, rate, pitch, f)
+                    words = json.load(open(f + ".json"))
+                    a = pcm(f)
+                    if words:
+                        a0 = max(0, int((words[0]["start"] - 0.04) * SR)); a1 = min(len(a), int((words[-1]["end"] + 0.12) * SR))
+                        off = words[0]["start"] - 0.04
+                    else:
+                        a0, a1, off = 0, len(a), 0
+                    toks = s.split()
+                    disp = toks if len(toks) == len(words) else [w["text"] for w in words]
+                    if disp and len(toks) != len(words):
+                        disp[-1] += s[-1] if s[-1] in "।!?" else ""
+                    add_clip(a[a0:a1], [{"start": w["start"] - off, "end": w["end"] - off, "text": d} for w, d in zip(words, disp)], who, si, li)
             pieces.append(np.zeros(int(SR * (gap_l - gap_s)), np.float32)); t += gap_l - gap_s
         hold = float(sc.get("hold", 0))
         if hold:
@@ -111,6 +168,7 @@ def build_audio(spec):
         scenes.append((s_start if si else 0.0, t))
     pieces.append(np.zeros(int(SR * 0.5), np.float32)); t += 0.5
     scenes[-1] = (scenes[-1][0], t)
+    print(f"voice engine: {spec['_voice_engine']}")
     return np.concatenate(pieces), scenes, sents
 
 # ------------------------------------------------------------------ helpers
