@@ -96,3 +96,10 @@ Every agent reads this file before working. If a task prompt conflicts with the 
 - এই রিপো (`haldersanu420-bot/reel-videos`): `tools/` (রেন্ডার, ভয়েস, ছবি), `fonts/`, `music/` + `CREDITS.md`, `examples/project.json`, `connector/worker.js` (Gemini কানেক্টর, Cloudflare Worker `reel-videos`)।
 - Gemini কানেক্টর: শুধু লেখার কাজে (হুক/আইডিয়ার দ্বিতীয় মত)। ছবির জন্য বিলিং লাগে — চালু নেই, তাই ছবি Pollinations থেকে।
 - নেটওয়ার্কে অ্যালাউ করা: speech.platform.bing.com, image.pollinations.ai, incompetech.com, GitHub।
+
+## ৯. রিপোতে push-এর অনুমতি (owner, ২ ডিসেম্বর — আর যেন না আটকায়)
+
+- কাজ শুরুতেই: `git -c push.negotiate=true push --dry-run origin HEAD:main`।
+- "not enabled for this session" / 403 / access denied এলে: **add_repo(owner "haldersanu420-bot", repo "reel-videos", access "push")** একবার ডাকো (ToolSearch দিয়ে লোড করো), তারপর আবার dry-run। এভাবে ঠিক হয়ে যায় (২ ডিসেম্বর পরীক্ষা করা)।
+- তারপরও না হলে: কাজটা শেষ করে ফাইল মালিককে পাঠাও, খাতার "Problems"-এ এক লাইন লেখো।
+- থাম্বনেল: `tools/thumbnail.py`, সবসময় `"layout":"center"` (Shorts-এ শুধু মাঝের অংশ দেখায়); vidIQ-এ commit-pinned raw লিংক দাও।
