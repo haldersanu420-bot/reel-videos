@@ -31,6 +31,7 @@ Top level:
      Characters automatically look at whoever is speaking; the speaker's mouth moves with the voice.
   - `lines`: `{who, text, bubble: true/false, red: "words to colour red", bubble_text, set: {charId: {mood/arm/look…}}}` — `set` changes a character from that line on (shock = small jump).
      Dialogue of a character → `bubble: true`. Narrator lines have no bubble.
+     **No text on faces (owner, 3 Dec):** the renderer places every bubble itself — above the head if there is room under the headline, else beside the head, else under the chin with the tail pointing up — and never on any character's face. Yellow captions start at y 1565 (below floor + name tags) and shrink instead of growing upward. Keep big characters (scale ≥ 0.95 + zoom) away from the headline: their heads can slide under it.
   - `props` (appear with a pop at `at` = seconds from scene start, a word in that scene, or "line:N"; optional `until`, `tap`):
     - `chat` {name, msg, file, x, y, tap} — WhatsApp-style chat card (no brand logos).
     - `popup` {lines[3], red, yes, no, tap} — big phone with a permission popup; a finger presses "yes" on `tap`.

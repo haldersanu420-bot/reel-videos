@@ -674,26 +674,70 @@ def wrap_words(words, maxc):
         lines.append(cur)
     return lines
 
-def bubble(cx, bottom, text, red, k, tail_x):
-    words = text.split()
-    reds = set(red.split()) if red else set()
-    lines = wrap_words(words, 20)
-    size = 56
+def bubble_box(text, wrap):
+    lines = wrap_words(text.split(), wrap)
     maxlen = max(sum(len(w) + 1 for w in l) for l in lines)
-    w = clamp(maxlen * 26 + 90, 280, 960)
-    h = len(lines) * 72 + 52
-    x = clamp(cx - w / 2, 30, W - 30 - w)
-    y = max(445, bottom - h)
-    tx = clamp(tail_x, x + 60, x + w - 60)
+    return lines, clamp(maxlen * 26 + 90, 280, 960), len(lines) * 72 + 52
+
+def bubble_draw(x, y, w, h, lines, red, k, tip, side):
+    """Speech bubble with its tail pointing at `tip` (the speaker's mouth/head) from the bottom, left or right edge."""
+    reds = set(red.split()) if red else set()
+    tpx, tpy = tip
+    if side == "up":
+        bx = clamp(tpx, x + 60, x + w - 60)
+        tail = f'M{bx-30},{y+4} L{tpx:.1f},{tpy:.1f} L{bx+30},{y+4} Z'
+        cover = f'<rect x="{bx-27}" y="{y-8}" width="58" height="22" fill="#FFF8E7"/>'
+    elif side == "down":
+        bx = clamp(tpx, x + 60, x + w - 60)
+        tail = f'M{bx-30},{y+h-4} L{tpx:.1f},{tpy:.1f} L{bx+30},{y+h-4} Z'
+        cover = f'<rect x="{bx-27}" y="{y+h-14}" width="58" height="22" fill="#FFF8E7"/>'
+    else:
+        ex = x + w - 4 if side == "right" else x + 4
+        by = clamp(tpy, y + 40, y + h - 40)
+        tail = f'M{ex},{by-26} L{tpx:.1f},{tpy:.1f} L{ex},{by+26} Z'
+        cx0 = ex - 14 if side == "right" else ex - 8
+        cover = f'<rect x="{cx0}" y="{by-23}" width="22" height="50" fill="#FFF8E7"/>'
     body = (f'<rect x="{x+10}" y="{y+12}" width="{w}" height="{h}" rx="34" fill="#000" opacity="0.18"/>'
-            f'<path d="M{tx-30},{y+h-4} L{tx+5},{y+h+62} L{tx+34},{y+h-4} Z" fill="#FFF8E7" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
-            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="34" fill="#FFF8E7" stroke="{OL}" stroke-width="{SW}"/>'
-            f'<rect x="{tx-27}" y="{y+h-14}" width="58" height="22" fill="#FFF8E7"/>')
+            f'<path d="{tail}" fill="#FFF8E7" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="34" fill="#FFF8E7" stroke="{OL}" stroke-width="{SW}"/>' + cover)
     for i, l in enumerate(lines):
         spans = "".join(f'<tspan fill="{"#E53935" if (wd in reds or wd.rstrip("!?।,") in reds) else OL}">{esc(wd)} </tspan>' for wd in l)
         body += (f'<text xml:space="preserve" x="{x + w/2:.1f}" y="{y + 74 + i*72:.1f}" font-family="Hind Siliguri" font-weight="700" '
-                 f'font-size="{size}" text-anchor="middle">{spans}</text>')
-    return pop(tx, y + h + 60, k, body)
+                 f'font-size="56" text-anchor="middle">{spans}</text>')
+    return pop(tpx, tpy, k, body)
+
+def _overlap(a, b):
+    return max(0, min(a[2], b[2]) - max(a[0], b[0])) * max(0, min(a[3], b[3]) - max(a[1], b[1]))
+
+def place_bubble(text, speaker, faces, top, bottom, width=W):
+    """Owner 3 Dec: bubbles/captions were landing on the characters' faces. Try above the head, then
+    beside it (left/right, narrower wraps), and keep the spot that covers the least of ANY face.
+    speaker/faces = (cx, cy, r) in screen pixels. Returns (x, y, w, h, lines, tip, side)."""
+    fx, fy, fr = speaker
+    boxes = [(cx - r * 1.3, cy - r * 1.4, cx + r * 1.3, cy + r * 1.15) for cx, cy, r in faces]
+    best = None
+    for pref, wrap in enumerate((20, 15, 11)):
+        lines, w, h = bubble_box(text, wrap)
+        cands = []
+        # 1) above the head, tail down to the top of the head
+        x = fx + (-140 if fx > width / 2 else 140) - w / 2
+        cands.append((0, x, fy - fr * 1.3 - 55 - h, "down", (fx, fy - fr * 1.2)))
+        # 2) beside the head (toward the centre first), tail sideways to the mouth
+        sides = ("left", "right") if fx > width / 2 else ("right", "left")
+        for si, sd in enumerate(sides):
+            x = fx - fr * 1.3 - 45 - w if sd == "left" else fx + fr * 1.3 + 45
+            tip = (fx - fr * 0.95, fy + fr * 0.2) if sd == "left" else (fx + fr * 0.95, fy + fr * 0.2)
+            cands.append((1 + si, x, fy - h * 0.6, "right" if sd == "left" else "left", tip))
+        # 3) under the chin (over the body), tail up to the mouth — never on a face
+        cands.append((3, x if False else fx - w / 2, fy + fr * 1.15 + 50, "up", (fx, fy + fr * 0.85)))
+        for order, x, y, side, tip in cands:
+            x = clamp(x, 30, width - 30 - w); y = clamp(y, top, bottom - h)
+            rect = (x, y, x + w, y + h)
+            cover = sum(_overlap(rect, bx) for bx in boxes)
+            score = cover * 10 + order * 400 + pref * 900
+            if best is None or score < best[0]:
+                best = (score, (x, y, w, h, lines, tip, side))
+    return best[1]
 
 def name_tag(x, y, label):
     w = len(label) * 21 + 60
@@ -712,19 +756,26 @@ def header(spec):
         s += txt(540, 368, hl[1], 120, "#FFD23F", OL, 20)
     return s
 
-def caption(sents, t, wrap=19, x=540, ybase=1650, size=84, gap=105):
+def caption(sents, t, wrap=20, x=540, ybase=None, size=80, gap=96, ytop=1565, maxlines=3):
+    """Word-by-word captions. Portrait: first line at `ytop` (below the floor and name tags, never on a face),
+    lines go DOWN; if a sentence needs more than `maxlines` lines it gets smaller. Landscape passes `ybase`
+    (last line's baseline) to keep the old bottom-up layout."""
     for c in sents:
         if c["words"] and c["words"][0]["s"] - 0.1 <= t <= c["words"][-1]["e"] + 0.3:
-            lines = wrap_words([w["t"] for w in c["words"]], wrap)
+            ws = [w["t"] for w in c["words"]]
+            lines = wrap_words(ws, wrap)
+            sz, gp = size, gap
+            while len(lines) > maxlines and sz > 56:
+                sz -= 8; gp = int(gp * 0.9); lines = wrap_words(ws, int(wrap * size / sz))
             out, idx = [], 0
-            y0 = ybase - (len(lines) - 1) * gap
+            y0 = (ybase - (len(lines) - 1) * gp) if ybase is not None else ytop
             for i, l in enumerate(lines):
                 spans = ""
                 for _ in l:
                     wd = c["words"][idx]; idx += 1
                     on = wd["s"] <= t < wd["e"] + 0.08
                     spans += f'<tspan fill="{"#FFD23F" if on else "#FFFFFF"}">{esc(wd["t"])} </tspan>'
-                out.append(f'<text xml:space="preserve" x="{x}" y="{y0 + i*gap}" font-family="Hind Siliguri" font-weight="700" font-size="{size}" '
+                out.append(f'<text xml:space="preserve" x="{x}" y="{y0 + i*gp}" font-family="Hind Siliguri" font-weight="700" font-size="{sz}" '
                            f'text-anchor="middle" stroke="{OL}" stroke-width="16" stroke-linejoin="round" paint-order="stroke">{spans}</text>')
             return "".join(out)
     return ""
@@ -980,23 +1031,20 @@ class Show:
             if t >= at and (until is None or t < until):
                 tap = self.word_time(si, p["tap"], None) if p.get("tap") is not None else None
                 world.append(prop_svg(p, t, at, tap))
-        # bubble for current spoken line
-        for s in self.sents:
-            if s["scene"] != si:
+        # bubble for current spoken line (placed after the camera is known, in screen space)
+        bub = None
+        for s_ in self.sents:
+            if s_["scene"] != si:
                 continue
-            ln = sc["lines"][s["line"]]
-            if not ln.get("bubble") or s["who"] not in pos:
+            ln = sc["lines"][s_["line"]]
+            if not ln.get("bubble") or s_["who"] not in pos:
                 continue
-            same = [q for q in self.sents if q["scene"] == si and q["line"] == s["line"]]
-            if same[0] is not s:
+            same = [q for q in self.sents if q["scene"] == si and q["line"] == s_["line"]]
+            if same[0] is not s_:
                 continue
             a, b = same[0]["s"], same[-1]["e"] + 0.5
             if a - 0.05 <= t <= b:
-                x, scl, pose = pos[s["who"]]
-                head_top = FLOOR + scl * ((-735 + (60 if pose == "sit" else 0)) - 108)
-                bx = clamp(x + (-140 if x > 540 else 140), 200, 880)
-                world.append(bubble(bx, head_top - 70, ln.get("bubble_text", ln["text"]), ln.get("red", ""),
-                                    back((t - a) / 0.3), x))
+                bub = (s_["who"], ln, a)
         # camera push-in
         z0, z1 = sc.get("zoom", [1.0, 1.06]) if isinstance(sc.get("zoom"), list) else (1.0, sc.get("zoom", 1.06))
         z = z0 + (z1 - z0) * ease_io(lt / max(0.1, s1 - s0))
@@ -1004,6 +1052,26 @@ class Show:
         z += sh * 0.003
         dx, dy = sh * math.sin(t * 93), sh * math.cos(t * 71)
         fy = sc.get("focus_y", 1000)
+        if bub is not None:
+            land = self.spec.get("aspect") == "16:9"
+            def scr(px, py):
+                return 540 + (px - 540) * z, fy + (py - fy) * z
+            faces, spk = [], None
+            for cid, (px, pscl, ppose) in pos.items():
+                if ppose == "sleep":
+                    hx, hy, r = px - 200 * pscl, FLOOR - 330 * pscl, 110 * pscl
+                else:
+                    hx, hy, r = px, FLOOR + pscl * (-735 + (60 if ppose == "sit" else 0)), 112 * pscl
+                sx, sy = scr(hx, hy)
+                faces.append((sx, sy, r * z))
+                if cid == bub[0]:
+                    spk = faces[-1]
+            # portrait: below the headline, above the captions; 16:9: inside the visible band
+            top, bottom = (445, 1420) if not land else (175, 1330)
+            x, y, w, h, lines, tip, side = place_bubble(bub[1].get("bubble_text", bub[1]["text"]), spk, faces, top, bottom)
+            inv = f'translate(540,{fy}) scale({1/z:.4f}) translate(-540,{-fy})'
+            world.append(f'<g transform="{inv}">' + bubble_draw(x, y, w, h, lines, bub[1].get("red", ""),
+                                                               back((t - bub[2]) / 0.3), tip, side) + '</g>')
         hk = back(t / 0.35) if t < 0.35 else 1.0
         prog = clamp(t / self.total)
         body = [f'<g transform="translate({540+dx:.1f},{fy+dy:.1f}) scale({z:.4f}) translate(-540,{-fy})">' + "".join(world) + "</g>",
