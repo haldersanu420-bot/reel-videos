@@ -78,7 +78,7 @@ Music is a soft bed (`music_volume` default 0.10, use 0.08–0.11), ducked hard 
 A yellow progress bar runs along the bottom (people watch to the end).
 
 ## Story rules for this style
-- 8–10 scenes, 50–65 s, 85–100 spoken words (story pace — fewer words, not faster voice). Scene changes every 4–8 s.
+- **VIRAL v2 (owner, 3 Dec 18:37) — replaces 50–65 s:** 6–7 scenes, **30–40 s, 55–70 spoken words** (story pace — fewer words, not faster voice). Scene 1 ≤ 2.5 s; something changes every 2–3 s (cut, zoom, new prop/card). Twist at 60–70%. Answer to the hook only in the last ~8 s. Spoken ending = ≤8-word A/B comment question + loop line; share/follow/teaser only as cards, not spoken. If the render is >42 s, cut lines and re-render. Full rules: CLAUDE.md §4a.
 - Open mid-action with a character's shouted line (bubble). One twist. End: lesson by narrator + last bubble line that loops back to the first line.
 - The headline = the hook text (sound-off viewers).
 - Check the preview sheet: nothing covered (bubbles vs headline/props), Bengali correct, props readable. Fix x / `until` / `at` and re-check.
