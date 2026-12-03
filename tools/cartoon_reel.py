@@ -712,19 +712,19 @@ def header(spec):
         s += txt(540, 368, hl[1], 120, "#FFD23F", OL, 20)
     return s
 
-def caption(sents, t):
+def caption(sents, t, wrap=19, x=540, ybase=1650, size=84, gap=105):
     for c in sents:
         if c["words"] and c["words"][0]["s"] - 0.1 <= t <= c["words"][-1]["e"] + 0.3:
-            lines = wrap_words([w["t"] for w in c["words"]], 19)
+            lines = wrap_words([w["t"] for w in c["words"]], wrap)
             out, idx = [], 0
-            y0 = 1650 - (len(lines) - 1) * 52
+            y0 = ybase - (len(lines) - 1) * gap
             for i, l in enumerate(lines):
                 spans = ""
                 for _ in l:
                     wd = c["words"][idx]; idx += 1
                     on = wd["s"] <= t < wd["e"] + 0.08
                     spans += f'<tspan fill="{"#FFD23F" if on else "#FFFFFF"}">{esc(wd["t"])} </tspan>'
-                out.append(f'<text xml:space="preserve" x="540" y="{y0 + i*105}" font-family="Hind Siliguri" font-weight="700" font-size="84" '
+                out.append(f'<text xml:space="preserve" x="{x}" y="{y0 + i*gap}" font-family="Hind Siliguri" font-weight="700" font-size="{size}" '
                            f'text-anchor="middle" stroke="{OL}" stroke-width="16" stroke-linejoin="round" paint-order="stroke">{spans}</text>')
             return "".join(out)
     return ""
@@ -1012,7 +1012,35 @@ class Show:
                 f'<rect x="0" y="{H-16}" width="{W*prog:.1f}" height="16" fill="#FFD23F"/>']
         if si > 0 and lt < 0.22:
             body.append(f'<rect width="{W}" height="{H}" fill="#FFF" opacity="{1 - lt/0.22:.2f}"/>')
+        if self.spec.get("aspect") == "16:9":
+            return self.landscape(sc, world, z, dx, dy, fy, t, si, lt, prog)
         return f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">' + "".join(body) + "</svg>"
+
+    def landscape(self, sc, world, z, dx, dy, fy, t, si, lt, prog):
+        """16:9 long-video mode (owner 3 Dec): same scene world, shown as a 1920x1080 stage.
+        World band y 150..1560 is scaled to the full height; mirrored copies of the background
+        fill the sides; badge top-left, captions at the bottom, no big headline (thumbnail does that)."""
+        LW, LH, Y0, Y1 = 1920, 1080, 150, 1560
+        k = LH / (Y1 - Y0)
+        ox = (LW - W * k) / 2
+        b = bg(sc.get("bg", "room"), sc.get("dim", 0))
+        cam = f'translate({540+dx:.1f},{fy+dy:.1f}) scale({z:.4f}) translate(-540,{-fy})'
+        stage = (f'<g transform="translate({ox:.1f},0) scale({k:.4f}) translate(0,{-Y0})">'
+                 f'<g transform="translate(0,0) scale(-1,1)">{b}</g>'
+                 f'<g transform="translate({2*W},0) scale(-1,1)">{b}</g>'
+                 f'<g transform="{cam}">' + "".join(world) + '</g></g>')
+        body = [stage]
+        if self.spec.get("badge"):
+            bd = self.spec["badge"]; bw = len(bd) * 18 + 90
+            body.append(f'<rect x="{LW-bw-40}" y="28" width="{bw}" height="56" rx="28" fill="#E53935" stroke="{OL}" stroke-width="6"/>'
+                        + txt(LW - bw / 2 - 40, 68, bd, 36, "#fff", None))
+        cap = caption(self.sents, t, wrap=42, x=LW / 2, ybase=LH - 26, size=52, gap=62)
+        body.append(cap)
+        body.append(f'<rect x="0" y="{LH-10}" width="{LW}" height="10" fill="#000" opacity="0.35"/>'
+                    f'<rect x="0" y="{LH-10}" width="{LW*prog:.1f}" height="10" fill="#FFD23F"/>')
+        if si > 0 and lt < 0.22:
+            body.append(f'<rect width="{LW}" height="{LH}" fill="#FFF" opacity="{1 - lt/0.22:.2f}"/>')
+        return f'<svg xmlns="http://www.w3.org/2000/svg" width="{LW}" height="{LH}" viewBox="0 0 {LW} {LH}">' + "".join(body) + "</svg>"
 
 SHOW = None
 

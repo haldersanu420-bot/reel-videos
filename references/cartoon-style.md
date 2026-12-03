@@ -82,3 +82,11 @@ A yellow progress bar runs along the bottom (people watch to the end).
 - Open mid-action with a character's shouted line (bubble). One twist. End: lesson by narrator + last bubble line that loops back to the first line.
 - The headline = the hook text (sound-off viewers).
 - Check the preview sheet: nothing covered (bubbles vs headline/props), Bengali correct, props readable. Fix x / `until` / `at` and re-check.
+
+## LONG VIDEOS — 16:9, 3–4 min, YouTube only (owner, 3 Dec)
+- Owner: not only Shorts — 2 long videos a week, 3–4 minutes, landscape 16:9, posted ONLY on YouTube (no Facebook, no Instagram). Shorts stay 9:16 everywhere as before.
+- Render: add `"aspect": "16:9"` to the spec → `cartoon_reel.py` outputs 1920x1080 (same characters, bubbles, props; mirrored background fills the sides; small episode badge top-right; captions at the bottom; no big headline — the thumbnail carries it). Same watermark step (`tools/watermark.py apply/check` works on 16:9).
+- Script: 3–4 min = ~400–520 spoken words, 20–30 scenes. Structure: hook in first 10 s (cold open) → promise ("আজ জানবে…") → 3–4 chapters, each with a mini-twist or question so viewers don't leave → big twist ~70% → lesson → comment question + subscribe + teaser. Chhondo/pace rules above still apply (no speed-up; cut words instead).
+- Voice: ElevenLabs only if chars left ≥ script chars + 1500 (one long video ≈ 2,500–3,000 chars); otherwise free edge-tts for the whole video — never mix engines inside one video.
+- Upload: YouTube normal video (not #Shorts): title ≤ 70 chars with keyword, description with chapters (00:00 …), music credit, tags; thumbnail 1280x720 normal layout (full width, not the Shorts centre strip).
+- Test command: `python3 tools/cartoon_reel.py spec.json out.png --frames 300,700` → look at the sheet before the full render.
