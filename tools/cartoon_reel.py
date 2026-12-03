@@ -85,6 +85,39 @@ def fetch_premade(spec):
             out[(si, li)] = (pcm(f), [w for w in au["words"] if w.get("type", "word") == "word"])
     return out
 
+def line_rhythm(spec, sc, ln, li):
+    """Owner 3 Dec: talk with chhondo (rhythm) - not one flat speed. Returns (tempo multiplier, pause_before s, pause_after s).
+    Spec can override per line: "pace": "fast"|"normal"|"slow"|<number>, "pause_before", "pause_after"; per scene "twist": true."""
+    txt = ln.get("text", ""); who = ln.get("who", "narrator")
+    moods = {c.get("mood") for c in ln.get("set", {}).values()} | ({c.get("mood") for c in sc.get("chars", [])} if li == 0 else set())
+    lines = sc.get("lines", [])
+    tl = next((i for i, l in enumerate(lines) if "মোড়" in l.get("text", "")), 0)   # the twist line
+    is_twist = bool(sc.get("twist")) and li == tl
+    pace = ln.get("pace")
+    if pace is None:
+        nw = len(txt.split()); first = txt.split()[0] if nw else ""
+        if "[whisper" in txt or "…" in txt[:4]:
+            pace = "slow"
+        elif is_twist:
+            pace = "slow"                                   # let the twist land
+        elif "[shout" in txt or moods & {"shock", "angry"} or (who != "narrator" and txt.rstrip().endswith("!") and nw <= 8):
+            pace = "fast"                                   # panic / excitement: quicker
+        elif first.strip(",") in ("কিন্তু", "অথচ", "হঠাৎ", "তারপর…", "তখনই"):
+            pace = "slow"                                   # suspense turn
+        elif "মনে রেখো" in txt or "আসল" in first:
+            pace = 0.93                                     # the lesson: calm, clear
+        elif any(k in txt for k in ("কমেন্ট", "ফলো", "পাঠাও", "শেয়ার")):
+            pace = 1.03                                     # CTA: light and quick
+        elif who == "narrator" and nw > 10:
+            pace = 0.96                                     # explaining: a touch slower
+        else:
+            pace = "normal"
+    mult = {"fast": 1.08, "normal": 1.0, "slow": 0.9}.get(pace, pace) if not isinstance(pace, (int, float)) else float(pace)
+    pb = ln.get("pause_before", 0.7 if is_twist else (0.4 if pace == "slow" else 0.0))
+    end = txt.rstrip()[-1:] if txt.strip() else ""
+    pa = ln.get("pause_after", 0.5 if end == "?" else (0.15 if (pace == "fast" and end == "!") else None))
+    return float(mult), float(pb), pa
+
 def build_audio(spec):
     """Returns (audio float32 array, scene_ranges, sentences) with global timings."""
     os.makedirs(CACHE, exist_ok=True)
@@ -112,20 +145,24 @@ def build_audio(spec):
         for li, ln in enumerate(sc.get("lines", [])):
             who = ln.get("who", "narrator")
             v = cast.get(who, {})
+            mult, pb, pa = line_rhythm(spec, sc, ln, li)
+            if pb:
+                pieces.append(np.zeros(int(SR * pb), np.float32)); t += pb
+            lspeed = speed * mult
             if (si, li) in premade:
                 a, words = premade[(si, li)]
                 a0 = max(0, int((words[0]["start"] - 0.04) * SR)); a1 = min(len(a), int((words[-1]["end"] + 0.12) * SR))
                 off = words[0]["start"] - 0.04
                 clip = a[a0:a1]
-                if abs(speed - 1) > 0.01:
+                if abs(lspeed - 1) > 0.01:
                     tmp = os.path.join(CACHE, "sp.wav"); tmp2 = os.path.join(CACHE, "sp2.wav")
                     import wave
                     with wave.open(tmp, "wb") as w:
                         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
                         w.writeframes((np.clip(clip, -1, 1) * 32767).astype(np.int16).tobytes())
-                    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-filter:a", f"atempo={speed}", tmp2], check=True)
+                    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-filter:a", f"atempo={lspeed:.3f}", tmp2], check=True)
                     clip = pcm(tmp2)
-                ws = [{"start": (w["start"] - off) / speed, "end": (w["end"] - off) / speed, "text": w["text"]} for w in words]
+                ws = [{"start": (w["start"] - off) / lspeed, "end": (w["end"] - off) / lspeed, "text": w["text"]} for w in words]
                 # split captions into sentences at ।!? but keep the audio as one piece
                 chunk, c0 = [], 0.0
                 groups = []
@@ -146,11 +183,16 @@ def build_audio(spec):
             else:
                 voice = v.get("voice", spec.get("voice", "bn-IN-BashkarNeural"))
                 pitch = v.get("pitch", "+0Hz")
+                try:
+                    base = int(str(rate).replace("%", ""))
+                except ValueError:
+                    base = 8
+                lrate = f"{round((1 + base / 100) * mult * 100 - 100):+d}%"
                 for s in sentence_split(ln["text"]):
-                    key = hashlib.md5(f"{s}|{voice}|{rate}|{pitch}".encode()).hexdigest()
+                    key = hashlib.md5(f"{s}|{voice}|{lrate}|{pitch}".encode()).hexdigest()
                     f = os.path.join(CACHE, key + ".mp3")
                     if not os.path.exists(f + ".json"):
-                        _tts(s, voice, rate, pitch, f)
+                        _tts(s, voice, lrate, pitch, f)
                     words = json.load(open(f + ".json"))
                     a = pcm(f)
                     if words:
@@ -163,7 +205,11 @@ def build_audio(spec):
                     if disp and len(toks) != len(words):
                         disp[-1] += s[-1] if s[-1] in "।!?" else ""
                     add_clip(a[a0:a1], [{"start": w["start"] - off, "end": w["end"] - off, "text": d} for w, d in zip(words, disp)], who, si, li)
-            pieces.append(np.zeros(int(SR * (gap_l - gap_s)), np.float32)); t += gap_l - gap_s
+            extra = (pa if pa is not None else gap_l) - gap_s
+            if extra > 0:
+                pieces.append(np.zeros(int(SR * extra), np.float32)); t += extra
+            elif extra < 0:
+                cut = min(int(SR * -extra), len(pieces[-1])); pieces[-1] = pieces[-1][:len(pieces[-1]) - cut]; t -= cut / SR
         hold = float(sc.get("hold", 0))
         if hold:
             pieces.append(np.zeros(int(SR * hold), np.float32)); t += hold
