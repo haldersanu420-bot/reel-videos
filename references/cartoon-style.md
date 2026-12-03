@@ -17,7 +17,7 @@ It also writes `out.mp4.timing.json` (duration, scene times).
 ## JSON spec
 Top level:
 - `badge` (small red pill, e.g. "#সাবধান", "#টাকার_শিক্ষা"), `headline`: [white line, big yellow line] — the hook, shown the whole time (max ~18 chars per line).
-- `music` (path in `music/`), `music_volume` (0.10–0.13), `rate` (free-voice speed, default "+20%"), `premade_speed` (ElevenLabs tempo, default 1.12).
+- `music` (path in `music/`), `music_volume` (0.10–0.13), `rate` (free-voice speed, default "+8%"), `premade_speed` (ElevenLabs tempo, default 1.0 — keep 1.0–1.05, never above 1.08), `pause_scale` (pauses, default 1.0).
 - `cast`: id → `{type, label, voice, pitch}`. `narrator` has only voice/pitch.
   - types: `dad` (glasses, grey moustache, sweater, dhoti), `mom` (saree, bun, bindi), `son` (blue t-shirt), `daughter` (kurti, long hair),
     `uncle` (green shirt), `grandma` (white saree, glasses), `man`, `woman`. Override colours with `top_c`, `bottom_c`, `border_c`, `hair`, `glasses`, `moustache`, `bindi`.
@@ -42,8 +42,8 @@ Top level:
     - `hearts` {x, y}; `svg` {svg, cx, cy} — any custom SVG drawn by you (no copyrighted logos/characters).
 - Bengali text in props must be short. English/digits use font DejaVu Sans automatically only in `chat.file`, `compare`, `helpline`.
 
-## Voice — fast, punchy delivery; ElevenLabs while free credits last (owner, 2 Dec)
-Owner wants a FAST, energetic way of talking. Default free voice: edge-tts at `"rate": "+20%"` with very short pauses (built in).
+## Voice — STORY-TELLING pace, not rushed (owner, 3 Dec — replaces the old "fast" rule); ElevenLabs while free credits last
+Owner (3 Dec): reels were told too fast, it didn't feel like a story. Now: natural speed with real pauses (built in: 0.28 s between sentences, 0.5 s on speaker change, 0.75 s on scene change). Free voice: edge-tts `"rate": "+8%"`. Do NOT set rate above +10% or premade_speed above 1.05 to make a script fit — cut words instead. Emotion comes from ElevenLabs tags ([whispering], [shouting], [sad]) and pauses, not speed.
 ElevenLabs (better, more natural) is used ONLY while the free monthly credits last — never buy credits/upgrade:
 1. Network check (free): `curl -sS -o /dev/null -w "%{http_code}" https://elevenlabsusercontent.com/` — if curl fails with
    "CONNECT tunnel failed, response 403", the sandbox cannot download ElevenLabs audio → skip ElevenLabs, use edge-tts. Note it in the log.
@@ -53,7 +53,7 @@ ElevenLabs (better, more natural) is used ONLY while the free monthly credits la
    never call twice for the same line — that charges twice), then ONE `creative_get_flow_run_status` call when done to read
    `media[0].url` and `media[0].words`. Put them on the line: `"audio": {"url": "<media url>", "words": [<words array as given>]}`.
    You can add ElevenLabs v4 tags in the prompt text for emotion, e.g. `[shouting] বাবা, ওটা খুলো না!`, `[whispering]`, `[excited]`.
-4. Render as usual. The renderer downloads the clips, speeds them up (`"premade_speed": 1.12`), trims pauses and syncs mouths/captions.
+4. Render as usual. The renderer downloads the clips, keeps natural speed (`"premade_speed": 1.0`), trims pauses and syncs mouths/captions.
    If ANY clip can't be downloaded it prints `WARN … -> free voice for whole reel` and uses edge-tts for everything (never mixed).
    The log line "voice engine: elevenlabs|edge-tts" says which was used — write it in the reel log.
 ElevenLabs voice casting (same every reel):
@@ -70,12 +70,13 @@ The renderer adds synthesised sound effects (free, no licence): boom + whoosh on
 whoosh on every scene change, pop on every bubble/prop, ding for chat/SMS, click on taps, buzz + screen shake for warnings,
 boom + shake + small jump when someone goes into "shock", coins clinking, error beep on ✗, phone ring for helplines.
 Extra per scene: `"sfx": [{"type": "heartbeat"|"riser"|"sparkle"|"ding"|"boom"|"whoosh"|"pop"|"click"|"coin"|"buzz"|"ring"|"error", "at": word|seconds}]`
-— use `riser` just before a twist and `heartbeat` for suspense. MORE real sounds (laughs, victory/fail stingers, boing, door, dog, notification…) and `"ambience": "amb_village"|"amb_night"|…` loops: list in music/CREDITS.md. Use 2–4 extra ones per reel where they fit the story (a laugh on a joke, `fail` on a mistake, `victory` on the lesson) — not on every line. `"sfx": false` at top level turns them off, `"sfx_volume"` scales them.
-Music is louder between lines and automatically ducked under the voice; final mix normalised to −14 LUFS (Shorts loudness).
+— use `riser` just before a twist and `heartbeat` for suspense. MORE real sounds (laughs, victory/fail stingers, boing, door, dog, notification…) and `"ambience": "amb_village"|"amb_night"|…` loops: list in music/CREDITS.md. Use 2–4 extra ones per reel where they fit the story (a laugh on a joke, `fail` on a mistake, `victory` on the lesson) — not on every line.
+**Clean sound (owner, 3 Dec — sounds were piling on top of each other):** the renderer now plays ONE sound at a time: min 1.6 s apart (`sfx_gap`), max 12 per reel (`max_sfx`), your spec sounds win over automatic ones; no pop on every bubble (`"bubble_pop": true` to bring back), no boom at the start, sfx default volume 0.7 and ducked under the voice, ambience 0.07. Never put two spec sounds within 2 s, and never a sound on top of the key word of a line — put it in the pause before/after. `"sfx": false` turns them off.
+Music is a soft bed (`music_volume` default 0.10, use 0.08–0.11), ducked hard under the voice; final mix normalised to −14 LUFS (Shorts loudness).
 A yellow progress bar runs along the bottom (people watch to the end).
 
 ## Story rules for this style
-- 8–10 scenes, 40–50 s, 90–110 spoken words. Scene changes every 3–7 s.
+- 8–10 scenes, 50–65 s, 85–100 spoken words (story pace — fewer words, not faster voice). Scene changes every 4–8 s.
 - Open mid-action with a character's shouted line (bubble). One twist. End: lesson by narrator + last bubble line that loops back to the first line.
 - The headline = the hook text (sound-off viewers).
 - Check the preview sheet: nothing covered (bubbles vs headline/props), Bengali correct, props readable. Fix x / `until` / `at` and re-check.

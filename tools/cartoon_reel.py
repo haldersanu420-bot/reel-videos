@@ -89,9 +89,11 @@ def build_audio(spec):
     """Returns (audio float32 array, scene_ranges, sentences) with global timings."""
     os.makedirs(CACHE, exist_ok=True)
     cast = spec["cast"]
-    rate = spec.get("rate", "+20%")            # owner wants fast, punchy delivery
-    speed = float(spec.get("premade_speed", 1.12))  # tempo-up for pre-made (ElevenLabs) clips, pitch kept
-    gap_s, gap_l, gap_sc = 0.08, 0.14, 0.22
+    # owner 3 Dec: earlier reels were rushed -> tell it like a story: natural speed, real breathing pauses
+    rate = spec.get("rate", "+8%")
+    speed = float(spec.get("premade_speed", 1.0))   # ElevenLabs tempo; keep 1.0-1.05 (never above 1.08)
+    pace = float(spec.get("pause_scale", 1.0))      # >1 = longer pauses
+    gap_s, gap_l, gap_sc = 0.28 * pace, 0.5 * pace, 0.75 * pace   # sentence / speaker change / scene change
     premade = fetch_premade(spec)
     spec["_voice_engine"] = "elevenlabs" if premade else "edge-tts"
     pieces, t = [], 0.2
@@ -138,7 +140,8 @@ def build_audio(spec):
                     ge = groups[gi + 1][0]["start"] - 0.02 if gi + 1 < len(groups) else len(clip) / SR
                     part = clip[int(gs * SR):int(ge * SR)]
                     add_clip(part, [{"start": w["start"] - gs, "end": w["end"] - gs, "text": w["text"]} for w in g], who, si, li)
-                    t -= gap_s; pieces.pop()           # no extra gap inside one ElevenLabs line
+                    if gi + 1 == len(groups):
+                        t -= gap_s; pieces.pop()       # line gap added below
                 pieces.append(np.zeros(int(SR * gap_s), np.float32)); t += gap_s
             else:
                 voice = v.get("voice", spec.get("voice", "bn-IN-BashkarNeural"))
@@ -757,7 +760,7 @@ def sfx(name):
         return x
     return (x / (np.abs(x).max() + 1e-9) * 0.6).astype(np.float32)
 
-GAIN = {"whoosh": 0.55, "pop": 0.6, "boom": 0.9, "ding": 0.5, "click": 0.6, "buzz": 0.45, "coin": 0.35,
+GAIN = {"whoosh": 0.3, "pop": 0.45, "boom": 0.7, "ding": 0.5, "click": 0.6, "buzz": 0.45, "coin": 0.35,
         "error": 0.45, "ring": 0.45, "heartbeat": 0.9, "riser": 0.5, "sparkle": 0.4}
 
 # ------------------------------------------------------------------ timeline
@@ -768,7 +771,7 @@ class Show:
         self.events = self.collect_events()
 
     def collect_events(self):
-        ev = [(0.0, "boom"), (0.02, "whoosh")]
+        ev = [(0.0, "whoosh")]
         for si, sc in enumerate(self.spec["scenes"]):
             s0 = self.scenes[si][0]
             if si:
@@ -777,7 +780,7 @@ class Show:
                 first = next((q for q in self.sents if q["scene"] == si and q["line"] == li), None)
                 if first is None:
                     continue
-                if ln.get("bubble"):
+                if ln.get("bubble") and self.spec.get("bubble_pop", False):
                     ev.append((first["s"], "pop"))
                 for cid, ch in ln.get("set", {}).items():
                     if ch.get("mood") == "shock":
@@ -788,13 +791,13 @@ class Show:
                 if k == "chat":
                     ev.append((at, "ding"))
                 elif k == "sms":
-                    ev += [(at + 0.3, "ding"), (at + 0.35, "buzz")] + [(at + 0.6 + i * 0.18, "coin") for i in range(7)]
+                    ev += [(at + 0.3, "ding"), (at + 0.9, "error")]
                 elif k == "popup":
-                    ev += [(at, "pop"), (at + 0.25, "pop")]
+                    ev.append((at, "pop"))
                 elif k == "warning":
                     ev.append((at, "buzz"))
                 elif k == "compare":
-                    ev += [(at, "pop"), (at + 0.5, "ding"), (at + 0.9, "error")]
+                    ev.append((at, "ding"))
                 elif k == "helpline":
                     ev.append((at, "ring"))
                 elif k == "hearts":
@@ -810,11 +813,25 @@ class Show:
                     tt = self.word_time(si, c["tap"], None)
                     if tt is not None:
                         ev.append((tt, "click"))
-                if c.get("mood") == "shock" and si:
-                    ev.append((s0 + 0.05, "boom"))
             for x in sc.get("sfx", []):   # extra sound effects chosen in the spec
-                ev.append((self.word_time(si, x.get("at", 0), s0), x["type"]))
-        return sorted(ev)
+                ev.append((self.word_time(si, x.get("at", 0), s0), x["type"], 3))
+        return self.thin(ev)
+
+    def thin(self, ev):
+        """Owner 3 Dec: sounds were piling on top of each other. Keep one sound at a time:
+        spec-chosen > big moments > small ticks, at least `sfx_gap` s apart, max `max_sfx` per reel."""
+        PRI = {"boom": 2, "buzz": 2, "ring": 2, "riser": 2, "heartbeat": 2, "ding": 1, "sparkle": 1, "error": 1,
+               "whoosh": 0, "pop": 0, "click": 0, "coin": 0}
+        LONG = {"riser": 1.3, "heartbeat": 2.4, "ring": 1.0, "boom": 0.9}
+        gap = float(self.spec.get("sfx_gap", 1.6)); cap = int(self.spec.get("max_sfx", 12))
+        cands = sorted(((e[2] if len(e) > 2 else PRI.get(e[1], 1), -e[0], e[0], e[1]) for e in ev), reverse=True)
+        keep = []
+        for pri, _, t, n in cands:
+            if len(keep) >= cap:
+                break
+            if all(abs(t - kt) >= max(gap, LONG.get(kn, 0) if t > kt else LONG.get(n, 0)) for kt, kn in keep):
+                keep.append((t, n))
+        return sorted(keep)
 
     def shake(self, t):
         a = 0.0
@@ -998,14 +1015,14 @@ def main():
         cache = {}
         for e, n in SHOW.events:
             if n not in cache:
-                cache[n] = sfx(n) * GAIN.get(n, 0.5) * spec.get("sfx_volume", 1.0)
+                cache[n] = sfx(n) * GAIN.get(n, 0.5) * spec.get("sfx_volume", 0.7)
             a = int(e * SRF); seg = cache[n][:len(fx) - a]
             fx[a:a + len(seg)] += seg
     amb = spec.get("ambience")   # e.g. "amb_village" / "amb_night" — quiet background loop for the whole reel
     if amb:
         a = sfx_file(amb)
         if a is not None:
-            a = np.tile(a, int(len(fx) / len(a)) + 1)[:len(fx)] * spec.get("ambience_volume", 0.18)
+            a = np.tile(a, int(len(fx) / len(a)) + 1)[:len(fx)] * spec.get("ambience_volume", 0.07)
             fx += a
         else:
             print(f"WARNING: ambience '{amb}' not found")
@@ -1017,12 +1034,13 @@ def main():
     cmd = ["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", os.path.join(work, "f%05d.png"), "-i", wav, "-i", fxw]
     if music:
         mp = music if os.path.isabs(music) else (os.path.join(ROOT, music) if os.path.exists(os.path.join(ROOT, music)) else os.path.join(base, music))
-        vol = spec.get("music_volume", 0.12) * 1.8   # louder between lines, ducked under the voice
+        vol = spec.get("music_volume", 0.10) * 1.4   # soft bed, ducked well under the voice
         cmd += ["-stream_loop", "-1", "-i", mp, "-filter_complex",
-                "[1:a]aresample=44100,aformat=channel_layouts=stereo,asplit=2[v][vsc];"
+                "[1:a]aresample=44100,aformat=channel_layouts=stereo,asplit=3[v][vsc][vsc2];"
                 f"[3:a]aresample=44100,aformat=channel_layouts=stereo,volume={vol:.3f},atrim=0:{total:.2f},afade=t=out:st={max(0, total-1.2):.2f}:d=1.2[m0];"
-                "[m0][vsc]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=350[m];"
-                "[2:a]aformat=channel_layouts=stereo[fx];"
+                "[m0][vsc]sidechaincompress=threshold=0.012:ratio=12:attack=10:release=600[m];"
+                "[2:a]aresample=44100,aformat=channel_layouts=stereo[fx0];"
+                "[fx0][vsc2]sidechaincompress=threshold=0.02:ratio=4:attack=5:release=300[fx];"
                 "[v][m][fx]amix=inputs=3:normalize=0,alimiter=limit=0.95,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[a]",
                 "-map", "0:v", "-map", "[a]"]
     else:

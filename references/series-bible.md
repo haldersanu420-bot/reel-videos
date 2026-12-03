@@ -16,7 +16,7 @@
 | narrator | — | — | গল্প বলে, শেষে শিক্ষা আর প্রশ্ন | TMEKx8dp8tMyjFHMU2YO (Palak) | bn-IN-TanishaaNeural |
 Names are invented (no real people). Use 2–3 family members per episode; rotate who is the "hero" of the episode.
 
-## প্রতিটা পর্বের গঠন (৪০–৫০ সেকেন্ড, দ্রুত)
+## প্রতিটা পর্বের গঠন (৫০–৬৫ সেকেন্ড, গল্প বলার মতো ধীরে — মালিক ৩ ডিসেম্বর)
 1. **কোল্ড ওপেন (০–৩ সে):** কোনো চরিত্রের চিৎকার/চমক লাইন, বাবলে। হেডলাইন = হুক।
 2. **গল্প:** ছোট পারিবারিক দৃশ্য, ৩–৫টা ডায়লগ, একটা মোড় (twist)। riser SFX মোড়ের আগে।
 3. **শিক্ষা:** ন্যারেটর ১–২ লাইনে কাজের কথা (compare / card / helpline prop)।
