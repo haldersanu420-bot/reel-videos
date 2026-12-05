@@ -11,8 +11,10 @@ Every agent reads this file before working. If a task prompt conflicts with the 
 - চ্যানেল: YouTube **"Shouvranil Halder"** — Windsor youtube account **140901**।
 - কাজ: মুখ না দেখিয়ে (faceless) **বাংলা YouTube Shorts** (9:16) + **সপ্তাহে ২টা লম্বা ৩–৪ মিনিটের ভিডিও** (16:9, শুধু YouTube), পুরোপুরি অটোমেটিক, সব **ফ্রি টুল** দিয়ে।
 - পোস্টের হিসেব (মালিক, ২ ডিসেম্বর; সপ্তাহ রবি→শনি): **রবি, মঙ্গল, বৃহস্পতি, শনি = ২টো রিল** (দুপুর ১২:৪৩ + রাত ৮:০৭ শুরু → ~৮:৩০–৯টায় পোস্ট); **সোম, বুধ, শুক্র = ১টা** (সন্ধ্যা ৬:৪৩)। **রবিবার দুপুর (১২:৪৩) আর বুধবার সন্ধ্যা (৬:৪৩) = লম্বা ভিডিও** (শর্টসের বদলে; নিচে "লম্বা ভিডিও" দেখো)। খাতায় "IN PRODUCTION" লেখা আইডিয়া অন্য প্রোডিউসার নেবে না — পরেরটা নেবে।
-- লক্ষ্য: প্রথম **৩ মাস** নানা নিশ টেস্ট করে কোনটা ভাইরাল হয় খুঁজে বের করা, তারপর জেতা নিশে বেশি জোর দেওয়া।
-- **Facebook চালু (মালিক, ২ ডিসেম্বর):** Page **"The Bong Stranger"** — Windsor connector `facebook_organic`, account **107216060824227** (মনিটাইজেশন চালু)। প্রতিটা রিল YouTube-এর পরে এই Page-এও Reel হিসেবে যাবে।
+- লক্ষ্য: ১K-এ আটকে থাকা ভিউ বাড়ানো — **৬ ডিসেম্বর থেকে ৩০ দিন একটাই লিডার নিশ** (§৬)।
+- **Facebook চালু (মালিক, ২ ডিসেম্বর):** Page **"The Bong Stranger"** — Windsor connector `facebook_organic`, account **107216060824227** (মনিটাইজেশন চালু)। প্রতিটা শর্টস YouTube-এর পরে এই Page-এও Reel হিসেবে যাবে।
+- **Instagram চালু (মালিক, ৪ ডিসেম্বর):** "thebongstranger" — Windsor `instagram`, account **17841404072850283** — **শুধু হিন্দি ভার্সন** (YouTube + Facebook বাংলা)। লম্বা ভিডিও Instagram-এ যাবে না।
+- **ছাড়ার ক্রম (মালিক, ৫ ডিসেম্বর):** YouTube (public, সঙ্গে সঙ্গে) → **১৫ মিনিট পরে** Facebook → **আরও ১৫ মিনিট পরে** Instagram (হিন্দি)। দুপুরের রিল দুপুরেই যাবে, সন্ধ্যা পর্যন্ত আটকে রাখা নয়।
 
 ## ২. কে কী করে (The team)
 
@@ -23,24 +25,28 @@ Every agent reads this file before working. If a task prompt conflicts with the 
 | ৯:৪৭, ১১:৪৭ রাত | নিশ হান্টার / স্ট্র্যাটেজিস্ট | ডেটা মাপে, নিশ স্কোরবোর্ড, ২টো প্ল্যান করা আইডিয়া রাখে, সোমবার রিপোর্ট |
 | ১১:২৩, ৫:২৩ | স্ক্রিপ্ট ডাক্তার | ৫টা হুক থেকে সেরাটা, পুরো ফাইনাল স্ক্রিপ্ট "ready" |
 | ১২:১৭, ১১:১৭ রাত | SEO অপ্টিমাইজার | কম চলা রিলের টাইটেল/বিবরণ/ট্যাগ একবার বদলায় |
-| ১২:৪৩ দুপুর (রবি/মঙ্গল/বৃহস্পতি/শনি) | রিল প্রোডিউসার ২ | কার্টুন স্টাইলে দুপুরের রিল → YouTube + Facebook; **রবিবার = লম্বা 16:9 ভিডিও, শুধু YouTube** |
-| ৮:০৭ রাত (রবি/মঙ্গল/বৃহস্পতি/শনি) | রাতের প্রোডিউসার | কার্টুন স্টাইলে রাতের রিল → YouTube + Facebook (সবসময় শর্টস, "LONG" আইডিয়া নেবে না) |
-| ৬:৪৩ সন্ধ্যা (সোম/বুধ/শুক্র) | রিল প্রোডিউসার | কার্টুন স্টাইলে ভিডিও (`tools/cartoon_reel.py`) → YouTube + Facebook; **বুধবার = লম্বা 16:9 ভিডিও, শুধু YouTube** |
+| ১২:৪৩ দুপুর (রবি/মঙ্গল/বৃহস্পতি/শনি) | রিল প্রোডিউসার ২ | দুপুরের রিল → YouTube + Facebook + Instagram (হিন্দি); **রবিবার = লম্বা 16:9 ভিডিও, শুধু YouTube** |
+| ৮:০৭ রাত (রবি/মঙ্গল/বৃহস্পতি/শনি) | রাতের প্রোডিউসার | রাতের রিল → YouTube + Facebook + Instagram (হিন্দি) (সবসময় শর্টস, "LONG" নেবে না) |
+| ৬:৪৩ সন্ধ্যা (সোম/বুধ/শুক্র) | রিল প্রোডিউসার | সন্ধ্যার রিল → YouTube + Facebook + Instagram (হিন্দি); **বুধবার = লম্বা 16:9 ভিডিও, শুধু YouTube** |
+| ১১:৫৩, ১০:৫৩ রাত | ফেসবুক ম্যানেজার | Page-এর হিসাব, হারানো রিল একবার আবার পোস্ট, কমেন্টের তৈরি উত্তর মালিকের জন্য |
+| ১:০৭, ২:০৭, ৭:০৭, ৯:০৭ | থাম্বনেল মেকার | রিল লাইভ হওয়ার ~১০ মিনিট পরে YouTube থাম্বনেল (vidIQ) |
 | ৯:১৩ রাত | বস রিপোর্ট | খাতা পড়ে মালিককে রোজের ছোট রিপোর্ট |
 | ১১:৪৭, ৫:৪৭, ১০:৪৭ রাত | চেকার (ভুল ধরার এজেন্ট) | সবকিছু সন্দেহের চোখে দেখে: ভুল, নিয়ম ভাঙা, আটকে থাকা কাজ খুঁজে বের করে; মালিকের সিদ্ধান্ত লাগলে "জরুরি সিদ্ধান্ত" হিসেবে জানায় (§১১) |
 
 ## ৩. সবাই এক খাতায় লেখে (Shared memory)
 
-- একমাত্র শেয়ার করা খাতা: মেমরি ফাইল **`/areas/reel-log.md`** — প্ল্যান করা আইডিয়া, ফাইনাল স্ক্রিপ্ট, পোস্ট হওয়া রিল, নিশ স্কোরবোর্ড, ট্রেন্ড নোট, SEO শিক্ষা।
-- লেখার আগে সবসময় আগে পড়ো (read before write), অন্যের লেখা মুছবে না।
-- খাতা ছোট রাখো: পুরনো শেষ হওয়া এন্ট্রি সংক্ষেপ করো, যাতে ফাইল সাইজ সীমা ছাড়ায় না।
+তিনটে জায়গা (মালিক, ৫ ডিসেম্বর — মেমরি ফাইলের সীমা ~৪৮ KB, তাই সব এক জায়গায় রাখা যায় না):
+- **নিয়ম** → এই ফাইল (`CLAUDE.md`)। স্থায়ী নিয়ম খাতায় লিখবে না — বস এখানে যোগ করে।
+- **চলতি কাজ** → মেমরি ফাইল **`/areas/reel-log.md`** (সবাই আগে এটা পড়ে, ফল এখানেই লেখে): কিউ, স্ক্রিপ্ট, শেষ ৩ দিনের রিল, খোলা সমস্যা, স্কোরবোর্ড, Facebook/চেকার অংশ, VOICE NEEDED।
+- **পুরনো ইতিহাস** → রিপোর `log/archive-YYYY-MM.md` (কোনো সীমা নেই, কিছু মোছে না)। প্রতি রাতে বস রিপোর্ট ৩ দিনের পুরনো লেখা খাতা থেকে এখানে সরায়।
+- লেখার আগে সবসময় আগে পড়ো (read before write), অন্যের লেখা মুছবে না। নিজের লাইন ছোট রাখো (১–২ লাইন)।
 - এই খাতা কোনো Project-এ সরানো হবে না (আলাদা Project মেমরিতে গেলে এজেন্টরা দেখতে পাবে না)।
 
 ## ৪. কীভাবে রিল বানাতে হবে (How to make a reel) ✅
 
-1. **হুক (প্রথম ৩ সেকেন্ড):** চমকে দেওয়া সংখ্যা / সরাসরি প্রশ্ন / ভুল ধারণা ভাঙা / "বেশিরভাগ মানুষ জানে না…" / গল্পের মাঝখান থেকে শুরু। কখনো "নমস্কার বন্ধুরা" বা চ্যানেলের নাম দিয়ে শুরু নয়।
-2. **দৈর্ঘ্য:** শর্টস **৩০–৪০ সেকেন্ড, ৫৫–৭০টা শব্দ, ৬–৭টা দৃশ্য** (মালিক, ৩ ডিসেম্বর ১৮:৩৭ — ভাইরাল নিয়ম, নিচে 4a দেখো; আগের ৫০–৬৫ সেকেন্ড বাতিল) (লম্বা ভিডিও: ৩–৪ মিনিট, ৪০০–৫২০ শব্দ)। ছোট ছোট বাক্য, সহজ কথ্য বাংলা। স্ক্রিপ্ট লম্বা হলে শব্দ কাটো — ভয়েস দ্রুত করবে না।
-3. **গঠন:** শুরুতে একটা প্রশ্ন খোলো যার উত্তর শেষে দেবে; প্রতি ৫–৮ সেকেন্ডে নতুন কৌতূহল; একটা মোড় (twist); শেষ লাইন প্রথম লাইনের সাথে মিলবে (রিপ্লে হয়); ছোট CTA ("ফলো করো, পরের পর্বে…")।
+1. **হুক (প্রথম ১ সেকেন্ড):** চমকে দেওয়া সংখ্যা / সরাসরি প্রশ্ন / ভুল ধারণা ভাঙা / "বেশিরভাগ মানুষ জানে না…" / গল্পের মাঝখান থেকে শুরু। কখনো "নমস্কার বন্ধুরা" বা চ্যানেলের নাম দিয়ে শুরু নয়।
+2. **দৈর্ঘ্য:** শর্টস **৩০–৪২ সেকেন্ড, ৫৫–৭০টা শব্দ, ৬–৭টা দৃশ্য, একটাই কথা, কোনো ভূমিকা নয়** (মালিক, ৩ + ৪ ডিসেম্বর — নিচে 4a) (লম্বা ভিডিও: ৩–৪ মিনিট, ৪০০–৫২০ শব্দ)। ছোট ছোট বাক্য, সহজ কথ্য বাংলা। স্ক্রিপ্ট লম্বা হলে শব্দ কাটো — ভয়েস দ্রুত করবে না।
+3. **গঠন:** শুরুতে একটা প্রশ্ন খোলো যার উত্তর শেষে দেবে; প্রতি ৫–৮ সেকেন্ডে নতুন কৌতূহল; একটা মোড় (twist); শেষ লাইন প্রথম লাইনের সাথে মিলবে (রিপ্লে হয়); ফলো/শেয়ার/টিজার শুধু কার্ডে।
 4. **স্টাইল (২ ডিসেম্বর থেকে ডিফল্ট):** মালিকের পছন্দের **কার্টুন স্টাইল** — `tools/cartoon_reel.py` + `references/cartoon-style.md` + `examples/cartoon_project.json`। নিজস্ব ফ্ল্যাট 2D চরিত্র (বাবা/মা/ছেলে/মেয়ে…), ডায়লগ বাবল, লাল শব্দ, ওপরে হেডলাইন, হলুদ শব্দ-ক্যাপশন, মুখ নড়া, পপ-ইন জিনিস। ভয়েস: **গল্প বলার মতো স্বাভাবিক গতি, মাঝে মাঝে থামা — তাড়াহুড়ো নয়** (মালিক, ৩ ডিসেম্বর; আগের "দ্রুত" নিয়ম বাতিল)। `premade_speed` ১.০–১.০৫, ফ্রি ভয়েস "+8%"। **ছন্দ নিয়ে বলা** (মালিক, ৩ ডিসেম্বর): কোথাও দ্রুত (ভয়/উত্তেজনা), কোথাও ধীরে (বোঝানো, মোড়, শিক্ষা), মোড়ের আগে থামা, প্রশ্নের পরে ঝুলিয়ে রাখা — রেন্ডারার লাইন দেখে নিজে করে; মোড়ের দৃশ্যে `"twist": true` দাও, দরকারে লাইনে `"pace"`। স্ক্রিপ্টে ছোট ঝাঁঝালো লাইন আর একটু লম্বা বোঝানোর লাইন মিশিয়ে লেখো। ফ্রি ক্রেডিট থাকলে **ElevenLabs** (নিয়ম `references/cartoon-style.md`-এ — ক্রেডিট কেনা নয়, ১,৫০০ অক্ষর বাকি রাখো), না থাকলে বা ডাউনলোড না হলে ফ্রি Microsoft ভয়েস (+8%)। AI ছবি আর লাগবে না।
    **সিরিজ:** প্রতিটা রিল "রায়বাড়ির গল্প"-এর একটা পর্ব — একই পরিবার (বাবা নিতাই, মা শিখা, বাবলু, টুম্পা, দাদু, পল্টু মামা), ব্যাজে "রায়বাড়ি • পর্ব N", শেষে **কমেন্ট প্রশ্ন + শেয়ার লাইন + পরের পর্বের টিজার**। পুরো নিয়ম: `references/series-bible.md`।
    **সাউন্ড ইফেক্ট, মিউজিক ডাকিং, প্রগ্রেস বার, স্ক্রিন শেক — সব রিলে থাকবে (মালিকের পছন্দ, ২ ডিসেম্বর)।** কিন্তু **একসাথে একটাই সাউন্ড** (মালিক, ৩ ডিসেম্বর — একের ওপর এক সাউন্ড গিঞ্জি লাগছিল): স্পেকে ২–৪টে বাছাই করা সাউন্ড, দুটোর মাঝে অন্তত ২ সেকেন্ড, কথার মূল শব্দের ওপর নয়; মিউজিক নরম (`music_volume` ০.০৮–০.১১)। রেন্ডারার নিজেই বাড়তি সাউন্ড ছেঁটে দেয়।
@@ -53,7 +59,7 @@ Every agent reads this file before working. If a task prompt conflicts with the 
    - **স্ক্রিপ্ট ডাক্তার:** ৫টা হুক লিখে নম্বর দাও (কৌতূহল/শব্দ-ছাড়া বোঝা/আবেগ), সেরাটা নাও; শব্দ ৭০-এর বেশি হলে কাটো — ভয়েস দ্রুত কোরো না (ছন্দের নিয়ম আগের মতোই)।
    - **প্রোডিউসার:** রেন্ডারের পরে দৈর্ঘ্য দেখো — ৪২ সেকেন্ডের বেশি হলে লাইন কাটো, আবার রেন্ডার।
    - **স্ট্র্যাটেজিস্ট:** ৪৮ ঘণ্টা পরে "গড়ে কত সেকেন্ড দেখেছে" (FB avg watch, YT avg view %) মাপো — লক্ষ্য দৈর্ঘ্যের ৬০%+। যে হুক-ধরন বেশি ধরে রাখে, সেটা বেশি করো।
-5. **ব্যাকআপ:** কার্টুন রেন্ডার কোনোভাবেই না চললে পুরনো পথ: `tools/tts.py` + `tools/gen_image.py`/SVG ছবি + `tools/render_reel.py`, আর মালিককে জানাও কেন।
+5. **ব্যাকআপ:** কার্টুন রেন্ডার কোনোভাবেই না চললে পুরনো পথ: `tools/tts.py` + SVG ছবি + `tools/render_reel.py` (AI ছবি নয়), আর মালিককে জানাও কেন।
 6. **মিউজিক:** `music/` থেকে মুড মিলিয়ে। `music/CREDITS.md`-এর ক্রেডিট লাইন **হুবহু** ভিডিওর বিবরণে দিতে হবে।
 7. **রেন্ডার:** আগে `--frames` দিয়ে প্রিভিউ শিট দেখো, তারপর `python3 tools/cartoon_reel.py cartoon.json videos/<YYYY-MM-DD>-<slug>.mp4` (শর্টস 1080×1920; লম্বা ভিডিও spec-এ `"aspect": "16:9"` → 1920×1080)।
 8. **কোয়ালিটি চেক:** ১ সেকেন্ড, মাঝখান, শেষ — তিনটে ফ্রেম দেখো। বাংলা বানান ঠিক, কিছু কাটা যায়নি, পড়া যায়, ছবি সুন্দর। খারাপ হলে ঠিক করো, না পারলে **পোস্ট কোরো না**, মালিককে কারণ জানাও।
@@ -61,7 +67,8 @@ Every agent reads this file before working. If a task prompt conflicts with the 
 9. **SEO (শর্টস):** টাইটেল ৬০ অক্ষরের কম (বাংলা হুক + একটা ইংরেজি সার্চ শব্দ, সৎ কৌতূহল); বাংলা বিবরণ; ৩–৫ হ্যাশট্যাগ (#Shorts সহ); ১০–১৫ বাংলা/ইংরেজি/বাংলিশ ট্যাগ। টাকার বিষয়ে "এটা আর্থিক পরামর্শ নয়"। লম্বা ভিডিওর SEO আলাদা — নিচে দেখো।
 10. **আপলোড:** MP4 `videos/`-এ push → raw লিংক 200 দিচ্ছে কিনা দেখো → Windsor `upload_video` (account 140901, public, made_for_kids false)। rate-limit হলে ১০ মিনিট পর আবার, সর্বোচ্চ ৩ বার; প্রতিবার আগে দেখো ভিডিও আগেই উঠে গেছে কিনা।
 10b. **Facebook (শুধু শর্টস — লম্বা ভিডিও Facebook-এ যাবে না):** YouTube আপলোডের পরে (একই raw লিংক থাকতে থাকতে) Windsor `facebook_organic`, account `107216060824227`, execute_action `create_reel` (video_url = একই raw লিংক, description = বাংলা ক্যাপশন: হুক লাইন + ২–৩ লাইন + কমেন্ট প্রশ্ন + ৫–৮ হ্যাশট্যাগ, টাকার বিষয়ে "এটা আর্থিক পরামর্শ নয়", স্ক্যামে 1930 হেল্পলাইন, মিউজিক ক্রেডিট লাইন)। একবারই চালাও (দুবার = দুটো পোস্ট); ব্যর্থ হলে ১০ মিনিট পর একবার, আগে Page-এর সাম্প্রতিক পোস্ট দেখে নাও উঠে গেছে কিনা। খাতায় Facebook post id লেখো। Facebook ব্যর্থ হলেও YouTube পোস্ট ঠিক থাকবে — শুধু খাতায় আর মালিককে জানাও।
-11. **পরিষ্কার:** YouTube **আর** Facebook দুটো শেষ হলে (বা Facebook চূড়ান্ত ব্যর্থ হলে) তবেই MP4 রিপো থেকে মুছে দাও। খাতায় "posted" লেখো, মালিককে ২ লাইনে লিংক পাঠাও।
+10c. **Instagram (শুধু শর্টস, শুধু হিন্দি):** Facebook-এর ~১৫ মিনিট পরে Windsor `instagram`, account `17841404072850283`, `create_video_post` {video_url = হিন্দি MP4-এর raw লিংক, caption = হিন্দি ক্যাপশন ≤২২০০, share_to_feed: true}। একবারই। হিন্দি ভার্সন বা Instagram ব্যর্থ হলে Problems-এ এক লাইন — YouTube/Facebook আটকাবে না। হিন্দি বানানোর নিয়ম §১২-তে।
+11. **পরিষ্কার:** YouTube, Facebook আর Instagram শেষ হলে (বা চূড়ান্ত ব্যর্থ হলে) তবেই রেন্ডার করা MP4 রিপো থেকে মুছে দাও (`voice/` কখনো নয়)। খাতায় "posted" লেখো, মালিককে ২ লাইনে লিংক পাঠাও।
 12. **স্টাইল রেফারেন্স:** মালিকের পছন্দের "গল্পে জীবনের শিক্ষা" ফরম্যাট (কার্টুন চরিত্র, ডায়লগ বাবল, লাল হাইলাইট) — `references/style-reference.md` পড়ো। স্ট্র্যাটেজিস্ট, স্ক্রিপ্ট ডাক্তার আর প্রোডিউসার এটা মানবে। শুধু ফরম্যাট শেখা, কপি নয়।
 
 ### লম্বা ভিডিও (owner, ৩ ডিসেম্বর) — সবাই মানবে
@@ -82,9 +89,8 @@ Every agent reads this file before working. If a task prompt conflicts with the 
 - **SEO অপ্টিমাইজার / বস রিপোর্ট / ড্যাশবোর্ড:** লম্বা ভিডিওকে শর্টসের সঙ্গে তুলনা করবে না — আলাদা হিসেব (৭২ ঘণ্টা পরে বিচার)।
 - রেন্ডারার নিয়ম: references/cartoon-style.md → "LONG VIDEOS"।
 
-### পোস্টের সময় — টিম নিজে ঠিক করবে (owner, ৩ ডিসেম্বর)
-- মালিক: কখন ছাড়লে ভালো চলবে, সেটা টিম গবেষণা করে ঠিক করবে।
-- প্রোডিউসার: আপলোডের আগে খাতার "## Posting time" দেখবে; Windsor `upload_video`-এ পরে প্রকাশের সময় (scheduled publish) দেওয়া গেলে সেদিনের সেরা সময়ে সেট করতে পারে, না গেলে সঙ্গে সঙ্গে। খাতায় এক লাইন: তারিখ, ধরন, কখন লাইভ হলো, কেন।
+### পোস্টের সময় (owner, ৩ + ৫ ডিসেম্বর)
+- প্রোডিউসার: তৈরি হলেই YouTube-এ public (সঙ্গে সঙ্গে), তারপর §১-এর ক্রমে Facebook আর Instagram। খাতার "## Posting time"-এ এক লাইন: তারিখ, ধরন, তিনটে সময়।
 - স্ট্র্যাটেজিস্ট: রিল ৪৮ ঘণ্টা পেরোলে কোন দিন/ঘণ্টায় ছাড়া ভিডিও ভালো চলছে মিলিয়ে "## Posting time"-এ এক লাইনের সুপারিশ লিখবে। নির্ধারিত কাজের সময় (scheduled task) কেউ নিজে বদলাবে না — দরকার হলে খাতায় লেখো, বস (মালিকের চ্যাট) বদলাবে।
 
 ## ৫. কী কখনো করা যাবে না (Never do) ❌
@@ -128,8 +134,8 @@ Every agent reads this file before working. If a task prompt conflicts with the 
 ## ৮. টুল আর জায়গা (Where things are)
 
 - এই রিপো (`haldersanu420-bot/reel-videos`): `tools/` (রেন্ডার, ভয়েস, ছবি), `fonts/`, `music/` + `CREDITS.md`, `examples/project.json`, `connector/worker.js` (Gemini কানেক্টর, Cloudflare Worker `reel-videos`)।
-- Gemini কানেক্টর: শুধু লেখার কাজে (হুক/আইডিয়ার দ্বিতীয় মত)। ছবির জন্য বিলিং লাগে — চালু নেই, তাই ছবি Pollinations থেকে।
-- নেটওয়ার্কে অ্যালাউ করা: speech.platform.bing.com, image.pollinations.ai, incompetech.com, GitHub।
+- Gemini কানেক্টর: শুধু লেখার কাজে (হুক/আইডিয়ার দ্বিতীয় মত), মডেল `gemini-3.5-flash-lite`।
+- নেটওয়ার্কে অ্যালাউ করা: speech.platform.bing.com, api.elevenlabs.io, elevenlabsusercontent.com, incompetech.com, GitHub, npm।
 
 ## ৯. রিপোতে push-এর অনুমতি (owner, ২ ডিসেম্বর — আর যেন না আটকায়)
 
@@ -149,3 +155,33 @@ Every agent reads this file before working. If a task prompt conflicts with the 
 
 - মালিক চান না যে টিম সবকিছুতে হ্যাঁ বলুক। প্রত্যেক এজেন্ট (বস সহ): কোনো নির্দেশ খাতার আগের নিয়মের সঙ্গে না মিললে, তথ্য ভুল মনে হলে, বা কাজটা ক্ষতি করবে মনে হলে — চুপচাপ মেনে না নিয়ে স্পষ্ট করে বলবে কী সমস্যা, আর মালিকের সিদ্ধান্ত চাইবে।
 - চেকার এজেন্ট দিনে ৩ বার পুরো টিমের কাজ পরীক্ষা করে। তার রিপোর্ট খাতার "## Checker" অংশে। সেখানে "OPEN" লেখা ভুল থাকলে পরের এজেন্ট সেটা মাথায় রাখবে; বস (মালিকের চ্যাট) সেটা ঠিক করবে বা মালিককে জিজ্ঞেস করবে।
+
+## ১২. টেকনিক্যাল নিয়ম (খাতা থেকে এখানে সরানো, বস, ৫ ডিসেম্বর) — সবাই মানবে
+
+**Accounts:** YouTube "Shouvranil Halder" Windsor youtube 140901, vidIQ channel UCllGznUS59oxKeFVk0v664Q · Facebook Page "The Bong Stranger" facebook_organic 107216060824227 · Instagram "thebongstranger" instagram 17841404072850283 (Hindi only) · NEVER "JIV FUN".
+
+**Windsor:** get_fields before get_data; ask 3–6 fields, ONE account, short date_preset (last_7d / last_30d). Async: if "pending" or slow, repeat the IDENTICAL call (up to ~10×). YouTube field names: "video" (= id), "video_title", "views". YouTube data lags 2–3 days — missing rows ≠ flop. The YouTube daily quota (reads + upload_video) is often used up until ~13:30 IST: before that, read with vidIQ and retry uploads after 13:30. publish_at only works on PRIVATE uploads (not used now).
+
+**vidIQ (free plan only, never buy):** use it at once whenever Windsor gives no numbers. vidiq_balance (free) first, stop if < 20. vidiq_video_stats = 5 credits; whole team max 2 stats calls/day; reuse any numbers logged in the last 12 h. Write "source: vidIQ" + credits left. No retention data → "provisional". Credits reset ~19th. vidiq_update_video_thumbnail works (owner verified 2 Dec).
+
+**Gemini:** always model "gemini-3.5-flash-lite" (default gives 503). If it fails, skip it — never block.
+
+**ElevenLabs (Shorts):** free tier only (10,000 chars/month); use only if chars left ≥ script chars + 1500. Audio url = creative_get_flow_run_status → media[i].url ("?Expires=…&Signature=…", without response-content-disposition); curl-check each; one failure → whole reel edge-tts (never mix engines). Default free voice bn-IN-BashkarNeural.
+
+**Hindi version for Instagram (Shorts):** same scenes/props/music/sfx/watermark; simple spoken Hindi (not heavy Sanskrit); ALL on-screen text Devanagari; labels बाबा निताई (52), माँ शिखा (46), बबलू (24), टुम्पा (19), दादू (75), पल्टू मामा (48); badge "रायबाड़ी • एपिसोड N"; edge-tts hi-IN-MadhurNeural / hi-IN-SwaraNeural, rate +5%. Font: `cd /tmp && npm pack @fontsource/noto-sans-devanagari@5.0.0`, copy the 400/700 .woff to ~/.fonts, `fc-cache -f` (GitHub/apt fonts blocked). Check frames for broken matras.
+
+**Renderer tips:** `--frames` needs 2+ frame numbers (one crashes); sheet = 2nd arg .png. Fresh clone = detached HEAD → `git push origin HEAD:main`. Bubbles auto-avoid faces (commit 078cc9f); avoid char scale ≥ 0.95 + zoom (heads slide under the headline). Last scene: cards only if cards would cover faces. Sound: one at a time, 2–4 sfx ≥ 2 s apart, music_volume 0.08–0.11, premade_speed ≤ 1.05, rate ≤ +10%. Mark the twist scene "twist": true.
+
+**Music + SFX:** music/ = 37 Kevin MacLeod tracks (CC BY 4.0) — mood table + exact credit line in music/CREDITS.md; never the same track twice in a row; never chart/film/trending songs. music/sfx/ = 42 CC0 sounds + 6 ambience loops ("ambience": "amb_village", "amb_night" …).
+
+**Watermark + logo:** tools/watermark.py (badge top strip x24 y6, 80% size + faint moving "© শুভ্রনীল হালদার" jumping every 6 s, never over bottom captions or right-edge buttons). Logo "বাঁকুড়ার ঘোড়া" = assets/logo_horse.svg (cream #F6DDB8 horse on terracotta #B5502A circle); full version assets/logo_horse_full.svg. Use the logo on thumbnails/end cards where it fits.
+
+**Thumbnails:** tools/thumbnail.py, 1280×720, spec JSON next to each JPG in thumbnails/. Shorts → "layout":"center" (YouTube shows only x 438–842); LONG → full width. One of our characters with one clear emotion, 2–3 short Bengali lines, one red/yellow word, must match the video. Set via vidIQ with a commit-pinned raw link, only if balance ≥ 40. Facebook Reel covers can't be set by the connector → owner.
+
+**Series "রায়বাড়ির গল্প":** every reel = next episode (number continues across Shorts and LONG); references/series-bible.md for cast + voices. End: A/B comment question + share card + next-episode teaser card. The memory log's SERIES line holds "Last episode posted".
+
+**Niche notes:** story-lesson format = references/style-reference.md (format only, never copy). Geopolitics: topics may come from "Adda 24/7" / "Skill Bangla" but every fact re-checked from 2+ dated news sources, own words, neutral (no party politics, no war footage, no maps of India's borders), দাদু/বাবা explains to the kids.
+
+**Dashboard "রিল টিম কন্ট্রোল রুম"** (artifact 4605ee47-687d-4f35-bf00-b6320d42809d): producers (after posting) and the boss report refresh it — ToolSearch "select:mcp__claude-artifacts__db_get,mcp__claude-artifacts__db_write" → db_get "dash/snap" → keep its field shape (at, views, viewsNote, reels[{n,niche,st 1-4,when,say,info[]}], niche[[…]], plat, issues[[status,text]], res, notes[[status,text]]) → db_write op "set" with ifVersion. Bengali, facts from the log only. If it fails: one line under Problems, never block posting.
+
+**Facebook Manager limits:** the connector can't reply to/hide FB comments or read Messenger (no pages_messaging permission) → ready replies go in the log for the owner; owner checks the inbox.

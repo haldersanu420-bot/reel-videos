@@ -1,0 +1,67 @@
+# Reel team log — ARCHIVE, December 2026
+
+Old, finished entries moved out of the memory log `/areas/reel-log.md` so it never fills up (memory files are capped at ~48 KB).
+Nothing here is a live instruction — the rules live in `CLAUDE.md`, live work lives in the memory log.
+Newest moves go at the BOTTOM of this file. The boss report adds entries every night (3+ days old).
+
+---
+
+## Moved 5 Dec 2026 ~18:10 IST (boss, owner asked)
+
+### Problems history (2–5 Dec, all fixed or handled)
+- 2 Dec: Windsor timeouts / Gemini 503 → FIXES (now CLAUDE.md §12); ElevenLabs host allowed; watermark.py pushed (186507a); push denied → add_repo(access "push") once, retry (CLAUDE.md §9).
+- 2 Dec 22:54 Facebook Manager: Messenger read FAILED — Windsor facebook_organic lacks pages_messaging permission (Meta not approved for Windsor / connecting user has no messaging role). Not fixable by agents; owner checks inbox. That run had no GitHub API access (raw links worked).
+- 2 Dec 23:19 SEO: Windsor youtube get_data (6 fields, 1 account, last_30d) timed out 2× (180 s each) → vidIQ. 3rd SEO run in a row with Windsor timeouts.
+- 3 Dec 08:37 comment mgr: Windsor YouTube daily API quota exhausted (resets ~13:30 IST) → vidIQ for reads.
+- 3 Dec 12:19 SEO: quota still used up → vidIQ (5 cr, 105 left). No edit.
+- 3 Dec 12:56 midday producer: upload_video "rate-limited" ×2 (12:56, 13:03) = daily YT quota; 3rd try 13:32 worked.
+- 3 Dec 13:41 + 19:41 thumbnail maker: push DENIED (repo not in session set; no add_repo in scheduled runs); vidIQ upload-link workaround → proxy 403. P2 thumbnail sent to owner.
+- 3 Dec 20:42 + 4 Dec 13:41 thumbnail maker: push DENIED → FIX 4 Dec 20:50: repo re-added with push in owner's chat + Thumbnail Maker task recreated (13:07/14:07/19:07/21:07). 21:08 run: dry-run OK.
+- 4 Dec 08:37 comment mgr + 12:17 SEO: Windsor YT quota used up again → vidIQ. SEO 12:17 slot always hits this.
+- 5 Dec 12:49 + 13:01 midday producer: upload_video "daily YouTube upload capacity used up" ×2 → 3rd try 13:31 OK.
+- 5 Dec 13:00 midday producer: IG Hindi post DENIED (not in task prompt) → owner OK'd, posted 13:50. FIXED ~14:50: all 3 producer prompts include Hindi render + IG post. Release order then changed (owner 17:28/17:35): YT → FB +15 min → IG +15 min; midday reel goes out at midday (publish_at 19:00 rule cancelled).
+- 2 Dec 20:24: owner finished vidIQ YouTube verification → vidiq_update_video_thumbnail works.
+
+### Thumbnails history
+- 4 Dec · নিশির ডাক (পর্ব ৪) · kuBnPPUNNg4 · 2026-12-04-nishir-daak-yt.jpg (centre "রাত ২টোয় / মায়ের গলায় / ডাক!", red মায়ের, টুম্পা shock, night blue, prop moon_window) · YouTube set by OWNER (checked 21:08) · FB cover = owner.
+- 3 Dec night · হরমুজ গলি (পর্ব ৩) · gWssJiDbUPk · 2026-12-03-hormuz-yt.jpg ("এই সরু গলি / আটকালেই / দাম বাড়ে!", red দাম, বাবা shock, teal, rupee_fly) · YouTube set by OWNER 4 Dec.
+- 3 Dec · নলেন গুড় (পর্ব ২) · Yh_mUkqtHvM · 2026-12-03-nolen-gur-yt.jpg ("নলেন গুড় / শুধু শীতেই / কেন?", দাদু shock, amber, prop sap_pot) · YouTube set by OWNER 4 Dec.
+- 2 Dec P1 MfKrbblhxJs + 1 Dec gold 7r5MviMwPbA: YT thumbnails set by vidIQ 2 Dec 20:27 (centre layout).
+
+### Posted reels — full notes
+- 2026-12-05 midday · Bengal heritage · পর্ব ৫ "মাটির ঘোড়া ডাকটিকিটে কেন? Bankura Horse | রায়বাড়ি ৫" · YT BWkngKJenl8 (uploaded 13:31 private + publish_at 19:00; owner 17:25 made it public at once — boss via vidIQ, 5 cr, cat 27) · FB 107216060824227_1797017612432679 (video 1464684788510766) ~12:50 · IG (Hindi) 18133195793481556 ~13:50 (Noto Sans Devanagari via npm @fontsource, edge-tts Madhur/Swara, 42.7 s). 6 scenes, ~52 words, 41.7 s; EL (Israt/village-uncle/Palak), speed 1.0, pause_scale 0.5; EL ~491 cr → ~5,150 left. Thatched Villagers 0.09 + amb_village; sfx sparkle, riser, victory. Props: horse = logo path svg, stamp "১৯৫৭ • ৯০ ন.প.", dustbin, shrine. Q "আছে, না নেই?"; teaser "রাতে ঘুম আসে না কেন?". MP4s removed. SEO edited: no.
+- 2026-12-04 evening · lokkotha · পর্ব ৪ "রাত ২টোয় মায়ের গলায় ডাক! Nishir Daak | রায়বাড়ি ৪" · YT kuBnPPUNNg4 (public, cat 24, ~18:50) · FB 107216060824227_1796082939192813 (video 2241602360092506). 7 scenes, ~60 words, 41.5 s; EL (Israt/village-uncle/Palak/Mahtab), premade_speed 1.03, pause_scale 0.6; EL ~387 → ~5,640 left. Ghost Story 0.09 + amb_night; sfx heartbeat×2, riser, door_knob, laugh. Q "শুনেছ, না শোনোনি?"; teaser "দাদুর মাটির ঘোড়া". SEO edited: no.
+- 2026-12-03 night · geopolitics · পর্ব ৩ "সমুদ্রের এই গলি আটকালেই দাম বাড়ে! Hormuz | রায়বাড়ি ৩" · YT gWssJiDbUPk (public, cat 27, ~20:15) · FB 107216060824227_1794947399306367 (video 1566980103160350). ~66 words, 41.9 s, EL, speed 1.0, pause_scale 0.72, Investigations. Fact fixes: India buys ~70% crude outside Hormuz; LPG line past tense (US now top LPG source). Q "পেট্রোল না গ্যাস?". SEO edited: no.
+- 2026-12-03 midday · food facts · পর্ব ২ "নলেন গুড় শুধু শীতেই কেন? দাদুর রহস্য | Nolen Gur" · YT Yh_mUkqtHvM (public, cat 27, 13:32 after 2 rate-limit fails) · FB 107216060824227_1794559752678465 (video 1459504142966760). ~105 words, EL, speed 1.3 → 49.8 s, Spy Glass. Q "সন্দেশ না পাটালি?". SEO edited: no.
+- 2026-12-02 evening · story-lesson × scam · পর্ব ১ "বিয়ের কার্ড খুলতেই ব্যাংক ফাঁকা! WhatsApp Scam" · YT MfKrbblhxJs (public, cat 27, ~18:58) · FB 107216060824227_1793607676107006 (video 2155461625856412). Spec examples/cartoon_project.json, 123 words, EL, premade_speed 1.3, 52.5 s, Darkest Child. 1930 + cybercrime.gov.in in description. Q "খুলতে, না ফোন করতে?". Best hook so far = cold-open panic ("বাবা, ওটা খুলো না!") 26/27.
+- 2026-12-01 · finance · "১ লাখের গয়না কিনলেই ১৩ হাজার উধাও? Gold vs FD" · YT 7r5MviMwPbA (public, cat 27, ~20:05, from owner chat). 51.8 s, 115 words, edge-tts +18%, Wallpaper, Pollinations+SVG (pre-cartoon). Facts: GST 3% gold + 5% making; making 5–35%; FD ~6–6.6% taxable. Never on FB (pre-FB, MP4 deleted, no watermark).
+
+### Scoring + numbers history
+- 3 Dec 23:47 strategist: 7r5MviMwPbA (~52 h) 170 views/1 like/0 cmt (vidIQ) → finance AVERAGE (prov.). Scam P1 1,247 at ~28 h = leader. FB avg watch 8–10 s (<25%) → hook weak.
+- 4 Dec 23:47 strategist: MfKrbblhxJs (~53 h) 1,684 views/10 likes/0 cmt (reused boss vidIQ) → scam ABOVE AVG (prov.).
+- vidIQ reads: 7r5MviMwPbA 23 (2 Dec) → 170 (3 Dec 06:48). MfKrbblhxJs 1,247/8 likes (3 Dec 08:28, VPH 85). 4 Dec 20:55 boss (vidiq_get_videos_by_ids, 5 cr): 7r5MviMwPbA 177 · MfKrbblhxJs 1,684/10 · Yh_mUkqtHvM 1,297/7 · gWssJiDbUPk 1,292/10 (~25 h) · kuBnPPUNNg4 1,001/5 in ~2 h (VPH 500, best start). 5 Dec 08:14: Yh_mUkqtHvM 1,247/7 (YT spam filter trim), 75 cr left.
+- 5 Dec 17:23 Windsor (first retention data): MfKrbblhxJs 46.2% avg view, 817/1,297 engaged (63%); 7r5MviMwPbA 42.5%, 89/171 (52%). YT holds ~2× FB (19%) → cold-open panic works.
+- FB 5 Dec 11:53: P1 176 plays/10.2 s · P2 341/8.2 s · P3 185/5.9 s · P4 248/4.9 s · 0 shares, 0 comments. Page followers 208.
+
+### Posting time history
+- Research baseline (boss 3 Dec): India peak ~8 pm; long-form best Sun late morning/midday or 1–3 h before 8 pm; Shorts 12–2 pm or 6–9 pm.
+- 3 Dec 23:47 strategist: topic > time so far → keep slots.
+- 3 Dec P3 live ~20:15 · 4 Dec P4 ~18:50 · 5 Dec P5 uploaded 13:31 private → public (owner 17:25). Windsor publish_at only works on PRIVATE uploads.
+- Owner 5 Dec 17:26: night producer 21:07 for 5 Dec only, back to 20:07 from 6 Dec (reminder 23:00 reverts it).
+
+### Trend notes 1–5 Dec
+- No URGENT any run; "today" searches return stale pages. Formats: story+twist, did-you-know, myth vs fact, "X mistakes", episodic পর্ব + ghost/fear.
+- Scam pool for later: New-Year greeting-link/APK (~20–28 Dec), USSD call-forwarding, fake-RBI-agent, fake FIR, "boss scam"/WhatsApp takeover, deepfake PM/CM fake-scheme ad → fee + UPI PIN.
+- Dates: Flag Day 7 Dec, Energy Conservation 14 Dec, Gita Jayanti 20 Dec, IND v SL ODIs ~19 Dec, Christmas, Poush Sankranti ~mid-Jan. Skip Bengal Assembly/LPG politics.
+- Seen 5 Dec: commercial LPG +₹20 from 1 Dec; gold off record, small dips.
+
+### Boss reports 2–4 Dec
+- 2 Dec 21:15 · posted পর্ব ১ (YT+FB) · 5 problems, all fixed.
+- 3 Dec 21:15 · posted পর্ব ২ + ৩ · 6 problems (quota, rate-limit, thumbnail push).
+- 4 Dec 21:15 · posted পর্ব ৪ · 3 problems (quota ×2, thumbnail push fixed 20:50).
+
+### Old rules replaced (for history only — do NOT follow)
+- 3 Dec 14:26: "target 50–65 s, 85–100 words" → replaced by 1K-STUCK (30–42 s, 55–70 words).
+- 4 Dec 22:51: "midday Short → YT private + publish_at 19:00" → cancelled by owner 5 Dec 17:35.
+- Weeks 1–4 "rotate niches" → replaced by one leader niche for 30 days (from 6 Dec).
+- Release gaps 30 min → 15 min (owner 5 Dec 17:28).
