@@ -45,6 +45,23 @@ def prop(kind):
             s.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="17" fill="#FFC93C" stroke="#2B2B2B" stroke-width="5"/>')
         s.append('<path d="M600,570 L630,610 L600,650 L570,610 Z" fill="#E53935" stroke="#2B2B2B" stroke-width="5"/>')
         return "".join(s)
+    if kind == "horse_stamp":
+        # Bankura horse (our logo) on a perforated postage stamp, tilted
+        import re
+        logo = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "logo_horse.svg")).read()
+        inner = re.search(r"<svg[^>]*>(.*)</svg>", logo, re.S).group(1).replace('id="c"', 'id="hc"').replace("url(#c)", "url(#hc)")
+        x0, y0, w, h = 440, 330, 240, 290
+        dots = []
+        for i in range(13):
+            dots.append(f'<circle cx="{x0 + i * w / 12:.0f}" cy="{y0}" r="8"/><circle cx="{x0 + i * w / 12:.0f}" cy="{y0 + h}" r="8"/>')
+        for i in range(15):
+            dots.append(f'<circle cx="{x0}" cy="{y0 + i * h / 14:.0f}" r="8"/><circle cx="{x0 + w}" cy="{y0 + i * h / 14:.0f}" r="8"/>')
+        return (f'<g transform="rotate(-8,{x0 + w / 2},{y0 + h / 2})">'
+                f'<mask id="pm"><rect x="{x0 - 20}" y="{y0 - 20}" width="{w + 40}" height="{h + 40}" fill="#fff"/><g fill="#000">{"".join(dots)}</g></mask>'
+                f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" fill="#FFF8E7" stroke="#2B2B2B" stroke-width="4" mask="url(#pm)"/>'
+                f'<rect x="{x0 + 22}" y="{y0 + 22}" width="{w - 44}" height="{h - 44}" fill="#F6DDB8" stroke="#B5502A" stroke-width="4"/>'
+                f'<g transform="translate({x0 + 30},{y0 + 40}) scale({(w - 60) / 372:.3f}) translate(-70,-40)">{inner}</g>'
+                + "</g>")
     return ""
 
 def build_center(spec):
@@ -69,6 +86,9 @@ def build_center(spec):
     if p:  # side props, mirrored
         s.append(f'<g transform="translate(-330,80)">{prop(p)}</g><g transform="translate(1280,80) scale(-1,1) translate(-330,0)">{prop(p)}</g>')
     s.append(f'<g transform="translate(640,{dy:.0f})">{fig}</g>')
+    pc = spec.get("prop_center")  # optional small copy of a prop inside the Shorts-safe strip, e.g. {"kind":..,"x":765,"y":560,"scale":0.55}
+    if pc:
+        s.append(f'<g transform="translate({pc["x"]},{pc["y"]}) scale({pc.get("scale", 0.55)}) translate(-560,-475)">{prop(pc["kind"])}</g>')
     size = spec.get("size", 74)
     for i, ln in enumerate(spec["lines"]):
         parts = ln.split(" ")

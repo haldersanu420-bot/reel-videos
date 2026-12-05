@@ -1,0 +1,29 @@
+{
+ "badge": "রায়বাড়ি • পর্ব ৫",
+ "lines": [
+  "মাটির ঘোড়া",
+  "ডাকটিকিটে!"
+ ],
+ "hi": "ডাকটিকিটে",
+ "hi_color": "#FFD400",
+ "size": 80,
+ "bg": [
+  "#FF8A50",
+  "#8C2F12"
+ ],
+ "char": {
+  "type": "grandpa",
+  "mood": "happy",
+  "arm": "explain",
+  "scale": 0.7
+ },
+ "prop": "horse_stamp",
+ "layout": "center",
+ "head_y": 400,
+ "prop_center": {
+  "kind": "horse_stamp",
+  "x": 770,
+  "y": 545,
+  "scale": 0.5
+ }
+}
