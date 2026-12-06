@@ -7,5 +7,10 @@
   "keep_vars": true,
   "workers_dev": true,
   // KV namespace "reel-images" stores generated images for 2 days.
-  "kv_namespaces": [{ "binding": "IMAGES", "id": "9f538b61079d4815912b59754f1598f9" }]
+  "kv_namespaces": [{ "binding": "IMAGES", "id": "9f538b61079d4815912b59754f1598f9" }],
+  // Branch/PR previews (npx wrangler preview) need this block since Worker Previews (2026).
+  // Same KV namespace: images expire after 2 days, so sharing it is harmless.
+  "previews": {
+    "kv_namespaces": [{ "binding": "IMAGES", "id": "9f538b61079d4815912b59754f1598f9" }]
+  }
 }
