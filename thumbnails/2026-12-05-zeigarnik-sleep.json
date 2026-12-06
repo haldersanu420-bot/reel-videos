@@ -1,0 +1,13 @@
+{
+ "badge": "রায়বাড়ি • পর্ব ৬",
+ "lines": ["অর্ধেক কাজ", "ঘুম কেড়ে নেয়!"],
+ "hi": "ঘুম",
+ "hi_color": "#FF3B30",
+ "size": 64,
+ "bg": ["#3949AB", "#0B1033"],
+ "char": {"type": "son", "mood": "shock", "arm": "up", "scale": 0.7},
+ "prop": "clock_2am",
+ "layout": "center",
+ "head_y": 400,
+ "prop_center": {"kind": "clock_2am", "x": 770, "y": 540, "scale": 0.5}
+}

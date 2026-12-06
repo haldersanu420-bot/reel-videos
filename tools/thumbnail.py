@@ -62,6 +62,23 @@ def prop(kind):
                 f'<rect x="{x0 + 22}" y="{y0 + 22}" width="{w - 44}" height="{h - 44}" fill="#F6DDB8" stroke="#B5502A" stroke-width="4"/>'
                 f'<g transform="translate({x0 + 30},{y0 + 40}) scale({(w - 60) / 372:.3f}) translate(-70,-40)">{inner}</g>'
                 + "</g>")
+    if kind == "clock_2am":
+        # round wall clock at 2:00 + crescent moon + "Zz"-less night stars (sleepless)
+        x, y, r = 560, 470, 95
+        s = [f'<circle cx="{x}" cy="{y}" r="{r}" fill="#FFF8E7" stroke="#2B2B2B" stroke-width="9"/>']
+        import math
+        for i in range(12):
+            a = i * math.pi / 6
+            s.append(f'<line x1="{x + (r - 14) * math.sin(a):.0f}" y1="{y - (r - 14) * math.cos(a):.0f}" '
+                     f'x2="{x + (r - 28) * math.sin(a):.0f}" y2="{y - (r - 28) * math.cos(a):.0f}" stroke="#2B2B2B" stroke-width="6"/>')
+        s.append(f'<line x1="{x}" y1="{y}" x2="{x}" y2="{y - 70}" stroke="#2B2B2B" stroke-width="8" stroke-linecap="round"/>')  # minute at 12
+        a = 2 * math.pi / 6
+        s.append(f'<line x1="{x}" y1="{y}" x2="{x + 45 * math.sin(a):.0f}" y2="{y - 45 * math.cos(a):.0f}" stroke="#E53935" stroke-width="11" stroke-linecap="round"/>')  # hour at 2
+        s.append(f'<circle cx="{x}" cy="{y}" r="9" fill="#2B2B2B"/>')
+        s.append('<path d="M470,300 a48,48 0 1,0 52,-62 a38,38 0 1,1 -52,62 Z" fill="#FFE082" stroke="#2B2B2B" stroke-width="4"/>')
+        for sx, sy in ((640, 300), (420, 380), (660, 620)):
+            s.append(f'<circle cx="{sx}" cy="{sy}" r="6" fill="#FFF59D"/>')
+        return "".join(s)
     return ""
 
 def build_center(spec):
