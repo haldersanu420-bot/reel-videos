@@ -65,3 +65,8 @@ Newest moves go at the BOTTOM of this file. The boss report adds entries every n
 - 4 Dec 22:51: "midday Short → YT private + publish_at 19:00" → cancelled by owner 5 Dec 17:35.
 - Weeks 1–4 "rotate niches" → replaced by one leader niche for 30 days (from 6 Dec).
 - Release gaps 30 min → 15 min (owner 5 Dec 17:28).
+
+### P6 script (moved by script doctor, 6 Dec 11:23) — POSTED 5 Dec night -LW6jL4X7hs
+- Titles: (1) রাতে ঘুম আসে না? দোষ অর্ধেক কাজের! Zeigarnik Effect (2) ঘুমের আগে এটা লেখো! দাদুর ট্রিক | Sleep Psychology (3) রাত ২টোয় মাথায় কাজ ঘোরে? Zeigarnik | রায়বাড়ি ৬
+- 1 (≤2.5 s) বাবলু awake 2:00, দাদু shout "অর্ধেক কাজই তোর ঘুম খাচ্ছে!" · 2 card "জেইগারনিক এফেক্ট", বাবলু "রাত দুটো… কাল প্রেজেন্টেশন, বিল…", দাদু "মনোবিজ্ঞানে বলে, শেষ না-হওয়া কাজ মন বারবার মনে করায়… অ্যালার্মের মতো।" · 3 বাবলু "তাহলে এখন উঠে সব কাজ শেষ করি?" · 4 twist দাদু "না… শুধু কালকের কাজগুলো খাতায় লিখে ফেল।" · 5 card "গবেষণা: বেলর বিশ্ববিদ্যালয়, ২০১৮", narrator on to-do-list study · 6 মামা "আমিও লিস্ট লিখি… লিস্টটাই শেষ হয় না!" · 7 cards + Q "লিস্ট না ফোন?" + loop "রাত দুটো… তবু ঘুম আসে না…"
+- Lesson: twist landed ~40% (too early) → later scripts put twist at 60–70%.
