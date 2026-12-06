@@ -12,4 +12,4 @@ Hosting + render toolkit for the Bengali YouTube Shorts agents.
 - `music/` — royalty-free tracks (Kevin MacLeod, CC BY 4.0); credit line in `music/CREDITS.md` must go in the description. Pick by mood; set "music": "../music/<file>" (path relative to project.json) or copy next to it.
 - No emoji in on-screen text (no emoji font).
 
-**Agents: read `CLAUDE.md` first — it holds the rules (do / do not).**
+**Agents: read `CLAUDE.md` first — it holds the core rules (do / do not) and a table of which `rules/*.md` files your role must also read.**
