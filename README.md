@@ -2,7 +2,7 @@
 
 Render toolkit and file host for the automated Bengali reel team (channel "Shouvranil Halder", series "রায়বাড়ির গল্প").
 
-**Agents: read `CLAUDE.md` first.** It holds every rule (what to make, when to post, what never to do). This README only says what the tools are.
+**Agents: read `CLAUDE.md` first.** It holds the core rules (what never to do, who does what) and a table of which `rules/*.md` files your role must also read; together they hold every rule. This README only says what the tools are.
 
 ## Main pipeline (default since 2 Dec 2026): cartoon reels
 
