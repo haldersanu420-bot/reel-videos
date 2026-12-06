@@ -101,7 +101,7 @@ const TOOLS = [
   },
   {
     name: "gemini_watch_youtube",
-    description: "Gemini watches a PUBLIC YouTube video (Shorts too) and answers: by default a transcript in the original language plus the hook (first 3 s), structure with timestamps, pacing, on-screen text, ending/CTA and why it works. Free tier: max 8 hours of video a day. Study only, never copy.",
+    description: "Gemini watches a PUBLIC YouTube video (Shorts too) and answers: by default a transcript in the original language plus the hook (first 3 s), structure with timestamps, pacing, background music (mood, tempo, when it changes), every sound effect with its timestamp, silences, ending/CTA and why it works. Free tier: max 8 hours of video a day. Study only, never copy.",
     inputSchema: {
       type: "object",
       properties: {
@@ -138,10 +138,13 @@ Answer in this order, short and concrete:
 1. TRANSCRIPT: every spoken word in the original language, with [m:ss] marks about every 5 seconds. Write "(no speech)" if none.
 2. HOOK (0-3 s): exactly what is seen, heard and written on screen, and why it stops the scroll.
 3. STRUCTURE: beats with timestamps (setup, turn/twist, payoff, ending).
-4. PACING: number of cuts/scene changes, words per second, music/sound effects, captions style.
-5. ENDING: the last line / question / call to action.
-6. WHY IT WORKS: 3 bullets a different creator could learn from (format only).
-7. RISKS: anything misleading, copyrighted or unsafe in it.`;
+4. PACING: number of cuts/scene changes, words per second, captions style (size, colour, words per line).
+5. MUSIC: is there background music? mood (tense/sad/funny/hopeful...), genre/instruments, tempo (slow/medium/fast), loudness under the voice (low/medium/high). Every moment it starts, stops, drops or changes [m:ss], and what happens in the story at that moment. Name the track only if you are sure; otherwise describe it.
+6. SOUND EFFECTS: a list of every sound effect with [m:ss] and what it marks (whoosh on cut, ding on a number, riser before the twist, boom on reveal, cash sound, laugh...). Count them.
+7. SILENCE: any deliberate pause or music cut for effect [m:ss].
+8. ENDING: the last line / question / call to action, and how the sound ends.
+9. WHY IT WORKS: 3 bullets a different creator could learn from (format, sound and pacing only).
+10. RISKS: anything misleading, copyrighted or unsafe in it (including copyrighted songs).`;
 
 function ytKey(env) {
   const k = String(env.YOUTUBE_API_KEY || "").trim();
