@@ -79,6 +79,25 @@ def prop(kind):
         for sx, sy in ((640, 300), (420, 380), (660, 620)):
             s.append(f'<circle cx="{sx}" cy="{sy}" r="6" fill="#FFF59D"/>')
         return "".join(s)
+    if kind == "police_call":
+        # big phone showing a video call from a (fake) cartoon "police" — generic cap, no real insignia
+        x0, y0, w, h = 560, 260, 230, 400
+        s = [f'<g transform="rotate(6,{x0 + w / 2},{y0 + h / 2})">',
+             f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="34" fill="#263238" stroke="#1A1A1A" stroke-width="8"/>',
+             f'<rect x="{x0 + 16}" y="{y0 + 40}" width="{w - 32}" height="{h - 100}" rx="10" fill="#90A4AE"/>']
+        cx, cy = x0 + w / 2, y0 + 190
+        s.append(f'<path d="M{cx - 80},{y0 + h - 60} Q{cx - 78},{cy + 50} {cx},{cy + 45} Q{cx + 78},{cy + 50} {cx + 80},{y0 + h - 60} Z" fill="#C8A165" stroke="#2B2B2B" stroke-width="5"/>')
+        s.append(f'<circle cx="{cx}" cy="{cy}" r="44" fill="#E0A877" stroke="#2B2B2B" stroke-width="5"/>')
+        s.append(f'<path d="M{cx - 30},{cy - 8} l18,6 M{cx + 30},{cy - 8} l-18,6" stroke="#2B2B2B" stroke-width="6" stroke-linecap="round"/>')
+        s.append(f'<circle cx="{cx - 15}" cy="{cy + 4}" r="5" fill="#2B2B2B"/><circle cx="{cx + 15}" cy="{cy + 4}" r="5" fill="#2B2B2B"/>')
+        s.append(f'<path d="M{cx - 14},{cy + 26} q14,-8 28,0" fill="none" stroke="#2B2B2B" stroke-width="5" stroke-linecap="round"/>')
+        s.append(f'<path d="M{cx - 52},{cy - 30} Q{cx},{cy - 92} {cx + 52},{cy - 30} Z" fill="#1A237E" stroke="#2B2B2B" stroke-width="5"/>')
+        s.append(f'<rect x="{cx - 60}" y="{cy - 36}" width="120" height="14" rx="7" fill="#111" />')
+        s.append(f'<circle cx="{x0 + 40}" cy="{y0 + 62}" r="9" fill="#E53935"/>')
+        s.append(f'<circle cx="{cx - 40}" cy="{y0 + h - 30}" r="18" fill="#E53935" stroke="#1A1A1A" stroke-width="4"/>'
+                 f'<circle cx="{cx + 40}" cy="{y0 + h - 30}" r="18" fill="#43A047" stroke="#1A1A1A" stroke-width="4"/>')
+        s.append("</g>")
+        return "".join(s)
     return ""
 
 def build_center(spec):

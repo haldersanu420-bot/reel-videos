@@ -1,0 +1,10 @@
+{
+ "badge": "রায়বাড়ি • পর্ব ৭",
+ "lines": ["ভিডিও কলে", "পুলিশ!"],
+ "hi": "পুলিশ",
+ "hi_color": "#FF3B30",
+ "size": 120,
+ "bg": ["#3F51B5", "#0B1036"],
+ "char": {"type": "dad", "mood": "shock", "arm": "phone", "x": 1050, "scale": 0.8},
+ "prop": "police_call"
+}
