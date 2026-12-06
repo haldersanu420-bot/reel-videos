@@ -21,6 +21,7 @@ The rulebook is split. `rules/*.md` are part of it with the same force. Before w
 | ফেসবুক ম্যানেজার | `rules/publish.md`, `rules/connectors.md` |
 | থাম্বনেল মেকার | `rules/publish.md`, `rules/connectors.md`, `rules/long-video.md` |
 | বস রিপোর্ট / মালিকের চ্যাট | `rules/publish.md`, `rules/long-video.md`, `rules/connectors.md` |
+| রিল ওয়াচার | `rules/strategy.md` (§6, §6a, **§6b**), `rules/connectors.md` |
 | চেকার | **সব ফাইল** — আর দেখবে প্রত্যেক এজেন্ট নিজের `rules/` ফাইল মেনেছে কিনা |
 
 **কোন § কোথায়:** §১–৩, §৫, §৭, §৯–১১, §১৩ → এই ফাইল · §৪ (ধাপ ১–৮b, ১২; Remotion মোশন লেয়ার = ধাপ 7a) + §৪a → `rules/shorts-make.md` · §৪ ধাপ ৯–১১ (SEO, আপলোড, Facebook, Instagram, পরিষ্কার) + "পোস্টের সময়" → `rules/publish.md` · "লম্বা ভিডিও" → `rules/long-video.md` · §৬ → `rules/strategy.md` · §৮ → `rules/connectors.md` · §১২ চার ভাগে: Accounts/Windsor/vidIQ/Gemini/ElevenLabs/Facebook Manager limits → `connectors.md`; Hindi/Renderer/Music/Watermark/Series → `shorts-make.md`; Thumbnails/Dashboard → `publish.md`; Niche notes → `strategy.md`।
@@ -61,13 +62,14 @@ The rulebook is split. `rules/*.md` are part of it with the same force. Before w
 | ১১:৫৩, ১০:৫৩ রাত | ফেসবুক ম্যানেজার | Page-এর হিসাব, হারানো রিল একবার আবার পোস্ট, কমেন্টের তৈরি উত্তর মালিকের জন্য |
 | ঘড়ি নয় — YouTube-এ ভিডিও ছাড়ার ~১০ মিনিট পরে | থাম্বনেল মেকার | ভিডিও প্রতি **একবারই** চলে (মালিক, ৬ ডিসেম্বর)। দুপুর/সন্ধ্যার প্রোডিউসার YouTube আপলোডের ~১০ মিনিট পরে নিজেই ওকে চালায় (ধাপ 7b), সঙ্গে ভিডিওর id দেয় → YouTube থাম্বনেল (vidIQ) |
 | ৯:১৩ রাত | বস রিপোর্ট | খাতা পড়ে মালিককে রোজের ছোট রিপোর্ট |
+| ৮:১৭, ১০:১৭, ৩:১৭, ৫:১৭, ৮:১৭ রাত | রিল ওয়াচার (মালিক, ৬ ডিসেম্বর) | YouTube Shorts / Facebook / Instagram-এ এখন কী চলছে দেখে শেখে — কী করলে ভালো, কী এড়াতে হবে; খাতার "## Watcher" অংশে লেখে, মালিককে দিনে একবার (৮:১৭ রাত) এক এক করে জানায় → `rules/strategy.md` §6b |
 | ১১:৪৭, ৫:৪৭, ১০:৪৭ রাত | চেকার (ভুল ধরার এজেন্ট) | সবকিছু সন্দেহের চোখে দেখে: ভুল, নিয়ম ভাঙা, আটকে থাকা কাজ খুঁজে বের করে; মালিকের সিদ্ধান্ত লাগলে "জরুরি সিদ্ধান্ত" হিসেবে জানায় (§১১) |
 
 ## ৩. সবাই এক খাতায় লেখে (Shared memory)
 
 তিনটে জায়গা (মালিক, ৫ ডিসেম্বর — মেমরি ফাইলের সীমা ~৪৮ KB, তাই সব এক জায়গায় রাখা যায় না):
 - **নিয়ম** → এই ফাইল (`CLAUDE.md`)। স্থায়ী নিয়ম খাতায় লিখবে না — বস এখানে যোগ করে।
-- **চলতি কাজ** → মেমরি ফাইল **`/areas/reel-log.md`** (সবাই আগে এটা পড়ে, ফল এখানেই লেখে): কিউ, স্ক্রিপ্ট, শেষ ৩ দিনের রিল, খোলা সমস্যা, স্কোরবোর্ড, Facebook/চেকার অংশ, VOICE NEEDED।
+- **চলতি কাজ** → মেমরি ফাইল **`/areas/reel-log.md`** (সবাই আগে এটা পড়ে, ফল এখানেই লেখে): কিউ, স্ক্রিপ্ট, শেষ ৩ দিনের রিল, খোলা সমস্যা, স্কোরবোর্ড, Facebook/চেকার অংশ, VOICE NEEDED, **"## Watcher" (বাইরে কী চলছে — DO / AVOID; স্ট্র্যাটেজিস্ট, স্ক্রিপ্ট ডাক্তার আর প্রোডিউসার কাজের আগে পড়বে, `rules/strategy.md` §6b)**।
 - **পুরনো ইতিহাস** → রিপোর `log/archive-YYYY-MM.md` (কোনো সীমা নেই, কিছু মোছে না)। প্রতি রাতে বস রিপোর্ট ৩ দিনের পুরনো লেখা খাতা থেকে এখানে সরায়।
 - লেখার আগে সবসময় আগে পড়ো (read before write), অন্যের লেখা মুছবে না। নিজের লাইন ছোট রাখো (১–২ লাইন)।
 - এই খাতা কোনো Project-এ সরানো হবে না (আলাদা Project মেমরিতে গেলে এজেন্টরা দেখতে পাবে না)।
@@ -127,7 +129,7 @@ The rulebook is split. `rules/*.md` are part of it with the same force. Before w
 মালিক "রিল টিম কন্ট্রোল রুম" পেজে (artifact 4605ee47-687d-4f35-bf00-b6320d42809d) লাইভ দেখেন কে এখন কী করছে। তাই **প্রত্যেক এজেন্ট প্রতিটা রানে** সেখানে ছোট বাংলা লাইন লিখবে:
 - কখন: কাজ **শুরুতে** ১টা (`st "start"`), **শেষে** ১টা (`st "done"`, কী হলো; কিছুই করার না থাকলে "নতুন কিছু নেই"), আটকালে/ফেল হলে ১টা (`st "fail"`, কী আটকাল)। প্রোডিউসাররা বড় ধাপেও (`st "step"`): স্ক্রিপ্ট বাছা, রেন্ডার, YouTube, Facebook, Instagram। এক রানে সব মিলিয়ে **৮টার বেশি নয়**।
 - কীভাবে: ToolSearch `"select:mcp__claude-artifacts__db_write"` → `db_write` slug `4605ee47-687d-4f35-bf00-b6320d42809d`, ops `[{"op":"set","path":"events/<a>-<YYYYMMDD-HHMM IST>-<st>","data":{"a":"<a>","what":"<লাইন>","st":"<st>","at":"<এখন UTC, যেমন 2026-12-06T12:53:30Z — `date -u +%Y-%m-%dT%H:%M:%SZ`>"}}]`। নতুন path তাই ifVersion লাগে না; একই path আবার হলে শেষে `-2` যোগ করো।
-- `<a>` (ঠিক এই ইংরেজি শব্দ): trend · comments · strategist · script · checker · facebook · seo · midday · thumbnail · evening · night · boss।
+- `<a>` (ঠিক এই ইংরেজি শব্দ): trend · comments · strategist · script · checker · facebook · seo · midday · thumbnail · evening · night · boss · watcher।
 - লাইন: সহজ বাংলা, ≤ ১০০ অক্ষর, শুধু সত্যি যা হয়েছে (যেমন "পর্ব ৮ রেন্ডার হচ্ছে", "YouTube-এ পোস্ট হলো: <id>", "Windsor কোটা ভর্তি, ১০ মিনিট পরে আবার")। কোনো কী/টোকেন/পাসওয়ার্ড নয়।
 - লেখা না গেলে একবার আবার চেষ্টা; তারপরও না হলে খাতার "Problems"-এ এক লাইন — **কখনো মূল কাজ আটকাবে না**।
 - বস রিপোর্ট রাতে: `db_list` collection `events` → ৩ দিনের পুরনোগুলো `delete` (প্রত্যেকটায় তার `version` দিয়ে `ifVersion`)।
