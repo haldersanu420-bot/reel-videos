@@ -6,7 +6,8 @@
 ## ৮. টুল আর জায়গা (Where things are)
 
 - এই রিপো (`haldersanu420-bot/reel-videos`): `tools/` (রেন্ডার, ভয়েস, ছবি), `fonts/`, `music/` + `CREDITS.md`, `examples/project.json`, `connector/worker.js` (Gemini কানেক্টর, Cloudflare Worker `reel-videos`)।
-- Gemini কানেক্টর: শুধু লেখার কাজে (হুক/আইডিয়ার দ্বিতীয় মত), মডেল `gemini-3.5-flash-lite`।
+- Gemini কানেক্টর: লেখার কাজে (হুক/আইডিয়ার দ্বিতীয় মত), মডেল `gemini-3.5-flash-lite`। **গবেষণার ফ্রি টুলও এখানে (মালিক, ৬ ডিসেম্বর):** `yt_search`, `yt_videos`, `yt_channel`, `yt_comments`, `yt_suggest`, `gemini_watch_youtube` — কীভাবে ব্যবহার → `rules/strategy.md` §6a। YouTube কী (`YOUTUBE_API_KEY`) শুধু Cloudflare Secrets-এ, এজেন্ট কখনো দেখে না/চায় না। কোটা: দিনে ১০,০০০ ইউনিট, সার্চ ১০০টা, রিসেট দুপুর ১:৩০ IST। `<worker>/health`-এ `youtube_key_set` দেখায় কী বসানো কিনা।
+- **yt-dlp নয়:** ক্লাউড সেশন থেকে youtube.com বন্ধ (প্রক্সি 403, ৬ ডিসেম্বর পরীক্ষা), আর ভিডিও/অডিও নামানো §৫-এ মানা। ট্রান্সক্রিপ্ট লাগলে `gemini_watch_youtube`।
 - নেটওয়ার্কে অ্যালাউ করা: speech.platform.bing.com, api.elevenlabs.io, elevenlabsusercontent.com, incompetech.com, GitHub, npm।
 
 ## ১২. টেকনিক্যাল নিয়ম (খাতা থেকে এখানে সরানো, বস, ৫ ডিসেম্বর) — সবাই মানবে
