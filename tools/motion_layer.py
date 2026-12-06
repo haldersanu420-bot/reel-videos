@@ -120,6 +120,7 @@ def main():
     shutil.rmtree(JOB, ignore_errors=True)
     os.makedirs(os.path.join(JOB, "sfx"))
     shutil.copy(base, os.path.join(JOB, "base.mp4"))
+    shutil.copy(os.path.join(ROOT, "fonts", "HindSiliguri-Bold.ttf"), JOB)  # one copy of the font in the repo
     for n in sounds:
         shutil.copy(os.path.join(SFX_DIR, f"{n}.ogg"), os.path.join(JOB, "sfx", f"{n}.ogg"))
     w, h = size(base)

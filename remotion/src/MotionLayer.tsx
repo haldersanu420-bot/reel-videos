@@ -15,7 +15,7 @@ import { loadFont } from "@remotion/fonts";
 import "@fontsource/noto-sans-devanagari/700.css";
 import type { Lang, MotionEvent, MotionPlan } from "./types";
 
-loadFont({ family: "Hind Siliguri", url: staticFile("HindSiliguri-Bold.ttf"), weight: "700" });
+loadFont({ family: "Hind Siliguri", url: staticFile("_job/HindSiliguri-Bold.ttf") /* copied from fonts/ by tools/motion_layer.py */, weight: "700" });
 
 const fontFor = (lang: Lang | undefined) =>
   lang === "hi" ? "'Noto Sans Devanagari', sans-serif" : "'Hind Siliguri', sans-serif";
