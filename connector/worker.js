@@ -133,8 +133,9 @@ async function gemini(env, model, body) {
 
 // ---------- YouTube research helpers ----------
 const YT = "https://www.googleapis.com/youtube/v3/";
-const DEFAULT_WATCH_PROMPT = `You are helping a faceless Bengali YouTube Shorts team study a successful video. Do NOT suggest copying it.
+const DEFAULT_WATCH_PROMPT = `You are helping a faceless Bengali YouTube Shorts team study a successful video. Do NOT suggest copying it: the team keeps its own format (a Bengali family cartoon story) and only learns topics, niches and what works.
 Answer in this order, short and concrete:
+0. TOPIC: what the video is about, its niche, and why this audience cares about it right now (one or two lines).
 1. TRANSCRIPT: every spoken word in the original language, with [m:ss] marks about every 5 seconds. Write "(no speech)" if none.
 2. HOOK (0-3 s): exactly what is seen, heard and written on screen, and why it stops the scroll.
 3. STRUCTURE: beats with timestamps (setup, turn/twist, payoff, ending).
