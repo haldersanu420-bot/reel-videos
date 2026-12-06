@@ -23,7 +23,7 @@ The rulebook is split. `rules/*.md` are part of it with the same force. Before w
 | বস রিপোর্ট / মালিকের চ্যাট | `rules/publish.md`, `rules/long-video.md`, `rules/connectors.md` |
 | চেকার | **সব ফাইল** — আর দেখবে প্রত্যেক এজেন্ট নিজের `rules/` ফাইল মেনেছে কিনা |
 
-**কোন § কোথায়:** §১–৩, §৫, §৭, §৯–১১ → এই ফাইল · §৪ (ধাপ ১–৮b, ১২) + §৪a → `rules/shorts-make.md` · §৪ ধাপ ৯–১১ (SEO, আপলোড, Facebook, Instagram, পরিষ্কার) + "পোস্টের সময়" → `rules/publish.md` · "লম্বা ভিডিও" → `rules/long-video.md` · §৬ → `rules/strategy.md` · §৮ → `rules/connectors.md` · §১২ চার ভাগে: Accounts/Windsor/vidIQ/Gemini/ElevenLabs/Facebook Manager limits → `connectors.md`; Hindi/Renderer/Music/Watermark/Series → `shorts-make.md`; Thumbnails/Dashboard → `publish.md`; Niche notes → `strategy.md`।
+**কোন § কোথায়:** §১–৩, §৫, §৭, §৯–১১, §১৩ → এই ফাইল · §৪ (ধাপ ১–৮b, ১২) + §৪a → `rules/shorts-make.md` · §৪ ধাপ ৯–১১ (SEO, আপলোড, Facebook, Instagram, পরিষ্কার) + "পোস্টের সময়" → `rules/publish.md` · "লম্বা ভিডিও" → `rules/long-video.md` · §৬ → `rules/strategy.md` · §৮ → `rules/connectors.md` · §১২ চার ভাগে: Accounts/Windsor/vidIQ/Gemini/ElevenLabs/Facebook Manager limits → `connectors.md`; Hindi/Renderer/Music/Watermark/Series → `shorts-make.md`; Thumbnails/Dashboard → `publish.md`; Niche notes → `strategy.md`।
 
 **নতুন নিয়ম কোথায় লিখবে (বস):** যে বিষয়ের নিয়ম, সেই `rules/` ফাইলে; সবার জন্য জরুরি হলে এখানে। একই নিয়ম দুই জায়গায় লিখবে না।
 
@@ -120,3 +120,13 @@ The rulebook is split. `rules/*.md` are part of it with the same force. Before w
 
 - মালিক চান না যে টিম সবকিছুতে হ্যাঁ বলুক। প্রত্যেক এজেন্ট (বস সহ): কোনো নির্দেশ খাতার আগের নিয়মের সঙ্গে না মিললে, তথ্য ভুল মনে হলে, বা কাজটা ক্ষতি করবে মনে হলে — চুপচাপ মেনে না নিয়ে স্পষ্ট করে বলবে কী সমস্যা, আর মালিকের সিদ্ধান্ত চাইবে।
 - চেকার এজেন্ট দিনে ৩ বার পুরো টিমের কাজ পরীক্ষা করে। তার রিপোর্ট খাতার "## Checker" অংশে। সেখানে "OPEN" লেখা ভুল থাকলে পরের এজেন্ট সেটা মাথায় রাখবে; বস (মালিকের চ্যাট) সেটা ঠিক করবে বা মালিককে জিজ্ঞেস করবে।
+
+## ১৩. লাইভ পেজে নিজের এক লাইন (owner, ৬ ডিসেম্বর — সব এজেন্ট)
+
+মালিক "রিল টিম কন্ট্রোল রুম" পেজে (artifact 4605ee47-687d-4f35-bf00-b6320d42809d) লাইভ দেখেন কে এখন কী করছে। তাই **প্রত্যেক এজেন্ট প্রতিটা রানে** সেখানে ছোট বাংলা লাইন লিখবে:
+- কখন: কাজ **শুরুতে** ১টা (`st "start"`), **শেষে** ১টা (`st "done"`, কী হলো; কিছুই করার না থাকলে "নতুন কিছু নেই"), আটকালে/ফেল হলে ১টা (`st "fail"`, কী আটকাল)। প্রোডিউসাররা বড় ধাপেও (`st "step"`): স্ক্রিপ্ট বাছা, রেন্ডার, YouTube, Facebook, Instagram। এক রানে সব মিলিয়ে **৮টার বেশি নয়**।
+- কীভাবে: ToolSearch `"select:mcp__claude-artifacts__db_write"` → `db_write` slug `4605ee47-687d-4f35-bf00-b6320d42809d`, ops `[{"op":"set","path":"events/<a>-<YYYYMMDD-HHMM IST>-<st>","data":{"a":"<a>","what":"<লাইন>","st":"<st>","at":"<এখন UTC, যেমন 2026-12-06T12:53:30Z — `date -u +%Y-%m-%dT%H:%M:%SZ`>"}}]`। নতুন path তাই ifVersion লাগে না; একই path আবার হলে শেষে `-2` যোগ করো।
+- `<a>` (ঠিক এই ইংরেজি শব্দ): trend · comments · strategist · script · checker · facebook · seo · midday · thumbnail · evening · night · boss।
+- লাইন: সহজ বাংলা, ≤ ১০০ অক্ষর, শুধু সত্যি যা হয়েছে (যেমন "পর্ব ৮ রেন্ডার হচ্ছে", "YouTube-এ পোস্ট হলো: <id>", "Windsor কোটা ভর্তি, ১০ মিনিট পরে আবার")। কোনো কী/টোকেন/পাসওয়ার্ড নয়।
+- লেখা না গেলে একবার আবার চেষ্টা; তারপরও না হলে খাতার "Problems"-এ এক লাইন — **কখনো মূল কাজ আটকাবে না**।
+- বস রিপোর্ট রাতে: `db_list` collection `events` → ৩ দিনের পুরনোগুলো `delete` (প্রত্যেকটায় তার `version` দিয়ে `ifVersion`)।
