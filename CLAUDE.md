@@ -23,7 +23,7 @@ The rulebook is split. `rules/*.md` are part of it with the same force. Before w
 | বস রিপোর্ট / মালিকের চ্যাট | `rules/publish.md`, `rules/long-video.md`, `rules/connectors.md` |
 | চেকার | **সব ফাইল** — আর দেখবে প্রত্যেক এজেন্ট নিজের `rules/` ফাইল মেনেছে কিনা |
 
-**কোন § কোথায়:** §১–৩, §৫, §৭, §৯–১১, §১৩ → এই ফাইল · §৪ (ধাপ ১–৮b, ১২) + §৪a → `rules/shorts-make.md` · §৪ ধাপ ৯–১১ (SEO, আপলোড, Facebook, Instagram, পরিষ্কার) + "পোস্টের সময়" → `rules/publish.md` · "লম্বা ভিডিও" → `rules/long-video.md` · §৬ → `rules/strategy.md` · §৮ → `rules/connectors.md` · §১২ চার ভাগে: Accounts/Windsor/vidIQ/Gemini/ElevenLabs/Facebook Manager limits → `connectors.md`; Hindi/Renderer/Music/Watermark/Series → `shorts-make.md`; Thumbnails/Dashboard → `publish.md`; Niche notes → `strategy.md`।
+**কোন § কোথায়:** §১–৩, §৫, §৭, §৯–১১, §১৩ → এই ফাইল · §৪ (ধাপ ১–৮b, ১২; Remotion মোশন লেয়ার = ধাপ 7a) + §৪a → `rules/shorts-make.md` · §৪ ধাপ ৯–১১ (SEO, আপলোড, Facebook, Instagram, পরিষ্কার) + "পোস্টের সময়" → `rules/publish.md` · "লম্বা ভিডিও" → `rules/long-video.md` · §৬ → `rules/strategy.md` · §৮ → `rules/connectors.md` · §১২ চার ভাগে: Accounts/Windsor/vidIQ/Gemini/ElevenLabs/Facebook Manager limits → `connectors.md`; Hindi/Renderer/Music/Watermark/Series → `shorts-make.md`; Thumbnails/Dashboard → `publish.md`; Niche notes → `strategy.md`।
 
 **নতুন নিয়ম কোথায় লিখবে (বস):** যে বিষয়ের নিয়ম, সেই `rules/` ফাইলে; সবার জন্য জরুরি হলে এখানে। একই নিয়ম দুই জায়গায় লিখবে না।
 

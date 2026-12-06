@@ -13,6 +13,7 @@ speech.platform.bing.com. Trusts the session proxy CA bundle when present.
 import asyncio, json, os, ssl, sys
 
 CA = "/root/.ccr/ca-bundle.crt"
+PROXY = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")  # cloud sessions reach the TTS host only via the proxy
 if os.path.exists(CA):
     _orig = ssl.create_default_context
 
@@ -29,9 +30,9 @@ import edge_tts  # noqa: E402
 async def main(text, out, voice="bn-IN-BashkarNeural", rate="+8%"):
     words = []
     try:
-        com = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary")
+        com = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary", proxy=PROXY)
     except TypeError:  # older edge-tts without the boundary option
-        com = edge_tts.Communicate(text, voice, rate=rate)
+        com = edge_tts.Communicate(text, voice, rate=rate, proxy=PROXY)
     with open(out, "wb") as f:
         async for ch in com.stream():
             if ch["type"] == "audio":

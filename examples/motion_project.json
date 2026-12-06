@@ -1,0 +1,17 @@
+{
+  "lang": "bn",
+  "events": [
+    {"type": "shake", "at": 0.4, "dur": 0.5, "strength": 14},
+    {"type": "tape", "at": 0.5, "dur": 2.2, "x": 540, "y": 600, "text": "সাবধান!", "color": "red", "sfx": "swoosh"},
+    {"type": "stamp", "at": 14.0, "dur": 2.0, "x": 700, "y": 700, "text": "ফাঁদ!"},
+    {"type": "flash", "at": 24.0},
+    {"type": "shake", "at": 24.0, "dur": 0.6, "strength": 18},
+    {"type": "tape", "at": 24.2, "dur": 2.4, "x": 540, "y": 1280, "text": "টাকা গায়েব!", "color": "yellow"},
+    {"type": "zoom", "at": 28.2, "dur": 1.4, "scale": 1.08},
+    {"type": "pop", "at": 28.4, "dur": 1.8, "x": 540, "y": 1270, "emoji": "😱", "text": "আসল মোড়!", "sfx": "pop_real"},
+    {"type": "callout", "at": 37.5, "dur": 2.4, "x": 540, "y": 1290, "text": "মনে রাখো!", "arrow": "up"},
+    {"type": "zoom", "at": 46.0, "dur": 1.6, "scale": 1.06},
+    {"type": "particles", "at": 46.2, "dur": 2.0, "kind": "sparkle"}
+  ],
+  "sfx": [{"at": 46.2, "name": "magic_up", "volume": 0.45}]
+}

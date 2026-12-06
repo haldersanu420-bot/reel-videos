@@ -41,7 +41,8 @@ def _tts(text, voice, rate, pitch, out):
     import edge_tts
     async def go():
         words = []
-        com = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary")
+        com = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary",
+                                  proxy=os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy"))  # cloud sessions reach the TTS host only via the proxy
         with open(out, "wb") as f:
             async for ch in com.stream():
                 if ch["type"] == "audio":
