@@ -1,0 +1,14 @@
+{
+ "layout": "bold",
+ "lines": ["১০০ টাকার তেল", "কোথায় যায়?"],
+ "colors": {"১০০": "#FFD400", "কোথায়": "#FF2A2A"},
+ "sub": "পেট্রোলের দামের আসল খেলা!",
+ "scene": "night", "drama": "fire",
+ "chars": [
+  {"type": "dad", "mood": "angry", "arm": "up", "x": 250, "scale": 1.0, "face": "right", "head_y": 470},
+  {"type": "daughter", "mood": "shock", "arm": "up", "x": 1040, "scale": 0.95, "face": "left", "head_y": 480}
+ ],
+ "prop": "fuel_pump", "prop_at": [640, 500], "prop_scale": 0.95,
+ "arrow": [860, 650, 690, 400],
+ "tag": "রায়বাড়ির গল্প • ২D কার্টুন"
+}
