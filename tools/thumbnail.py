@@ -3,6 +3,9 @@
 
 Usage:  python3 tools/thumbnail.py thumb.json out.jpg
 
+DEFAULT NOW (owner, 7 Dec): "layout":"bold" (+ "safe":"shorts" for Shorts) — see references/thumbnails/STYLE.md.
+The older layouts below (full-width one-face, "center") still work for old specs.
+
 thumb.json:
 {
   "badge": "রায়বাড়ি • পর্ব ১",            # optional
@@ -116,6 +119,20 @@ def prop(kind):
                  f'<circle cx="{cx + 40}" cy="{y0 + h - 30}" r="18" fill="#43A047" stroke="#1A1A1A" stroke-width="4"/>')
         s.append("</g>")
         return "".join(s)
+    if kind == "fuel_pump":
+        # petrol pump with a big ₹ meter (generic, no brand) — centred near (560,475) like the other props
+        x, y = 560, 475
+        s = [f'<rect x="{x - 95}" y="{y - 175}" width="190" height="360" rx="22" fill="#E53935" stroke="#1A1A1A" stroke-width="9"/>',
+             f'<rect x="{x - 70}" y="{y - 145}" width="140" height="110" rx="10" fill="#102027" stroke="#1A1A1A" stroke-width="6"/>',
+             cr.txt(x, y - 74, "₹১০০", 44, "#7CFC00", None, 0),
+             f'<rect x="{x - 70}" y="{y - 20}" width="140" height="44" rx="8" fill="#FFF8E7" stroke="#1A1A1A" stroke-width="5"/>',
+             cr.txt(x, y + 13, "লিটার ?", 30, "#1A1A1A", None, 0),
+             f'<rect x="{x - 115}" y="{y + 175}" width="230" height="30" rx="8" fill="#455A64" stroke="#1A1A1A" stroke-width="6"/>',
+             f'<path d="M{x + 95},{y - 60} Q{x + 175},{y - 40} {x + 160},{y + 80} L{x + 150},{y + 150}" fill="none" stroke="#1A1A1A" stroke-width="16" stroke-linecap="round"/>',
+             f'<path d="M{x + 130},{y + 140} l40,0 l-6,60 l-28,0 Z" fill="#FFC107" stroke="#1A1A1A" stroke-width="6"/>']
+        for i, (dx, dy) in enumerate(((-140, -150), (150, -190), (-170, 40))):
+            s.append(f'<path d="M{x + dx},{y + dy - 26} Q{x + dx + 18},{y + dy} {x + dx},{y + dy + 14} Q{x + dx - 18},{y + dy} {x + dx},{y + dy - 26} Z" fill="#FFB300" stroke="#1A1A1A" stroke-width="5"/>')
+        return "".join(s)
     return ""
 
 def build_center(spec):
@@ -156,7 +173,135 @@ def build_center(spec):
     s.append("</svg>")
     return "".join(s)
 
+
+# ------------------------------------------------------------------ "bold" clickbait layout (owner, 7 Dec)
+# Style rules: references/thumbnails/STYLE.md. Huge 1–2 line headline at the top (white + one yellow number/word
+# + one red shock word, thick black outline, drop shadow), a red ribbon sub-line, big expressive faces of OUR
+# family, one dramatic prop in the middle, a red arrow, glow + vignette, small series tag. Our art only.
+FONT_BOLD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fonts", "HindSiliguri-Bold.ttf")
+
+def _measure(text, size):
+    from PIL import ImageFont
+    try:
+        f = ImageFont.truetype(FONT_BOLD, size, layout_engine=ImageFont.Layout.RAQM)
+    except Exception:
+        f = ImageFont.truetype(FONT_BOLD, size)
+    return f.getlength(text)
+
+def _fit(text, size, maxw):
+    while size > 30 and _measure(text, size) > maxw:
+        size -= 2
+    return size
+
+def _headline(x, y, text, size, colors, anchor="middle"):
+    parts = text.split(" ")
+    tsp = "".join(f'<tspan fill="{next((c for k, c in colors.items() if k in w), "#FFFFFF")}">{cr.esc(w)}{" " if i < len(parts) - 1 else ""}</tspan>'
+                  for i, w in enumerate(parts))
+    sw = max(10, int(size * 0.17))
+    common = f'xml:space="preserve" font-family="Hind Siliguri" font-weight="700" font-size="{size}" text-anchor="{anchor}"'
+    shadow = f'<text {common} x="{x + size * 0.06:.0f}" y="{y + size * 0.08:.0f}" fill="#000" stroke="#000" stroke-width="{sw}" stroke-linejoin="round" opacity="0.55">{cr.esc(text)}</text>'
+    return shadow + f'<text {common} x="{x}" y="{y}" stroke="#111" stroke-width="{sw}" stroke-linejoin="round" paint-order="stroke">{tsp}</text>'
+
+def _ribbon(cx, y, text, maxw, fill="#D50000", color="#FFEB3B"):
+    size = _fit(text, 44, maxw - 60)
+    w = _measure(text, size) + 60
+    return (f'<g transform="rotate(-2,{cx},{y})"><path d="M{cx - w / 2 - 18},{y - size * 0.95:.0f} L{cx + w / 2 + 18},{y - size * 0.95:.0f} '
+            f'L{cx + w / 2},{y + size * 0.42:.0f} L{cx - w / 2},{y + size * 0.42:.0f} Z" fill="{fill}" stroke="#111" stroke-width="6" stroke-linejoin="round"/>'
+            + cr.txt(cx, y, text, size, color, "#111", 7) + "</g>")
+
+def _marks(x, y, mood, k=1.0):
+    if mood == "angry":   # anger vein
+        return (f'<g transform="translate({x},{y}) scale({k})" stroke="#E50914" stroke-width="11" fill="none" stroke-linecap="round">'
+                '<path d="M-30,-8 Q-12,-10 -8,-30"/><path d="M8,-30 Q12,-12 30,-8"/><path d="M30,8 Q12,12 8,30"/><path d="M-8,30 Q-12,12 -30,8"/></g>')
+    if mood in ("shock", "worry"):
+        return (f'<g transform="translate({x},{y}) rotate(12) scale({k})">' + cr.txt(0, 0, "!!", 96, "#FFEB3B", "#111", 12, font="DejaVu Sans") + "</g>"
+                f'<path d="M{x - 40},{y + 70} q-14,22 0,30 q14,-8 0,-30 Z" fill="#81D4FA" stroke="#111" stroke-width="4"/>')
+    if mood == "sad":
+        return f'<path d="M{x},{y} q-16,26 0,36 q16,-10 0,-36 Z" fill="#81D4FA" stroke="#111" stroke-width="4"/>'
+    return ""
+
+def _arrow(x1, y1, x2, y2):
+    import math
+    mx, my = (x1 + x2) / 2 - (y2 - y1) * 0.25, (y1 + y2) / 2 + (x2 - x1) * 0.25
+    a = math.atan2(y2 - my, x2 - mx)
+    hx, hy = x2 - 46 * math.cos(a), y2 - 46 * math.sin(a)
+    p1 = (hx + 34 * math.cos(a + math.pi / 2), hy + 34 * math.sin(a + math.pi / 2))
+    p2 = (hx + 34 * math.cos(a - math.pi / 2), hy + 34 * math.sin(a - math.pi / 2))
+    path = f'M{x1},{y1} Q{mx:.0f},{my:.0f} {hx:.0f},{hy:.0f}'
+    head = f'M{x2},{y2} L{p1[0]:.0f},{p1[1]:.0f} L{p2[0]:.0f},{p2[1]:.0f} Z'
+    return (f'<path d="{path}" fill="none" stroke="#111" stroke-width="30" stroke-linecap="round"/><path d="{head}" fill="#111" stroke="#111" stroke-width="12" stroke-linejoin="round"/>'
+            f'<path d="{path}" fill="none" stroke="#FF1744" stroke-width="18" stroke-linecap="round"/><path d="{head}" fill="#FF1744"/>')
+
+def build_bold(spec):
+    import math
+    shorts = spec.get("safe") == "shorts"          # Shorts surfaces show only x 438–842
+    L, R = (446, 834) if shorts else (36, 1244)
+    cxm = (L + R) / 2
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{TW}" height="{TH}" viewBox="0 0 {TW} {TH}">',
+         '<defs><radialGradient id="vg" cx="0.5" cy="0.55" r="0.75"><stop offset="0.55" stop-color="#000" stop-opacity="0"/>'
+         '<stop offset="1" stop-color="#000" stop-opacity="0.7"/></radialGradient>'
+         '<radialGradient id="gr" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FF1744" stop-opacity="0.85"/><stop offset="1" stop-color="#FF1744" stop-opacity="0"/></radialGradient>'
+         '<radialGradient id="gb" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#2979FF" stop-opacity="0.85"/><stop offset="1" stop-color="#2979FF" stop-opacity="0"/></radialGradient>'
+         '<radialGradient id="go" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FF9100" stop-opacity="0.9"/><stop offset="1" stop-color="#FF9100" stop-opacity="0"/></radialGradient>'
+         '</defs>']
+    # scene: reuse the reel backgrounds (1080x1920) scaled into 16:9, then a colour grade
+    scene = spec.get("scene", "room")
+    k = TW / cr.W
+    s.append(f'<g transform="scale({k:.4f}) translate(0,{-spec.get("scene_y", 560)})">{cr.bg(scene)}</g>')
+    s.append(f'<rect width="{TW}" height="{TH}" fill="{spec.get("tint", "#1A0A3A")}" opacity="{spec.get("tint_op", 0.35)}"/>')
+    # burst rays behind the prop
+    px, py = spec.get("prop_at", [640, 470])
+    for i in range(18):
+        a1, a2 = i * math.pi / 9, i * math.pi / 9 + math.pi / 18
+        s.append(f'<path d="M{px},{py} L{px + 1200 * math.cos(a1):.0f},{py + 1200 * math.sin(a1):.0f} L{px + 1200 * math.cos(a2):.0f},{py + 1200 * math.sin(a2):.0f} Z" fill="#FFF59D" opacity="0.10"/>')
+    drama = spec.get("drama")
+    if drama == "police":
+        s.append('<circle cx="80" cy="200" r="330" fill="url(#gr)"/><circle cx="1200" cy="200" r="330" fill="url(#gb)"/>')
+    elif drama == "fire":
+        s.append('<ellipse cx="640" cy="720" rx="760" ry="330" fill="url(#go)"/>')
+    # prop
+    ps = spec.get("prop_scale", 1.0)
+    prop_svg = f'<g transform="translate({px},{py}) scale({ps}) translate(-560,-475)">{prop(spec["prop"])}</g>' if spec.get("prop") else ""
+    if not spec.get("prop_front"):
+        s.append(prop_svg)
+    # characters: big busts, faces ~ 250–320 px
+    marks = []
+    for c in spec.get("chars", []):
+        st = cr.style_of(c); sc = c.get("scale", 1.05)
+        fig = cr.person({"id": c.get("type", "t")}, st, 0.3, 0, sc, "stand", c.get("mood", "shock"), c.get("arm", "up"),
+                        0.0, (0, 0), c.get("face", "left"), 0, 0, False, c.get("tilt", 0))
+        head_y = cr.FLOOR - 735 * sc
+        s.append(f'<g transform="translate({c["x"]},{c.get("head_y", 470) - head_y:.0f})">{fig}</g>')
+        if spec.get("marks", True):
+            side = 1 if c["x"] < 640 else -1
+            marks.append(_marks(c["x"] + side * -150 * sc, c.get("head_y", 470) - 150 * sc, c.get("mood", "shock"), sc))
+    if spec.get("prop_front"):   # prop over the characters (e.g. a plate held up in front of the hero)
+        s.append(prop_svg)
+    s += marks
+    if spec.get("arrow"):
+        s.append(_arrow(*spec["arrow"]))
+    s.append(f'<rect width="{TW}" height="{TH}" fill="url(#vg)"/>')
+    # dark band behind the headline so it always reads
+    s.append(f'<rect x="0" y="0" width="{TW}" height="{spec.get("band_h", 150 if len(spec["lines"]) == 1 else 250)}" fill="#000" opacity="0.30"/>')
+    colors = spec.get("colors", {})
+    y = 0
+    for i, ln in enumerate(spec["lines"]):
+        size = _fit(ln, spec.get("size", 128 if not shorts else 76) if i == 0 else spec.get("size2", 104 if not shorts else 64), R - L)
+        y += size * (0.98 if i == 0 else 1.02) + (8 if i == 0 else 0)
+        s.append(_headline(cxm, int(y), ln, size, colors))
+    if spec.get("sub"):
+        s.append(_ribbon(cxm, int(y + 70), spec["sub"], R - L))
+    if spec.get("tag"):   # small series tag, bottom-left (bottom-right is under YouTube's time stamp)
+        tg = spec["tag"]; ts = 26; tw = _measure(tg, ts) + 34
+        tx = L + 6 if not shorts else cxm - tw / 2
+        s.append(f'<rect x="{tx:.0f}" y="{TH - 54}" width="{tw:.0f}" height="40" rx="8" fill="#FFD400" stroke="#111" stroke-width="4"/>'
+                 + cr.txt(tx + tw / 2, TH - 24, tg, ts, "#111", None, 0))
+    s.append("</svg>")
+    return "".join(s)
+
 def build(spec):
+    if spec.get("layout") == "bold":
+        return build_bold(spec)
     if spec.get("layout") == "center":
         return build_center(spec)
     bg1, bg2 = spec.get("bg", ["#1E88E5", "#0D47A1"])

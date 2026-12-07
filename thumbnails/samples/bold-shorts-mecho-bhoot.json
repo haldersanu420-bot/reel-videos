@@ -1,0 +1,14 @@
+{
+ "layout": "bold", "safe": "shorts",
+ "lines": ["মাছ ভাজা", "উধাও!"],
+ "colors": {"মাছ": "#FFD400", "উধাও!": "#FF2A2A"},
+ "sub": "রাতে কে খেল?",
+ "scene": "night", "drama": "police",
+ "chars": [
+  {"type": "mom", "mood": "shock", "arm": "up", "x": 640, "scale": 0.85, "face": "left", "head_y": 440},
+  {"type": "dad", "mood": "worry", "arm": "up", "x": 200, "scale": 1.0, "face": "right", "head_y": 470},
+  {"type": "son", "mood": "angry", "arm": "up", "x": 1080, "scale": 1.0, "face": "left", "head_y": 470}
+ ],
+ "prop": "fish_bones", "prop_at": [640, 548], "prop_scale": 0.8, "prop_front": true,
+ "tag": "রায়বাড়ির গল্প"
+}
