@@ -1,0 +1,281 @@
+{
+ "badge": "রায়বাড়ি • পর্ব ৮",
+ "headline": [
+  "মাছ ভাজা উধাও!",
+  "মেছো ভূত?"
+ ],
+ "music": "music/funny__sneaky-snitch.mp3",
+ "music_volume": 0.09,
+ "rate": "+8%",
+ "ambience": "amb_night",
+ "cast": {
+  "narrator": {
+   "voice": "bn-IN-TanishaaNeural",
+   "pitch": "+0Hz"
+  },
+  "mom": {
+   "type": "mom",
+   "label": "মা শিখা (৪৬)",
+   "voice": "bn-IN-TanishaaNeural",
+   "pitch": "+0Hz"
+  },
+  "uncle": {
+   "type": "uncle",
+   "label": "পল্টু মামা (৪৮)",
+   "voice": "bn-IN-BashkarNeural",
+   "pitch": "+6Hz"
+  },
+  "grandpa": {
+   "type": "grandpa",
+   "label": "দাদু (৭৫)",
+   "voice": "bn-IN-BashkarNeural",
+   "pitch": "-14Hz"
+  },
+  "daughter": {
+   "type": "daughter",
+   "label": "টুম্পা (১৯)",
+   "voice": "bn-IN-TanishaaNeural",
+   "pitch": "+18Hz"
+  },
+  "son": {
+   "type": "son",
+   "label": "বাবলু (২৪)",
+   "voice": "bn-IN-BashkarNeural",
+   "pitch": "+22Hz"
+  }
+ },
+ "scenes": [
+  {
+   "bg": "night",
+   "zoom": [
+    1.0,
+    1.06
+   ],
+   "chars": [
+    {
+     "id": "mom",
+     "x": 680,
+     "arm": "point",
+     "mood": "shock",
+     "look": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "svg",
+     "at": 0,
+     "cx": 300,
+     "cy": 1180,
+     "svg": "<ellipse cx='300' cy='1180' rx='190' ry='62' fill='#C9CED6' stroke='#222' stroke-width='8'/><ellipse cx='300' cy='1172' rx='140' ry='38' fill='#E6E9EE' stroke='#222' stroke-width='5'/><line x1='200' y1='1170' x2='380' y2='1170' stroke='#fff' stroke-width='9' stroke-linecap='round'/><path d='M380 1170 L420 1145 L420 1195 Z' fill='#fff' stroke='#222' stroke-width='5'/><path d='M200 1170 L170 1148 L175 1192 Z' fill='#fff' stroke='#222' stroke-width='5'/><g stroke='#fff' stroke-width='6' stroke-linecap='round'><line x1='230' y1='1150' x2='230' y2='1190'/><line x1='260' y1='1148' x2='260' y2='1192'/><line x1='290' y1='1146' x2='290' y2='1194'/><line x1='320' y1='1148' x2='320' y2='1192'/><line x1='350' y1='1150' x2='350' y2='1190'/></g>"
+    }
+   ],
+   "lines": [
+    {
+     "who": "mom",
+     "text": "রাতের মাছ ভাজা কে খেল?!",
+     "bubble": true,
+     "red": "কে খেল"
+    }
+   ]
+  },
+  {
+   "bg": "night",
+   "dim": 0,
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "sfx": [
+    {
+     "type": "door_open",
+     "at": 0.05
+    }
+   ],
+   "chars": [
+    {
+     "id": "uncle",
+     "x": 250,
+     "arm": "up",
+     "mood": "worry"
+    },
+    {
+     "id": "grandpa",
+     "x": 560,
+     "pose": "sit",
+     "mood": "neutral"
+    },
+    {
+     "id": "daughter",
+     "x": 850,
+     "mood": "neutral",
+     "look": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "lines": [
+      "লোককথা অনুযায়ী"
+     ],
+     "size": 46,
+     "x": 540,
+     "y": 480
+    }
+   ],
+   "lines": [
+    {
+     "who": "uncle",
+     "text": "দিদি… পুকুরপাড়ের মেছো ভূত!",
+     "bubble": true,
+     "bubble_text": "দিঁদি… মেঁছো ভূঁত!",
+     "red": "মেছো ভূত",
+     "set": {
+      "uncle": {
+       "mood": "shock"
+      }
+     }
+    },
+    {
+     "who": "grandpa",
+     "text": "লোককথায় মেছো ভূত মাছ চুরি করে।",
+     "bubble": true,
+     "red": "মাছ চুরি"
+    },
+    {
+     "who": "daughter",
+     "text": "মামা, গলা নাকি কেন?",
+     "bubble": true,
+     "red": "নাকি",
+     "set": {
+      "daughter": {
+       "arm": "point",
+       "mood": "worry"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "night",
+   "twist": true,
+   "zoom": [
+    1.0,
+    1.07
+   ],
+   "chars": [
+    {
+     "id": "son",
+     "x": 300,
+     "arm": "point",
+     "mood": "shock"
+    },
+    {
+     "id": "uncle",
+     "x": 790,
+     "arm": "explain",
+     "mood": "sad",
+     "look": "down"
+    }
+   ],
+   "props": [
+    {
+     "type": "svg",
+     "at": 0,
+     "cx": 540,
+     "cy": 760,
+     "svg": "<path d='M300 640 L1000 560 L1000 1000 Z' fill='#FFF59D' opacity='0.28'/>"
+    },
+    {
+     "type": "svg",
+     "at": 0.1,
+     "cx": 900,
+     "cy": 960,
+     "svg": "<path d='M840 960 Q900 915 960 960 Q900 1005 840 960 Z' fill='#D98E3A' stroke='#222' stroke-width='7'/><path d='M960 960 L995 935 L995 985 Z' fill='#D98E3A' stroke='#222' stroke-width='6'/><circle cx='862' cy='952' r='6' fill='#222'/>"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "boing",
+     "at": 5.4
+    }
+   ],
+   "lines": [
+    {
+     "who": "son",
+     "text": "মামা! তুমিই মেছো ভূত?!",
+     "bubble": true,
+     "red": "তুমিই"
+    },
+    {
+     "who": "uncle",
+     "text": "সর্দি… তাই গলা নাকি!",
+     "bubble": true,
+     "red": "সর্দি"
+    }
+   ]
+  },
+  {
+   "bg": "night",
+   "zoom": [
+    1.0,
+    1.04
+   ],
+   "chars": [
+    {
+     "id": "mom",
+     "x": 540,
+     "mood": "shock",
+     "arm": "up"
+    }
+   ],
+   "props": [
+    {
+     "type": "card",
+     "at": 0.05,
+     "lines": [
+      "মাছ খেল ভূত, না মামা?"
+     ],
+     "red": "মাছ খেল ভূত, না মামা?",
+     "size": 60,
+     "x": 540,
+     "y": 560
+    },
+    {
+     "type": "card",
+     "at": 0.05,
+     "lines": [
+      "যে বন্ধু রাতে ফ্রিজ খোলে,",
+      "তাকে পাঠাও!"
+     ],
+     "size": 38,
+     "x": 540,
+     "y": 1395,
+     "bg": "#E3F2FD",
+     "until": "কিন্তু"
+    },
+    {
+     "type": "card",
+     "at": "কিন্তু",
+     "lines": [
+      "পরের পর্বে: একই বটগাছে ৩ বার!"
+     ],
+     "size": 38,
+     "x": 540,
+     "y": 1395,
+     "bg": "#FFF59D"
+    }
+   ],
+   "lines": [
+    {
+     "who": "mom",
+     "text": "কিন্তু কালকের মাছটা… কে খেল?!",
+     "bubble": true,
+     "red": "কে খেল",
+     "pace": "fast"
+    }
+   ]
+  }
+ ],
+ "pause_scale": 0.8
+}
