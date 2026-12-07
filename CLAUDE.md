@@ -21,7 +21,7 @@ The rulebook is split. `rules/*.md` are part of it with the same force. Before w
 | ফেসবুক ম্যানেজার | `rules/publish.md`, `rules/connectors.md` |
 | থাম্বনেল মেকার | `rules/publish.md`, `rules/connectors.md`, `rules/long-video.md` |
 | বস রিপোর্ট / মালিকের চ্যাট | `rules/publish.md`, `rules/long-video.md`, `rules/connectors.md` |
-| রিল ওয়াচার | `rules/strategy.md` (§6, §6a, **§6b**), `rules/connectors.md` |
+| রিল ওয়াচার | `rules/strategy.md` (§6, §6a, **§6b**, **§6c**), `rules/connectors.md` |
 | চেকার | **সব ফাইল** — আর দেখবে প্রত্যেক এজেন্ট নিজের `rules/` ফাইল মেনেছে কিনা |
 
 **কোন § কোথায়:** §১–৩, §৫, §৭, §৯–১১, §১৩ → এই ফাইল · §৪ (ধাপ ১–৮b, ১২; Remotion মোশন লেয়ার = ধাপ 7a) + §৪a → `rules/shorts-make.md` · §৪ ধাপ ৯–১১ (SEO, আপলোড, Facebook, Instagram, পরিষ্কার) + "পোস্টের সময়" → `rules/publish.md` · "লম্বা ভিডিও" → `rules/long-video.md` · §৬ → `rules/strategy.md` · §৮ → `rules/connectors.md` · §১২ চার ভাগে: Accounts/Windsor/vidIQ/Gemini/ElevenLabs/Facebook Manager limits → `connectors.md`; Hindi/Renderer/Music/Watermark/Series → `shorts-make.md`; Thumbnails/Dashboard → `publish.md`; Niche notes → `strategy.md`।
@@ -62,14 +62,14 @@ The rulebook is split. `rules/*.md` are part of it with the same force. Before w
 | ১১:৫৩, ১০:৫৩ রাত | ফেসবুক ম্যানেজার | Page-এর হিসাব, হারানো রিল একবার আবার পোস্ট, কমেন্টের তৈরি উত্তর মালিকের জন্য |
 | ঘড়ি নয় — YouTube-এ ভিডিও ছাড়ার ~১০ মিনিট পরে | থাম্বনেল মেকার | ভিডিও প্রতি **একবারই** চলে (মালিক, ৬ ডিসেম্বর)। দুপুর/সন্ধ্যার প্রোডিউসার YouTube আপলোডের ~১০ মিনিট পরে নিজেই ওকে চালায় (ধাপ 7b), সঙ্গে ভিডিওর id দেয় → YouTube থাম্বনেল (vidIQ) |
 | ৯:১৩ রাত | বস রিপোর্ট | খাতা পড়ে মালিককে রোজের ছোট রিপোর্ট |
-| ৮:১৭, ১০:১৭, ৩:১৭, ৫:১৭, ৮:১৭ রাত | রিল ওয়াচার (মালিক, ৬ ডিসেম্বর) | YouTube Shorts / Facebook / Instagram-এ এখন কী চলছে দেখে শেখে — কী করলে ভালো, কী এড়াতে হবে; খাতার "## Watcher" অংশে লেখে, মালিককে দিনে একবার (৮:১৭ রাত) এক এক করে জানায় → `rules/strategy.md` §6b |
+| ৮:১৭, ১০:১৭, ৩:১৭, ৫:১৭, ৮:১৭ রাত | রিল ওয়াচার (মালিক, ৬ ডিসেম্বর) | YouTube Shorts / Facebook / Instagram-এ এখন কী চলছে দেখে শেখে — কী করলে ভালো, কী এড়াতে হবে; **৩:১৭-এর রান = Facebook/Instagram রিল: কোন নিশ/গল্প/হুক/CTA বেশি ভিউ-শেয়ার-ফলো আনে, "ভাইরাল চেকলিস্ট" `research/fb-ig-reels.md` (মালিক, ৭ ডিসেম্বর) → `rules/strategy.md` §6c**; খাতার "## Watcher" অংশে লেখে, মালিককে দিনে একবার (৮:১৭ রাত) এক এক করে জানায় → `rules/strategy.md` §6b |
 | ১১:৪৭, ৫:৪৭, ১০:৪৭ রাত | চেকার (ভুল ধরার এজেন্ট) | সবকিছু সন্দেহের চোখে দেখে: ভুল, নিয়ম ভাঙা, আটকে থাকা কাজ খুঁজে বের করে; মালিকের সিদ্ধান্ত লাগলে "জরুরি সিদ্ধান্ত" হিসেবে জানায় (§১১) |
 
 ## ৩. সবাই এক খাতায় লেখে (Shared memory)
 
 তিনটে জায়গা (মালিক, ৫ ডিসেম্বর — মেমরি ফাইলের সীমা ~৪৮ KB, তাই সব এক জায়গায় রাখা যায় না):
 - **নিয়ম** → এই ফাইল (`CLAUDE.md`)। স্থায়ী নিয়ম খাতায় লিখবে না — বস এখানে যোগ করে।
-- **চলতি কাজ** → মেমরি ফাইল **`/areas/reel-log.md`** (সবাই আগে এটা পড়ে, ফল এখানেই লেখে): কিউ, স্ক্রিপ্ট, শেষ ৩ দিনের রিল, "## YT queue" (Facebook-এ গেছে, YouTube-এ এখনও নয়), খোলা সমস্যা, স্কোরবোর্ড, Facebook/চেকার অংশ, VOICE NEEDED, **"## Watcher" (বাইরে কী চলছে — DO / AVOID; স্ট্র্যাটেজিস্ট, স্ক্রিপ্ট ডাক্তার আর প্রোডিউসার কাজের আগে পড়বে, `rules/strategy.md` §6b)**। **ওয়াচার খাতা দেখতে পায় না (মালিক, ৭ ডিসেম্বর), তাই তার নোট রিপোর `research/watcher-notes.md`-এ — ওই তিনজন কাজের আগে সেটাও পড়বে** (`curl -s https://raw.githubusercontent.com/haldersanu420-bot/reel-videos/main/research/watcher-notes.md`)।
+- **চলতি কাজ** → মেমরি ফাইল **`/areas/reel-log.md`** (সবাই আগে এটা পড়ে, ফল এখানেই লেখে): কিউ, স্ক্রিপ্ট, শেষ ৩ দিনের রিল, "## YT queue" (Facebook-এ গেছে, YouTube-এ এখনও নয়), খোলা সমস্যা, স্কোরবোর্ড, Facebook/চেকার অংশ, VOICE NEEDED, **"## Watcher" (বাইরে কী চলছে — DO / AVOID; স্ট্র্যাটেজিস্ট, স্ক্রিপ্ট ডাক্তার আর প্রোডিউসার কাজের আগে পড়বে, `rules/strategy.md` §6b)**। **ওয়াচার খাতা দেখতে পায় না (মালিক, ৭ ডিসেম্বর), তাই তার নোট রিপোর `research/watcher-notes.md`-এ — ওই তিনজন কাজের আগে সেটাও পড়বে** (`curl -s https://raw.githubusercontent.com/haldersanu420-bot/reel-videos/main/research/watcher-notes.md`)। **সঙ্গে `research/fb-ig-reels.md` (Facebook/Instagram ভাইরাল চেকলিস্ট + আমাদের রিলের সংখ্যা, মালিক ৭ ডিসেম্বর) — একই তিনজন পড়বে আর মানবে** (`rules/strategy.md` §6c)।
 - **পুরনো ইতিহাস** → রিপোর `log/archive-YYYY-MM.md` (কোনো সীমা নেই, কিছু মোছে না)। প্রতি রাতে বস রিপোর্ট ৩ দিনের পুরনো লেখা খাতা থেকে এখানে সরায়।
 - লেখার আগে সবসময় আগে পড়ো (read before write), অন্যের লেখা মুছবে না। নিজের লাইন ছোট রাখো (১–২ লাইন)।
 - এই খাতা কোনো Project-এ সরানো হবে না (আলাদা Project মেমরিতে গেলে এজেন্টরা দেখতে পাবে না)।

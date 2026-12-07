@@ -16,3 +16,4 @@
 - AVOID 2026-12-06 · একই ছাঁচের থাম্বনেল/টাইটেল/সিন্থেটিক ভয়েস, অতিরিক্ত পোস্ট · YouTube জানুয়ারি ২০২৬-এ এমন চ্যানেল গণহারে YPP থেকে বাদ দিয়েছে (https://air.io/en/monetization/youtube-monetization-policy-changes-2026-a-complete-dated-timeline) · for producer/thumbnail
 - NOTE 2026-12-06 · Shorts Creator Pool আয়ে ১ ফেব্রু ২০২৭ থেকে ৯০ দিনে ১ কোটি Shorts ভিউ লাগবে (উপরের air.io লিংক) · for boss
 - পরের রান (১৫:১৭): আমাদের Facebook/Instagram রিলের Windsor হিসাব
+- NOTE 2026-12-07 (মালিক) · FB/IG রিল এখন ১০–২০ সে (মালিকের নিয়ম) — ওপরের "২৫–৪০ সে" লাইনগুলো শুধু YouTube হিট দেখে; FB/IG-তে মালিকের নিয়ম জেতে, লম্বা করার কথা শুধু PROPOSAL হয়ে (rules/strategy.md §6b) · FB/IG চেকলিস্ট আর আমাদের সংখ্যা → research/fb-ig-reels.md (§6c)
