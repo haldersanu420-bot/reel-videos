@@ -79,6 +79,24 @@ def prop(kind):
         for sx, sy in ((640, 300), (420, 380), (660, 620)):
             s.append(f'<circle cx="{sx}" cy="{sy}" r="6" fill="#FFF59D"/>')
         return "".join(s)
+    if kind in ("fish_plate", "fish_bones"):
+        # empty plate with only a fish skeleton left (মেছো ভূত) + crescent moon
+        x, y = 560, 560
+        s = [f'<ellipse cx="{x}" cy="{y + 12}" rx="150" ry="52" fill="#000" opacity="0.25"/>',
+             f'<ellipse cx="{x}" cy="{y}" rx="150" ry="52" fill="#FAFAFA" stroke="#2B2B2B" stroke-width="7"/>',
+             f'<ellipse cx="{x}" cy="{y}" rx="108" ry="34" fill="#ECEFF1" stroke="#B0BEC5" stroke-width="4"/>',
+             f'<line x1="{x - 80}" y1="{y}" x2="{x + 60}" y2="{y}" stroke="#5D4037" stroke-width="7" stroke-linecap="round"/>']
+        for i in range(6):
+            bx = x - 60 + i * 22
+            s.append(f'<path d="M{bx},{y - 20} L{bx + 8},{y} L{bx},{y + 20}" fill="none" stroke="#5D4037" stroke-width="5" stroke-linecap="round"/>')
+        s.append(f'<path d="M{x + 60},{y} L{x + 100},{y - 28} L{x + 100},{y + 28} Z" fill="#D7CCC8" stroke="#5D4037" stroke-width="5"/>')
+        s.append(f'<circle cx="{x - 92}" cy="{y}" r="15" fill="#D7CCC8" stroke="#5D4037" stroke-width="5"/><circle cx="{x - 96}" cy="{y - 3}" r="4" fill="#2B2B2B"/>')
+        if kind == "fish_bones":  # plate only (for the small centre copy)
+            return "".join(s)
+        s.append('<path d="M470,300 a48,48 0 1,0 52,-62 a38,38 0 1,1 -52,62 Z" fill="#FFE082" stroke="#2B2B2B" stroke-width="4"/>')
+        for sx, sy in ((640, 300), (420, 400), (680, 420)):
+            s.append(f'<circle cx="{sx}" cy="{sy}" r="6" fill="#FFF59D"/>')
+        return "".join(s)
     if kind == "police_call":
         # big phone showing a video call from a (fake) cartoon "police" — generic cap, no real insignia
         x0, y0, w, h = 560, 260, 230, 400

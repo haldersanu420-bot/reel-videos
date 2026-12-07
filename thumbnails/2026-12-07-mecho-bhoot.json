@@ -1,0 +1,29 @@
+{
+ "badge": "রায়বাড়ি • পর্ব ৮",
+ "lines": [
+  "মাছ ভাজা উধাও!",
+  "মেছো ভূত?"
+ ],
+ "hi": "মেছো",
+ "hi_color": "#FF3B30",
+ "size": 56,
+ "bg": [
+  "#26A69A",
+  "#06231F"
+ ],
+ "char": {
+  "type": "mom",
+  "mood": "shock",
+  "arm": "up",
+  "scale": 0.7
+ },
+ "prop": "fish_plate",
+ "layout": "center",
+ "head_y": 400,
+ "prop_center": {
+  "kind": "fish_bones",
+  "x": 640,
+  "y": 540,
+  "scale": 0.62
+ }
+}
