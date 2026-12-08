@@ -42,3 +42,33 @@ Safety: comic only; no mockery of women/widows; scared one = মামা, smart
 | 4 | মা শিখা | মহিলা | [annoyed] → [laughs] | ওটা আমার পুজোর শাড়ি! ছাদ থেকে হাওয়ায় উড়েছে! |
 | 5 | টুম্পা | মহিলা (কমবয়সী) | [laughs] | মামা, তোমার শাকচুন্নি… মায়ের শাড়ি! |
 | 6 | বাবলু | পুরুষ (তরুণ) | [scared] [surprised] | মা! আবার দুলছে! |
+
+## Posted 8 Dec evening (evening producer)
+- FB 18:50 post 107216060824227_1801294692004971 (video 2480370132490043) · IG skipped (no allowed Hindi voice) · voice: owner-approved EL voice/P9.mp3; বাবা line cut for 20 s
+
+### FB (Bengali)
+মা! আমগাছে শাড়ি পরে কে দুলছে?! 😱
+রাত্তিরে আমগাছে সাদা-লাল শাড়ি দুলছে… মামা বলছে শাকচুন্নি! বাবা বলছে মাছের বাটি ঢাকো!
+শেষে মা যা বলল, শুনে সবাই চুপ 😂 (শাকচুন্নির গল্প লোককথা অনুযায়ী)
+👇 বলো তো — বাড়ির সবচেয়ে ভিতু কে? মামা, না ভাই?
+ভিতু মামাকে ট্যাগ করো, শেয়ার করো!
+#রায়বাড়িরগল্প #শাকচুন্নি #বাংলারলোককথা #ভূতেরগল্প #BengaliCartoon #BanglaReels #Shakchunni
+Music: "Ghost Story" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
+
+### IG (Hindi)
+माँ! आम के पेड़ पर साड़ी में कौन झूल रहा है?! 😱
+रात को आम के पेड़ पर सफ़ेद-लाल साड़ी झूल रही है… मामा कहते हैं शाकचुन्नी! बाबा कहते हैं मछली की कटोरी ढको!
+आख़िर में माँ ने जो कहा, सब चुप 😂 (शाकचुन्नी की कहानी — बंगाल की लोककथा के अनुसार)
+👇 बताओ — घर में सबसे डरपोक कौन? मामा या भाई?
+डरपोक मामा को टैग करो, शेयर करो!
+#रायबाड़ी #शाकचुन्नी #लोककथा #भूतकीकहानी #CartoonStory #HindiReels #Shakchunni
+Music: "Ghost Story" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
+
+### YouTube SEO
+title: গাছে শাড়ি দুলছে! শাকচুন্নি? | Shakchunni Bhoot
+category: 24
+desc: রাতে আমগাছে শাড়ি দুলছে — মামা ভাবল শাকচুন্নি! আসলে কী? রায়বাড়ির গল্প, পর্ব ১০। (শাকচুন্নির কথা লোককথা অনুযায়ী; নামটা এসেছে 'শঙ্খচূর্ণী' থেকে।)
+বলো তো — বাড়ির সবচেয়ে ভিতু কে? মামা, না ভাই? কমেন্টে লেখো 👇
+Music: "Ghost Story" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
+#Shorts #শাকচুন্নি #বাংলারলোককথা #রায়বাড়িরগল্প #BengaliCartoon
+tags: শাকচুন্নি, shakchunni, shakchunni bhoot, বাংলা ভূতের গল্প, bangla bhuter golpo, বাংলার লোককথা, bengali folk tale, bengali cartoon, bangla cartoon, রায়বাড়ির গল্প, ভূতের কার্টুন, bhuter cartoon, funny bangla cartoon, bengali shorts, lokkotha
