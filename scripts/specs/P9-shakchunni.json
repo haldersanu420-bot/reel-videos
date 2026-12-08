@@ -1,0 +1,510 @@
+{
+ "badge": "রায়বাড়ি • পর্ব ১০",
+ "headline": [
+  "গাছে শাড়ি দুলছে!",
+  "শাকচুন্নি?"
+ ],
+ "music": "music/horror__ghost-story.mp3",
+ "music_volume": 0.09,
+ "rate": "+8%",
+ "ambience": "amb_night",
+ "pause_scale": 0.2,
+ "premade_speed": 1.0,
+ "cast": {
+  "narrator": {
+   "voice": "bn-IN-TanishaaNeural",
+   "pitch": "+0Hz"
+  },
+  "son": {
+   "type": "son",
+   "label": "বাবলু (২৪)",
+   "voice": "bn-IN-BashkarNeural",
+   "pitch": "+22Hz"
+  },
+  "uncle": {
+   "type": "uncle",
+   "label": "পল্টু মামা (৪৮)",
+   "voice": "bn-IN-BashkarNeural",
+   "pitch": "+6Hz"
+  },
+  "dad": {
+   "type": "dad",
+   "label": "বাবা নিতাই (৫২)",
+   "voice": "bn-IN-BashkarNeural",
+   "pitch": "-6Hz"
+  },
+  "mom": {
+   "type": "mom",
+   "label": "মা শিখা (৪৬)",
+   "voice": "bn-IN-TanishaaNeural",
+   "pitch": "-2Hz"
+  },
+  "daughter": {
+   "type": "daughter",
+   "label": "টুম্পা (১৯)",
+   "voice": "bn-IN-TanishaaNeural",
+   "pitch": "+18Hz"
+  }
+ },
+ "scenes": [
+  {
+   "bg": "village",
+   "dim": 0.55,
+   "zoom": [
+    1.0,
+    1.06
+   ],
+   "chars": [
+    {
+     "id": "son",
+     "x": 800,
+     "arm": "point",
+     "mood": "shock",
+     "look": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "svg",
+     "at": 0,
+     "cx": 880,
+     "cy": 540,
+     "svg": "<circle cx='880' cy='540' r='64' fill='#F4E9B0' opacity='0.9'/><g fill='#FFFFFF'><circle cx='700' cy='470' r='4'/><circle cx='960' cy='680' r='4'/><circle cx='560' cy='640' r='3'/></g>"
+    },
+    {
+     "type": "svg",
+     "at": 0,
+     "cx": 280,
+     "cy": 950,
+     "svg": "<rect x='260' y='860' width='80' height='380' rx='16' fill='#5A3820' stroke='#222' stroke-width='8'/><ellipse cx='300' cy='780' rx='250' ry='170' fill='#1F4D2A' stroke='#222' stroke-width='8'/><ellipse cx='200' cy='730' rx='130' ry='90' fill='#2B6638' stroke='#222' stroke-width='6'/><ellipse cx='410' cy='740' rx='130' ry='90' fill='#2B6638' stroke='#222' stroke-width='6'/><path d='M320 900 L500 880' stroke='#5A3820' stroke-width='18' stroke-linecap='round'/><path d='M450 885 C430 960 470 1040 440 1120 L515 1130 C535 1050 515 970 505 895 Z' fill='#FAFAFA' stroke='#222' stroke-width='6'/><path d='M442 1120 L513 1130' stroke='#D32F2F' stroke-width='16' stroke-linecap='round'/><path d='M505 895 C515 970 535 1050 515 1128' fill='none' stroke='#D32F2F' stroke-width='10'/>"
+    }
+   ],
+   "lines": [
+    {
+     "who": "son",
+     "text": "মা! আমগাছে শাড়ি পরে কে দুলছে?!",
+     "bubble": true,
+     "red": "কে দুলছে",
+     "audio": {
+      "url": "voice/P9.mp3 cut → l1.mp3",
+      "words": [
+       {
+        "text": "মা!",
+        "start": 0.0,
+        "end": 0.44,
+        "type": "word"
+       },
+       {
+        "text": "আমগাছে",
+        "start": 0.98,
+        "end": 1.443,
+        "type": "word"
+       },
+       {
+        "text": "শাড়ি",
+        "start": 1.463,
+        "end": 1.845,
+        "type": "word"
+       },
+       {
+        "text": "পরে",
+        "start": 1.865,
+        "end": 2.086,
+        "type": "word"
+       },
+       {
+        "text": "কে",
+        "start": 2.106,
+        "end": 2.247,
+        "type": "word"
+       },
+       {
+        "text": "দুলছে?!",
+        "start": 2.267,
+        "end": 2.81,
+        "type": "word"
+       }
+      ]
+     },
+     "pace": "normal",
+     "pause_before": 0,
+     "pause_after": 0.12
+    }
+   ]
+  },
+  {
+   "bg": "veranda",
+   "dim": 0.5,
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "sfx": [
+    {
+     "type": "clock_creepy",
+     "at": 0.05
+    }
+   ],
+   "chars": [
+    {
+     "id": "uncle",
+     "x": 300,
+     "arm": "up",
+     "mood": "shock"
+    },
+    {
+     "id": "dad",
+     "x": 790,
+     "mood": "worry",
+     "look": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "svg",
+     "at": 0,
+     "cx": 880,
+     "cy": 540,
+     "svg": "<circle cx='880' cy='540' r='64' fill='#F4E9B0' opacity='0.9'/>"
+    },
+    {
+     "type": "card",
+     "at": 0.1,
+     "lines": [
+      "লোককথা অনুযায়ী"
+     ],
+     "size": 46,
+     "x": 540,
+     "y": 480
+    }
+   ],
+   "lines": [
+    {
+     "who": "uncle",
+     "text": "শাকচুন্নি! আমগাছেই থাকে… মাছ খেতে আসে!",
+     "bubble": true,
+     "red": "শাকচুন্নি",
+     "audio": {
+      "url": "voice/P9.mp3 cut → l2.mp3",
+      "words": [
+       {
+        "text": "শাকচুন্নি!",
+        "start": 0.15,
+        "end": 0.99,
+        "type": "word"
+       },
+       {
+        "text": "আমগাছেই",
+        "start": 1.55,
+        "end": 2.055,
+        "type": "word"
+       },
+       {
+        "text": "থাকে…",
+        "start": 2.075,
+        "end": 2.43,
+        "type": "word"
+       },
+       {
+        "text": "মাছ",
+        "start": 2.92,
+        "end": 3.175,
+        "type": "word"
+       },
+       {
+        "text": "খেতে",
+        "start": 3.195,
+        "end": 3.543,
+        "type": "word"
+       },
+       {
+        "text": "আসে!",
+        "start": 3.563,
+        "end": 3.91,
+        "type": "word"
+       }
+      ]
+     },
+     "pace": "normal",
+     "pause_before": 0,
+     "pause_after": 0.12,
+     "set": {
+      "dad": {
+       "mood": "shock"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "village",
+   "dim": 0.55,
+   "twist": true,
+   "zoom": [
+    1.0,
+    1.07
+   ],
+   "sfx": [
+    {
+     "type": "riser",
+     "at": 0.0
+    }
+   ],
+   "chars": [
+    {
+     "id": "mom",
+     "x": 800,
+     "arm": "point",
+     "mood": "angry",
+     "look": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "svg",
+     "at": 0,
+     "cx": 880,
+     "cy": 540,
+     "svg": "<circle cx='880' cy='540' r='64' fill='#F4E9B0' opacity='0.9'/><g fill='#FFFFFF'><circle cx='700' cy='470' r='4'/><circle cx='960' cy='680' r='4'/><circle cx='560' cy='640' r='3'/></g>"
+    },
+    {
+     "type": "svg",
+     "at": 0,
+     "cx": 280,
+     "cy": 950,
+     "svg": "<rect x='260' y='860' width='80' height='380' rx='16' fill='#5A3820' stroke='#222' stroke-width='8'/><ellipse cx='300' cy='780' rx='250' ry='170' fill='#1F4D2A' stroke='#222' stroke-width='8'/><ellipse cx='200' cy='730' rx='130' ry='90' fill='#2B6638' stroke='#222' stroke-width='6'/><ellipse cx='410' cy='740' rx='130' ry='90' fill='#2B6638' stroke='#222' stroke-width='6'/><path d='M320 900 L500 880' stroke='#5A3820' stroke-width='18' stroke-linecap='round'/><path d='M450 885 C440 960 480 1040 450 1120 L525 1130 C545 1050 515 970 505 895 Z' fill='#FAFAFA' stroke='#222' stroke-width='6'/><path d='M452 1120 L523 1130' stroke='#D32F2F' stroke-width='16' stroke-linecap='round'/><path d='M505 895 C515 970 545 1050 525 1128' fill='none' stroke='#D32F2F' stroke-width='10'/>"
+    },
+    {
+     "type": "svg",
+     "at": 0.3,
+     "cx": 480,
+     "cy": 1000,
+     "svg": "<path d='M640 900 L420 960 L420 1080 L640 960 Z' fill='#FFF59D' opacity='0.45'/>"
+    },
+    {
+     "type": "card",
+     "at": "line:1",
+     "lines": [
+      "নামের মানে: 'শঙ্খচূর্ণী' থেকে"
+     ],
+     "size": 40,
+     "x": 540,
+     "y": 480,
+     "bg": "#E3F2FD"
+    }
+   ],
+   "lines": [
+    {
+     "who": "mom",
+     "text": "ওটা আমার পুজোর শাড়ি! ছাদ থেকে হাওয়ায় উড়েছে!",
+     "bubble": true,
+     "red": "পুজোর শাড়ি",
+     "set": {
+      "mom": {
+       "mood": "smile"
+      }
+     },
+     "audio": {
+      "url": "voice/P9.mp3 cut → l4.mp3",
+      "words": [
+       {
+        "text": "ওটা",
+        "start": 0.14,
+        "end": 0.355,
+        "type": "word"
+       },
+       {
+        "text": "আমার",
+        "start": 0.375,
+        "end": 0.668,
+        "type": "word"
+       },
+       {
+        "text": "পুজোর",
+        "start": 0.688,
+        "end": 1.06,
+        "type": "word"
+       },
+       {
+        "text": "শাড়ি!",
+        "start": 1.08,
+        "end": 1.53,
+        "type": "word"
+       },
+       {
+        "text": "ছাদ",
+        "start": 2.2,
+        "end": 2.577,
+        "type": "word"
+       },
+       {
+        "text": "থেকে",
+        "start": 2.597,
+        "end": 3.106,
+        "type": "word"
+       },
+       {
+        "text": "হাওয়ায়",
+        "start": 3.126,
+        "end": 4.164,
+        "type": "word"
+       },
+       {
+        "text": "উড়েছে!",
+        "start": 4.184,
+        "end": 5.09,
+        "type": "word"
+       }
+      ]
+     },
+     "pace": "normal",
+     "pause_before": 0,
+     "pause_after": 0.12
+    }
+   ]
+  },
+  {
+   "bg": "veranda",
+   "dim": 0.5,
+   "zoom": [
+    1.0,
+    1.04
+   ],
+   "sfx": [
+    {
+     "type": "laugh_woman",
+     "at": "line:1"
+    }
+   ],
+   "chars": [
+    {
+     "id": "daughter",
+     "x": 300,
+     "mood": "happy",
+     "arm": "point"
+    },
+    {
+     "id": "uncle",
+     "x": 790,
+     "mood": "sad",
+     "look": "down"
+    }
+   ],
+   "props": [
+    {
+     "type": "card",
+     "at": 0.05,
+     "lines": [
+      "বাড়ির সবচেয়ে ভিতু কে?",
+      "মামা, না ভাই?"
+     ],
+     "red": "মামা, না ভাই?",
+     "size": 44,
+     "x": 540,
+     "y": 1270
+    },
+    {
+     "type": "card",
+     "at": 0.05,
+     "lines": [
+      "ভিতু মামাকে ট্যাগ করো!"
+     ],
+     "size": 38,
+     "x": 440,
+     "y": 1395,
+     "bg": "#E3F2FD",
+     "until": "আবার"
+    },
+    {
+     "type": "card",
+     "at": "আবার",
+     "lines": [
+      "পরের পর্বে: রাতে পেঁচার ডাক!"
+     ],
+     "size": 38,
+     "x": 440,
+     "y": 1395,
+     "bg": "#FFF59D"
+    }
+   ],
+   "lines": [
+    {
+     "who": "daughter",
+     "text": "মামা, তোমার শাকচুন্নি… মায়ের শাড়ি!",
+     "bubble": true,
+     "red": "মায়ের শাড়ি",
+     "audio": {
+      "url": "voice/P9.mp3 cut → l5.mp3",
+      "words": [
+       {
+        "text": "মামা,",
+        "start": 0.14,
+        "end": 0.747,
+        "type": "word"
+       },
+       {
+        "text": "তোমার",
+        "start": 0.767,
+        "end": 1.373,
+        "type": "word"
+       },
+       {
+        "text": "শাকচুন্নি…",
+        "start": 1.393,
+        "end": 2.626,
+        "type": "word"
+       },
+       {
+        "text": "মায়ের",
+        "start": 2.646,
+        "end": 3.378,
+        "type": "word"
+       },
+       {
+        "text": "শাড়ি!",
+        "start": 3.398,
+        "end": 4.13,
+        "type": "word"
+       }
+      ]
+     },
+     "pace": "normal",
+     "pause_before": 0,
+     "pause_after": 0.12
+    },
+    {
+     "who": "son",
+     "text": "মা! আবার দুলছে!",
+     "bubble": true,
+     "red": "আবার",
+     "pace": "normal",
+     "audio": {
+      "url": "voice/P9.mp3 cut → l6.mp3",
+      "words": [
+       {
+        "text": "মা!",
+        "start": 0.15,
+        "end": 0.472,
+        "type": "word"
+       },
+       {
+        "text": "আবার",
+        "start": 0.492,
+        "end": 0.927,
+        "type": "word"
+       },
+       {
+        "text": "দুলছে!",
+        "start": 0.947,
+        "end": 1.61,
+        "type": "word"
+       }
+      ]
+     },
+     "pause_before": 0,
+     "pause_after": 0.12
+    }
+   ]
+  }
+ ]
+}

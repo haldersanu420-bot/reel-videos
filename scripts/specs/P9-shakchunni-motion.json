@@ -1,0 +1,6 @@
+{"lang":"bn","events":[
+ {"type":"tape","at":0.4,"dur":2.4,"x":300,"y":1200,"text":"আমগাছে কে?","color":"yellow"},
+ {"type":"zoom","at":8.0,"dur":1.0,"scale":1.06},
+ {"type":"stamp","at":9.6,"dur":1.8,"x":540,"y":1200,"text":"শাড়ি!"},
+ {"type":"pop","at":14.2,"dur":1.6,"x":540,"y":620,"emoji":"😂","text":"ভিতু মামা!"}
+],"sfx":[]}
