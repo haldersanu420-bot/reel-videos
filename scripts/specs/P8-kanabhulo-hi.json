@@ -1,0 +1,291 @@
+{
+ "badge": "रायबाड़ी • एपिसोड 9",
+ "headline": [
+  "एक ही जगह ३ बार!",
+  "कानाभुलो?"
+ ],
+ "music": "music/mystery__spy-glass.mp3",
+ "music_volume": 0.09,
+ "rate": "+5%",
+ "ambience": "amb_night",
+ "pause_scale": 0.6,
+ "cast": {
+  "narrator": {
+   "voice": "hi-IN-SwaraNeural",
+   "pitch": "+0Hz"
+  },
+  "dad": {
+   "type": "dad",
+   "label": "बाबा निताई (52)",
+   "voice": "hi-IN-MadhurNeural",
+   "pitch": "-6Hz"
+  },
+  "uncle": {
+   "type": "uncle",
+   "label": "पल्टू मामा (48)",
+   "voice": "hi-IN-MadhurNeural",
+   "pitch": "+6Hz"
+  },
+  "daughter": {
+   "type": "daughter",
+   "label": "टुम्पा (19)",
+   "voice": "hi-IN-SwaraNeural",
+   "pitch": "+18Hz"
+  }
+ },
+ "scenes": [
+  {
+   "bg": "village",
+   "dim": 0.6,
+   "zoom": [
+    1.0,
+    1.06
+   ],
+   "chars": [
+    {
+     "id": "dad",
+     "x": 720,
+     "arm": "up",
+     "mood": "shock",
+     "look": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "svg",
+     "at": 0,
+     "cx": 880,
+     "cy": 560,
+     "svg": "<circle cx='880' cy='560' r='68' fill='#4A5F79'/><g fill='#FFFFFF'><circle cx='700' cy='470' r='4'/><circle cx='960' cy='680' r='4'/><circle cx='560' cy='640' r='3'/></g><g fill='#DDE6EC' opacity='0.35'><ellipse cx='820' cy='600' rx='260' ry='40'/><ellipse cx='300' cy='560' rx='240' ry='34'/></g>"
+    },
+    {
+     "type": "svg",
+     "at": 0,
+     "cx": 290,
+     "cy": 1000,
+     "svg": "<rect x='255' y='900' width='70' height='330' rx='14' fill='#6B4226' stroke='#222' stroke-width='8'/><ellipse cx='290' cy='860' rx='230' ry='150' fill='#2E6B34' stroke='#222' stroke-width='8'/><ellipse cx='190' cy='820' rx='110' ry='80' fill='#3C8A43' stroke='#222' stroke-width='6'/><ellipse cx='390' cy='830' rx='110' ry='80' fill='#3C8A43' stroke='#222' stroke-width='6'/><g stroke='#5A3820' stroke-width='6' stroke-linecap='round'><line x1='130' y1='960' x2='130' y2='1180'/><line x1='175' y1='980' x2='178' y2='1220'/><line x1='405' y1='980' x2='402' y2='1210'/><line x1='450' y1='960' x2='452' y2='1170'/></g><g stroke='#FFFFFF' stroke-width='12' stroke-linecap='round'><line x1='262' y1='1010' x2='262' y2='1090'/><line x1='290' y1='1010' x2='290' y2='1090'/><line x1='318' y1='1010' x2='318' y2='1090'/></g>"
+    },
+    {
+     "type": "svg",
+     "at": 0,
+     "cx": 540,
+     "cy": 1150,
+     "svg": "<g fill='#E8EEF2' opacity='0.30'><ellipse cx='200' cy='1240' rx='320' ry='60'/><ellipse cx='700' cy='1200' rx='380' ry='70'/><ellipse cx='520' cy='1300' rx='520' ry='60'/></g>"
+    }
+   ],
+   "lines": [
+    {
+     "who": "dad",
+     "text": "तीन बार घूमा… फिर वही बरगद!",
+     "bubble": true,
+     "red": "वही बरगद"
+    }
+   ]
+  },
+  {
+   "bg": "veranda",
+   "dim": 0.5,
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "sfx": [
+    {
+     "type": "dog_bark",
+     "at": 0.05
+    }
+   ],
+   "chars": [
+    {
+     "id": "uncle",
+     "x": 300,
+     "arm": "up",
+     "mood": "worry"
+    },
+    {
+     "id": "dad",
+     "x": 790,
+     "mood": "worry",
+     "look": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "svg",
+     "at": 0,
+     "cx": 880,
+     "cy": 560,
+     "svg": "<circle cx='880' cy='560' r='68' fill='#58738E'/><g fill='#FFFFFF'><circle cx='700' cy='470' r='4'/><circle cx='960' cy='680' r='4'/><circle cx='560' cy='640' r='3'/></g><g fill='#DDE6EC' opacity='0.35'><ellipse cx='820' cy='600' rx='260' ry='40'/><ellipse cx='300' cy='560' rx='240' ry='34'/></g>"
+    },
+    {
+     "type": "card",
+     "at": 0.1,
+     "lines": [
+      "लोककथा के अनुसार"
+     ],
+     "size": 46,
+     "x": 540,
+     "y": 480
+    }
+   ],
+   "lines": [
+    {
+     "who": "uncle",
+     "text": "जीजाजी, कानाभुलो! रात में गोल-गोल घुमाता है!",
+     "bubble": true,
+     "red": "कानाभुलो",
+     "set": {
+      "uncle": {
+       "mood": "shock"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "room",
+   "twist": true,
+   "zoom": [
+    1.0,
+    1.07
+   ],
+   "sfx": [
+    {
+     "type": "riser",
+     "at": 0.0
+    }
+   ],
+   "chars": [
+    {
+     "id": "uncle",
+     "x": 280,
+     "mood": "worry",
+     "look": "right"
+    },
+    {
+     "id": "daughter",
+     "x": 760,
+     "arm": "phone",
+     "mood": "smile"
+    }
+   ],
+   "props": [
+    {
+     "type": "card",
+     "at": 0.2,
+     "lines": [
+      "रिसर्च, 2009"
+     ],
+     "size": 44,
+     "x": 540,
+     "y": 480,
+     "bg": "#E3F2FD"
+    },
+    {
+     "type": "svg",
+     "at": "गोल",
+     "cx": 540,
+     "cy": 640,
+     "svg": "<path d='M540 560 A110 70 0 1 1 430 640' fill='none' stroke='#E53935' stroke-width='12' stroke-dasharray='26 16' stroke-linecap='round'/><path d='M412 612 L430 660 L460 622 Z' fill='#E53935'/>"
+    }
+   ],
+   "lines": [
+    {
+     "who": "daughter",
+     "text": "चाँद-सूरज न दिखे, तो इंसान खुद गोल चलता है!",
+     "bubble": true,
+     "red": "खुद गोल"
+    },
+    {
+     "who": "uncle",
+     "text": "तो भूत कोहरा निकला!",
+     "bubble": true,
+     "red": "कोहरा",
+     "set": {
+      "uncle": {
+       "mood": "happy",
+       "arm": "explain"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "village",
+   "dim": 0.6,
+   "zoom": [
+    1.0,
+    1.04
+   ],
+   "chars": [
+    {
+     "id": "dad",
+     "x": 760,
+     "mood": "shock",
+     "arm": "point",
+     "look": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "svg",
+     "at": 0,
+     "cx": 880,
+     "cy": 560,
+     "svg": "<circle cx='880' cy='560' r='68' fill='#4A5F79'/><g fill='#FFFFFF'><circle cx='700' cy='470' r='4'/><circle cx='960' cy='680' r='4'/><circle cx='560' cy='640' r='3'/></g><g fill='#DDE6EC' opacity='0.35'><ellipse cx='820' cy='600' rx='260' ry='40'/><ellipse cx='300' cy='560' rx='240' ry='34'/></g>"
+    },
+    {
+     "type": "svg",
+     "at": 0,
+     "cx": 290,
+     "cy": 1000,
+     "svg": "<rect x='255' y='900' width='70' height='330' rx='14' fill='#6B4226' stroke='#222' stroke-width='8'/><ellipse cx='290' cy='860' rx='230' ry='150' fill='#2E6B34' stroke='#222' stroke-width='8'/><ellipse cx='190' cy='820' rx='110' ry='80' fill='#3C8A43' stroke='#222' stroke-width='6'/><ellipse cx='390' cy='830' rx='110' ry='80' fill='#3C8A43' stroke='#222' stroke-width='6'/><g stroke='#FFFFFF' stroke-width='12' stroke-linecap='round'><line x1='262' y1='1010' x2='262' y2='1090'/><line x1='290' y1='1010' x2='290' y2='1090'/><line x1='318' y1='1010' x2='318' y2='1090'/></g>"
+    },
+    {
+     "type": "card",
+     "at": 0.05,
+     "lines": [
+      "कानाभुलो, या कोहरा?"
+     ],
+     "red": "कानाभुलो, या कोहरा?",
+     "size": 56,
+     "x": 540,
+     "y": 1160
+    },
+    {
+     "type": "card",
+     "at": 0.05,
+     "lines": [
+      "जो दोस्त रात में रास्ता भूलता है,",
+      "उसे भेजो!"
+     ],
+     "size": 38,
+     "x": 440,
+     "y": 1395,
+     "bg": "#E3F2FD",
+     "until": "वही"
+    },
+    {
+     "type": "card",
+     "at": "वही",
+     "lines": [
+      "अगले एपिसोड में: पेड़ पर साड़ी!"
+     ],
+     "size": 38,
+     "x": 440,
+     "y": 1395,
+     "bg": "#FFF59D"
+    }
+   ],
+   "lines": [
+    {
+     "who": "dad",
+     "text": "फिर भी… तीन बार वही बरगद क्यों?",
+     "bubble": true,
+     "red": "क्यों",
+     "pace": "fast"
+    }
+   ]
+  }
+ ]
+}
