@@ -1,0 +1,14 @@
+{
+ "layout": "bold", "safe": "shorts",
+ "lines": ["একই বটগাছে ৩ বার!", "কানাভুলো?"],
+ "colors": {"৩": "#FFD400", "কানাভুলো?": "#FF2A2A"},
+ "sub": "কুয়াশার রাতে পথ হারাল!",
+ "scene": "village", "tint": "#0B1240", "tint_op": 0.62,
+ "chars": [
+  {"type": "dad", "mood": "shock", "arm": "up", "x": 640, "scale": 0.72, "face": "left", "head_y": 555},
+  {"type": "uncle", "mood": "worry", "arm": "up", "x": 200, "scale": 1.0, "face": "right", "head_y": 470},
+  {"type": "daughter", "mood": "shock", "arm": "up", "x": 1080, "scale": 0.95, "face": "left", "head_y": 480}
+ ],
+ "prop": "banyan_loop", "prop_at": [640, 440], "prop_scale": 0.66,
+ "tag": "রায়বাড়ির গল্প • পর্ব ৯"
+}

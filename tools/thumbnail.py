@@ -133,6 +133,21 @@ def prop(kind):
         for i, (dx, dy) in enumerate(((-140, -150), (150, -190), (-170, 40))):
             s.append(f'<path d="M{x + dx},{y + dy - 26} Q{x + dx + 18},{y + dy} {x + dx},{y + dy + 14} Q{x + dx - 18},{y + dy} {x + dx},{y + dy - 26} Z" fill="#FFB300" stroke="#1A1A1A" stroke-width="5"/>')
         return "".join(s)
+    if kind == "banyan_loop":
+        # banyan tree on a foggy night field, a dashed white loop of walking around it (কানাভুলো) — centred near (560,475)
+        x, y = 560, 475
+        s = [f'<ellipse cx="{x}" cy="{y + 215}" rx="300" ry="70" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-dasharray="34 22" opacity="0.95"/>',
+             f'<path d="M{x + 250},{y + 250} l46,-10 l-22,40 Z" fill="#FFFFFF"/>',
+             f'<path d="M{x - 45},{y + 220} L{x - 35},{y - 40} L{x + 35},{y - 40} L{x + 45},{y + 220} Z" fill="#6D4C41" stroke="#1A1A1A" stroke-width="8"/>']
+        for dx in (-150, -95, 95, 150):   # aerial roots
+            s.append(f'<path d="M{x + dx},{y - 60} L{x + dx + (6 if dx > 0 else -6)},{y + 215}" stroke="#5D4037" stroke-width="12" stroke-linecap="round"/>')
+        for cx_, cy_, r in ((x - 150, y - 110, 110), (x + 150, y - 110, 110), (x, y - 170, 140), (x - 70, y - 70, 100), (x + 70, y - 70, 100)):
+            s.append(f'<circle cx="{cx_}" cy="{cy_}" r="{r}" fill="#2E7D32" stroke="#1A1A1A" stroke-width="8"/>')
+        for cx_, cy_, r in ((x - 110, y - 150, 30), (x + 40, y - 210, 34), (x + 160, y - 90, 26)):
+            s.append(f'<circle cx="{cx_}" cy="{cy_}" r="{r}" fill="#43A047"/>')
+        s.append(f'<ellipse cx="{x - 220}" cy="{y + 150}" rx="190" ry="34" fill="#E3F2FD" opacity="0.35"/>'
+                 f'<ellipse cx="{x + 230}" cy="{y + 120}" rx="210" ry="30" fill="#E3F2FD" opacity="0.30"/>')
+        return "".join(s)
     return ""
 
 def build_center(spec):
