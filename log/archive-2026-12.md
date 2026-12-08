@@ -70,3 +70,14 @@ Newest moves go at the BOTTOM of this file. The boss report adds entries every n
 - Titles: (1) রাতে ঘুম আসে না? দোষ অর্ধেক কাজের! Zeigarnik Effect (2) ঘুমের আগে এটা লেখো! দাদুর ট্রিক | Sleep Psychology (3) রাত ২টোয় মাথায় কাজ ঘোরে? Zeigarnik | রায়বাড়ি ৬
 - 1 (≤2.5 s) বাবলু awake 2:00, দাদু shout "অর্ধেক কাজই তোর ঘুম খাচ্ছে!" · 2 card "জেইগারনিক এফেক্ট", বাবলু "রাত দুটো… কাল প্রেজেন্টেশন, বিল…", দাদু "মনোবিজ্ঞানে বলে, শেষ না-হওয়া কাজ মন বারবার মনে করায়… অ্যালার্মের মতো।" · 3 বাবলু "তাহলে এখন উঠে সব কাজ শেষ করি?" · 4 twist দাদু "না… শুধু কালকের কাজগুলো খাতায় লিখে ফেল।" · 5 card "গবেষণা: বেলর বিশ্ববিদ্যালয়, ২০১৮", narrator on to-do-list study · 6 মামা "আমিও লিস্ট লিখি… লিস্টটাই শেষ হয় না!" · 7 cards + Q "লিস্ট না ফোন?" + loop "রাত দুটো… তবু ঘুম আসে না…"
 - Lesson: twist landed ~40% (too early) → later scripts put twist at 60–70%.
+
+## Moved 9 Dec 2026 (owner chat) — Shorts ideas P10–P16 CANCELLED by owner (Shorts = "নিশির ডাক" ghost series, rules/bhoot-series.md)
+Short summary of each cancelled plan (full scripts P10/P12 stay in scripts/P10-pecha.md, scripts/P12-jokher-dhon.md):
+- P10 "রাতে পেঁচা ডাকল! অমঙ্গল?" — myth-vs-fact, owl eats ~1,000 rats/yr (Wildlife SOS 2025); script READY 8 Dec (7a2be5c).
+- P11 "বটগাছে রাতে কারা ঝগড়া করে? গেছো ভূত?" — twist = flying-fox bats (Wikipedia Indian flying fox).
+- P12 "উঠোন খুঁড়তেই ঘটি! যখের ধন?" — comic reveal, naya paisa 1957–64; script READY 8 Dec (9712520).
+- P13 "খেজুর রসের হাঁড়ি ফাঁকা! গেছো ভূত?" — twist = palm civet "toddy cat" (TNC blog 2025, Wikipedia).
+- P14 "টিকটিকি ডাকল! কথা সত্যি?" — gecko calls peak sunset/sunrise (Wildlife Research 48(2) 2021).
+- P15 "রাতে দাদুর গলায় ডাক! নিশি?" — twist = দাদু sleep-talking (Wikipedia Somniloquy); outside proof 6.2 L L_6XsnaMAuc.
+- P16 "বোবায় ধরল! বুকে কে বসে?" — sleep paralysis 7.6% lifetime (Sharpless & Barber 2011).
+Proof lines used: yt_search 7–8 Dec (খেজুর রস cartoon 1.3 L; টিকটিকি 34.5K/1.4 L; বোবায় ধরা 8.2 L XOVn9j4Iofk; গেছো ভূত Shorts 60K–37 L).
