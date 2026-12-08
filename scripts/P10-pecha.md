@@ -31,3 +31,14 @@ Safety: no religion line, no "লক্ষ্মীর বাহন", no owl har
 ## Sources (checked 8 Dec 2026)
 - Wildlife SOS, "Things You Didn't Know About: Barn Owls" (3 Jan 2025): barn owls "capable of consuming up to 1,000 rodents annually"; owl on the roof widely believed to bring bad luck.
 - Roundglass Sustain, "Barn Owl: The Farmer's Friendly Neighbourhood Pest Controller" (RARS Assam: a barn-owl family eats ~5–6 rats a day — consistent).
+
+## Voice table — emotion per line (script doctor 8 Dec 17:25, VOICE RULE 8 Dec 13:06: no flat edge-tts; EL eleven_v3 tags; one voice per character)
+| # | character | voice type | emotion | line |
+|---|---|---|---|---|
+| 1 | বাবা নিতাই | পুরুষ (বয়স্ক) | [scared] [whispers] | পেঁচা ডাকছে… এবার বাড়িতে বিপদ! |
+| 2 | বাবলু | পুরুষ (তরুণ) | [scared] | লোকে বলে, ছাদে পেঁচা বসলে অমঙ্গল! |
+| 3 | দাদু | পুরুষ (বুড়ো) | [laughs] → [surprised] | অমঙ্গল কীসের? এ তো লক্ষ্মীপেঁচা… গোলার ইঁদুর ধরছে! |
+| 4 | দাদু | পুরুষ (বুড়ো) | [excited] | এক বছরে হাজারটা পর্যন্ত ইঁদুর খায়! |
+| 5 | বাবা নিতাই | পুরুষ (বয়স্ক) | [sighs] → [laughs] | তাহলে বিপদ… ইঁদুরের! |
+| 6 | বাবা নিতাই | পুরুষ (বয়স্ক) | [scared] | পেঁচা ডাকছে…! |
+Voices: বাবা and দাদু both "older man" in EL casting → give দাদু a different (older, slower) voice so the reel has 3 voices.

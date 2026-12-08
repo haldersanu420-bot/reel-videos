@@ -32,3 +32,13 @@ Safety: comic only; no mockery of women/widows; scared one = মামা, smart
 ## Sources (checked 8 Dec 2026)
 - Wikipedia "Shakchunni" — name from Sanskrit Shankhachurni; said to live in sheora and mango trees; fond of fish.
 - USC Folklore Archive "Bengali Legend: Shakchunni" (folklore.usc.edu/?p=79844); Wikipedia "Ghosts in Bengali culture".
+
+## Voice table — emotion per line (script doctor 8 Dec 17:25, VOICE RULE 8 Dec 13:06: no flat edge-tts; EL eleven_v3 tags; one voice per character)
+| # | character | voice type | emotion | line |
+|---|---|---|---|---|
+| 1 | বাবলু | পুরুষ (তরুণ) | [scared] [surprised] | মা! আমগাছে শাড়ি পরে কে দুলছে?! |
+| 2 | পল্টু মামা | পুরুষ (মাঝবয়সী) | [scared] [whispers] | শাকচুন্নি! আমগাছেই থাকে… মাছ খেতে আসে! |
+| 3 | বাবা নিতাই | পুরুষ (বয়স্ক) | [scared] | আরে বাবা! মাছের বাটি ঢাকো! |
+| 4 | মা শিখা | মহিলা | [annoyed] → [laughs] | ওটা আমার পুজোর শাড়ি! ছাদ থেকে হাওয়ায় উড়েছে! |
+| 5 | টুম্পা | মহিলা (কমবয়সী) | [laughs] | মামা, তোমার শাকচুন্নি… মায়ের শাড়ি! |
+| 6 | বাবলু | পুরুষ (তরুণ) | [scared] [surprised] | মা! আবার দুলছে! |
