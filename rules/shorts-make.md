@@ -1,3 +1,5 @@
+> **৯ ডিসেম্বর: শর্টসের জন্য আগে `rules/bhoot-series.md` — না মিললে সেটাই জিতবে।**
+
 # শর্টস বানানো (Make a Short)
 
 > এটা নিয়মের খাতার অংশ — `CLAUDE.md`-এর মতোই সমান জোর। আগে `CLAUDE.md` পড়ো (বিশেষ করে §৫ "কখনো নয়")। কে পড়বে: স্ক্রিপ্ট ডাক্তার, সব প্রোডিউসার, স্ট্র্যাটেজিস্ট (§৪a), চেকার।
@@ -47,4 +49,4 @@
 
 **Watermark + logo:** tools/watermark.py (badge top strip x24 y6, 80% size + faint moving "© শুভ্রনীল হালদার" jumping every 6 s, never over bottom captions or right-edge buttons). Logo "বাঁকুড়ার ঘোড়া" = assets/logo_horse.svg (cream #F6DDB8 horse on terracotta #B5502A circle); full version assets/logo_horse_full.svg. Use the logo on thumbnails/end cards where it fits.
 
-**Series "রায়বাড়ির গল্প":** every reel = next episode (number continues across Shorts and LONG); references/series-bible.md for cast + voices. End: A/B comment question + share card + next-episode teaser card. The memory log's SERIES line holds "Last episode posted".
+**(9 Dec: Shorts series = "নিশির ডাক" — rules/bhoot-series.md wins over this whole file for Shorts: no twist/comedy, no badge/headline/name tags/cards, open-mystery ending; Hindi IG version stopped 8 Dec.)** **Series "রায়বাড়ির গল্প":** every reel = next episode (number continues across Shorts and LONG); references/series-bible.md for cast + voices. End: A/B comment question + share card + next-episode teaser card. The memory log's SERIES line holds "Last episode posted".

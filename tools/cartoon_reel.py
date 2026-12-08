@@ -1021,7 +1021,7 @@ class Show:
         # name tags
         for c in sc.get("chars", []):
             lab = self.cast.get(c["id"], {}).get("label")
-            if lab and state[c["id"]].get("tag", True) and pos[c["id"]][2] != "sleep":
+            if lab and self.spec.get("tags", True) and state[c["id"]].get("tag", True) and pos[c["id"]][2] != "sleep":
                 x = pos[c["id"]][0]
                 if not state[c["id"]].get("enter") or lt > 0.6:
                     world.append(name_tag(x, FLOOR + 110, lab))
