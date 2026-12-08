@@ -64,3 +64,5 @@ Whole-reel background: top-level `"ambience": "amb_village"` (+ optional `"ambie
 - Phone/UI: notification, message_tone, wrong, typing, pop_real, whoosh_real, swoosh
 - Home/village: door_open, door_close, door_knob, dog_bark, sheep, horse, clock_creepy
 - Ambience (30 s loops): amb_village, amb_birds, amb_night, amb_room, amb_city, amb_river
+
+- sfx/knock_wood.ogg — synthesized in-house with ffmpeg (sine + brown noise), 9 Dec 2026; no credit needed.

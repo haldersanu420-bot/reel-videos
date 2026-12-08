@@ -757,6 +757,28 @@ def header(spec):
         s += txt(540, 368, hl[1], 120, "#FFD23F", OL, 20)
     return s
 
+def horror_grade(spec, sc, t):
+    """Ghost-series look (owner 9 Dec 2026, rules/bhoot-series.md): darkens EVERYTHING incl. characters, a vignette
+    and an optional flickering lamp/window glow. spec or scene "grade": {"dark": 0-0.8, "glow": [x, y], "glow_color": "#FFB347",
+    "flicker": true}. Off unless "grade" is set."""
+    g = sc.get("grade", spec.get("grade"))
+    if not g:
+        return ""
+    dark = float(g.get("dark", 0.45))
+    gx, gy = (g.get("glow") or [540, 700])
+    col = g.get("glow_color", "#FFB347")
+    fl = 1.0
+    if g.get("flicker", True):
+        fl = 0.85 + 0.15 * math.sin(t * 23.0) * math.sin(t * 7.3) + (0.12 if int(t * 5) % 11 == 0 else 0)
+    r = 760 * fl
+    return (f'<defs><radialGradient id="hg" cx="{gx}" cy="{gy}" r="{r:.0f}" gradientUnits="userSpaceOnUse">'
+            f'<stop offset="0" stop-color="#000" stop-opacity="{max(dark - 0.35, 0):.2f}"/>'
+            f'<stop offset="0.55" stop-color="#05060F" stop-opacity="{dark:.2f}"/>'
+            f'<stop offset="1" stop-color="#000" stop-opacity="{min(dark + 0.4, 0.95):.2f}"/></radialGradient>'
+            f'<radialGradient id="hl" cx="{gx}" cy="{gy}" r="{260 * fl:.0f}" gradientUnits="userSpaceOnUse">'
+            f'<stop offset="0" stop-color="{col}" stop-opacity="{0.22 * fl:.2f}"/><stop offset="1" stop-color="{col}" stop-opacity="0"/></radialGradient></defs>'
+            f'<rect width="{W}" height="{H}" fill="url(#hg)"/><rect width="{W}" height="{H}" fill="url(#hl)"/>')
+
 def caption(sents, t, wrap=20, x=540, ybase=None, size=80, gap=96, ytop=1565, maxlines=3):
     """Word-by-word captions. Portrait: first line at `ytop` (below the floor and name tags, never on a face),
     lines go DOWN; if a sentence needs more than `maxlines` lines it gets smaller. Landscape passes `ybase`
@@ -1076,6 +1098,7 @@ class Show:
         hk = back(t / 0.35) if t < 0.35 else 1.0
         prog = clamp(t / self.total)
         body = [f'<g transform="translate({540+dx:.1f},{fy+dy:.1f}) scale({z:.4f}) translate(-540,{-fy})">' + "".join(world) + "</g>",
+                horror_grade(self.spec, sc, t),
                 pop(540, 260, hk, header(self.spec)), caption(self.sents, t),
                 f'<rect x="0" y="{H-16}" width="{W}" height="16" fill="#000" opacity="0.35"/>'
                 f'<rect x="0" y="{H-16}" width="{W*prog:.1f}" height="16" fill="#FFD23F"/>']
