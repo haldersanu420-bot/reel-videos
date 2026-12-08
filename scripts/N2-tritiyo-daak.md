@@ -1,35 +1,25 @@
-# নিশির ডাক পর্ব ২ — "তিনবার ডাকলে নিশি নয়… তবু ওটা কে?!" — FINAL SCRIPT (owner chat, 9 Dec 2026 00:4x) — Wed 9 Dec EVENING slot (was P12 যখের ধন, cancelled)
-Rules: `rules/bhoot-series.md`. Format B, target 35–45 s, ~45 spoken words, 6 scenes. Same spec flags as N1 (no badge/headline/tags/bubbles/cards). dim 0.55–0.65, amb_night, dark music 0.08.
-Continues straight from পর্ব ১ (same night, same room).
+# নিশির ডাক পর্ব ২ — "তিনবার ডাকলে নিশি নয়… তবু ওটা কে?!" — FINAL SCRIPT v2 (owner chat, 9 Dec 2026 01:0x — cut from 40 s to ~17 s for the 70–80% retention rule) — Wed 9 Dec EVENING slot (was P12 যখের ধন, cancelled)
+Rules: `rules/bhoot-series.md` (§8 retention gate). Format A, target 15–18 s, 25 spoken words, 4 scenes. Same spec flags as N1 (no badge/headline/tags/bubbles/cards, no black end). dim 0.55–0.65, amb_night + clock tick under everything, dark music 0.08. Slow push-in all the time, lamp flicker; never still > 2.5 s.
+Continues straight from পর্ব ১ (same night, same room). Gate: tools/retention_check.py must PASS.
 
 ## Scenes
-1. (0–6 s) room night, hurricane lamp low · দাদু x≈640 sitting on bed edge, বাবলু + টুম্পা + মা huddled left · sfx at 0.1 s: wind through window
-   - দাদু: "শোন। নিশি দু'বারের বেশি ডাকে না।"
-   - দাদু: "তিনবার ডাকলে… তবেই সাড়া দিবি।"
-2. (6–12 s) close on the window, silence 1.5 s (only clock tick) · বাবলু look window, worry
-   - বাবলু: "দাদু… আর তো ডাকছে না।"
-3. (12–17 s) মা looks at the wall clock (prop: clock near 3:00)
-   - মা: "চুপ। তিনটে বাজতে চলল…"
-4. (17–25 s) door (prop: wooden door with chain) · sfx: three slow knocks, then voice outside
-   - নিশি (as দাদু, echo, outside door): "বাবলু… তিনবার হলো। এবার দরজা খোল।"
-   - বাবলু (relieved, gets up, mood smile): "দাদু ডাকছে!"
-5. (25–31 s) টুম্পা grabs বাবলু's arm, points at দাদু who is still sitting on the bed beside them
-   - টুম্পা: "দাদু তো… আমাদের পাশেই বসে।"
-6. (31–38 s) slow push-in on দাদু's face, lamp flickers, mood scared · after line: door chain rattles once · last 1 s black + small text "পর্ব ৩: পায়ের ছাপ…"
-   - দাদু: "আমি তো… কিছু বলিনি।"  → LOOP (wind sound = scene 1 start)
+1. (0–4 s) room night, hurricane lamp low · দাদু x≈640 sitting on bed edge, বাবলু + টুম্পা huddled left · sound at 0.0 s: clock tick + দাদু starts speaking at once
+   - দাদু: "নিশি দু'বারের বেশি ডাকে না।"
+2. (4–8 s) cut to the wooden door (chain) · sfx: three slow knocks (ঠক… ঠক… ঠক) at 4.0 s, voice right after
+   - নিশি (as দাদু, echo, outside door): "বাবলু… তিনবার হলো। দরজা খোল।"
+3. (8–12 s) বাবলু half up, smiling → টুম্পা grabs his arm, points at দাদু still sitting beside them
+   - টুম্পা: "দাদু তো… পাশেই বসে!"
+4. (12–16 s) fast push-in on দাদু's face, lamp flickers, mood scared · door chain rattles once right after the line → loop to the clock tick of scene 1
+   - দাদু: "আমি তো… কিছু বলিনি।"
 
-## Voice table — ElevenLabs (owner topped up 9 Dec: 9,016 credits left) · owner mp3 voice/N2.mp3 wins if he adds one
+## Voice table — ElevenLabs (owner topped up 9 Dec) · owner mp3 voice/N2.mp3 wins if he adds one
 | # | character | voice type | emotion | line |
 |---|---|---|---|---|
-| 1 | দাদু | বুড়ো (Bankura টান) | [whispers] serious | শোন। নিশি দু'বারের বেশি ডাকে না। |
-| 2 | দাদু | বুড়ো | [whispers] | তিনবার ডাকলে… তবেই সাড়া দিবি। |
-| 3 | বাবলু | পুরুষ তরুণ | [scared] [whispers] | দাদু… আর তো ডাকছে না। |
-| 4 | মা শিখা | মহিলা | [whispers] tense | চুপ। তিনটে বাজতে চলল… |
-| 5 | নিশি (দাদুর গলা) | বুড়ো + echo filter | [whispers] slow, sweet | বাবলু… তিনবার হলো। এবার দরজা খোল। |
-| 6 | বাবলু | পুরুষ তরুণ | [relieved] | দাদু ডাকছে! |
-| 7 | টুম্পা | মহিলা কমবয়সী | [scared] [whispers] | দাদু তো… আমাদের পাশেই বসে। |
-| 8 | দাদু | বুড়ো | [scared] [whispers] | আমি তো… কিছু বলিনি। |
-Producer: EL eleven_v4, one voice per character (VOICE CAST in log), echo filter on line 5 only. If owner adds voice/N2.mp3 (lines in this order, ~1 s gaps) use that instead.
+| 1 | দাদু | বুড়ো (Bankura টান) | [whispers] serious | নিশি দু'বারের বেশি ডাকে না। |
+| 2 | নিশি (দাদুর গলা) | বুড়ো + echo filter | [whispers] slow, sweet | বাবলু… তিনবার হলো। দরজা খোল। |
+| 3 | টুম্পা | মহিলা কমবয়সী | [scared] [whispers] | দাদু তো… পাশেই বসে! |
+| 4 | দাদু | বুড়ো | [scared] [whispers] | আমি তো… কিছু বলিনি। |
+Producer: EL eleven_v4, one voice per character (VOICE CAST in log), echo filter on line 2 only; gaps between lines ≤ 0.5 s (knocks fill the 4 s mark).
 
 ## YouTube SEO
 title: তিনবার ডাকলে নিশি নয়… তবু ওটা কে?! 😱 | নিশির ডাক পর্ব ২ | Bhuter Cartoon

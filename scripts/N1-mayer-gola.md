@@ -1,13 +1,13 @@
 # নিশির ডাক পর্ব ১ — "মা পাশে শুয়ে, তবু বাইরে মায়ের গলা?!" — FINAL SCRIPT (owner chat, 9 Dec 2026 00:4x) — Wed 9 Dec MORNING slot (was P10 পেঁচা, cancelled)
 Rules: `rules/bhoot-series.md` (wins over shorts-make/publish for Shorts). Format A, target 10–13 s, 9 spoken words, 3 scenes.
-Spec: NO badge, NO headline, `"tags": false`, no bubbles, no cards except last-1-s teaser. Captions on. bg dim 0.6, ambience amb_night, dark/tense music 0.08.
+Spec: NO badge, NO headline, `"tags": false`, no bubbles, no cards at all. Captions on. Slow push-in all the time + lamp flicker (never still > 2.5 s). Gate: tools/retention_check.py must PASS. bg dim 0.6, ambience amb_night, dark/tense music 0.08.
 
 ## Scenes
 1. (0–4 s) bg room night, dim 0.6 · বাবলু pose sleep → sits up under quilt x≈560, mood shock, look right · prop: window top-right, faint silhouette of a woman's head behind the glass (no face) · sfx at 0.1 s: soft wind/whisper
    - নিশি (as মা, off-screen right, echo filter): "বাবলু… দরজাটা খোল তো।"
 2. (4–8 s) same room · বাবলু swings legs to get up → মা (next bed, x≈300, sleep → sits up) grabs his wrist, mood scared, look at window
    - মা (on screen): "চুপ! আমি তো এখানে…"
-3. (8–12 s) slow push-in on the window, silhouette now closer · sfx: two knocks on glass (ঠক… ঠক) right after the line · last 1 s: black + small bottom text "পর্ব ২: তৃতীয় ডাক…"
+3. (8–12 s) slow push-in on the window, silhouette now closer · sfx: two knocks on glass (ঠক… ঠক) right after the line · NO black end / teaser card (bhoot-series §2, §8) — end on the window, same as frame 1, so the loop is seamless
    - নিশি (as মা, echo): "বাবলু…"  → LOOP into line 1 (starts with the same word)
 
 ## Voice table (EL, VOICE CAST in log; Nishi = মা's voice ZthnDvLLxYzM9qeFVSJe + echo filter from bhoot-series.md §4)
