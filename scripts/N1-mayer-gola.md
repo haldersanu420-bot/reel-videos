@@ -16,7 +16,7 @@ Spec: NO badge, NO headline, `"tags": false`, no bubbles, no cards except last-1
 | 1 | নিশি (মায়ের গলা) | মহিলা — Kahani G + echo | [whispers] slow, sweet | বাবলু… দরজাটা খোল তো। |
 | 2 | মা শিখা | মহিলা — Kahani G | [scared] [whispers] | চুপ! আমি তো এখানে… |
 | 3 | নিশি (মায়ের গলা) | মহিলা — Kahani G + echo | [whispers] long, drawn | বাবলু… |
-EL cost ≈ 70 chars + tags ≈ 110 credits → fits the 345 left. Owner chat 9 Dec: use EL for this one (1,500 reserve waived for N1 only). If EL fails → VOICE NEEDED, owner records 3 lines (~1 s gaps).
+EL cost ≈ 110 credits; owner topped up 9 Dec (9,016 left). If EL fails → VOICE NEEDED, owner records 3 lines (~1 s gaps).
 
 ## YouTube SEO
 title: মা পাশে শুয়ে, তবু বাইরে মায়ের গলা?! 😱 | নিশির ডাক পর্ব ১ | Bhuter Cartoon

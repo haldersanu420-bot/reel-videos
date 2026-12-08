@@ -18,7 +18,7 @@ Continues straight from পর্ব ১ (same night, same room).
 6. (31–38 s) slow push-in on দাদু's face, lamp flickers, mood scared · after line: door chain rattles once · last 1 s black + small text "পর্ব ৩: পায়ের ছাপ…"
    - দাদু: "আমি তো… কিছু বলিনি।"  → LOOP (wind sound = scene 1 start)
 
-## Voice table — needs OWNER mp3 or EL (EL left after N1 ≈ 230 < ~330 needed) → VOICE NEEDED
+## Voice table — ElevenLabs (owner topped up 9 Dec: 9,016 credits left) · owner mp3 voice/N2.mp3 wins if he adds one
 | # | character | voice type | emotion | line |
 |---|---|---|---|---|
 | 1 | দাদু | বুড়ো (Bankura টান) | [whispers] serious | শোন। নিশি দু'বারের বেশি ডাকে না। |
@@ -29,7 +29,7 @@ Continues straight from পর্ব ১ (same night, same room).
 | 6 | বাবলু | পুরুষ তরুণ | [relieved] | দাদু ডাকছে! |
 | 7 | টুম্পা | মহিলা কমবয়সী | [scared] [whispers] | দাদু তো… আমাদের পাশেই বসে। |
 | 8 | দাদু | বুড়ো | [scared] [whispers] | আমি তো… কিছু বলিনি। |
-Owner: one mp3, lines in this order, ~1 s silence between → voice/N2.mp3. Producer adds the echo filter to line 5 only.
+Producer: EL eleven_v4, one voice per character (VOICE CAST in log), echo filter on line 5 only. If owner adds voice/N2.mp3 (lines in this order, ~1 s gaps) use that instead.
 
 ## YouTube SEO
 title: তিনবার ডাকলে নিশি নয়… তবু ওটা কে?! 😱 | নিশির ডাক পর্ব ২ | Bhuter Cartoon
