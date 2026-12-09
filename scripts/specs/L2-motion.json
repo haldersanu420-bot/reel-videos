@@ -1,0 +1,18 @@
+{"lang": "bn",
+ "events": [
+  {"type": "tape", "at": 0.4, "dur": 2.2, "x": 1350, "y": 300, "text": "১০০ টাকায় এটুকু?!", "color": "red"},
+  {"type": "shake", "at": 1.3, "dur": 0.4, "strength": 10},
+  {"type": "pop", "at": 31.6, "dur": 1.8, "x": 1450, "y": 330, "emoji": "😲", "text": "৯০%!"},
+  {"type": "tape", "at": 54.6, "dur": 2.2, "x": 1350, "y": 300, "text": "মামার হিসেব!", "color": "yellow"},
+  {"type": "zoom", "at": 79.3, "dur": 1.2, "scale": 1.06},
+  {"type": "particles", "at": 87.6, "dur": 2.0, "kind": "question"},
+  {"type": "flash", "at": 114.3},
+  {"type": "shake", "at": 114.4, "dur": 0.5, "strength": 12},
+  {"type": "zoom", "at": 132.6, "dur": 1.4, "scale": 1.08},
+  {"type": "pop", "at": 133.0, "dur": 2.0, "x": 1600, "y": 620, "emoji": "😮", "text": "আসল মোড়!"},
+  {"type": "tape", "at": 162.6, "dur": 2.4, "x": 1400, "y": 300, "text": "তিনজনে মিলে!", "color": "green"},
+  {"type": "tape", "at": 174.2, "dur": 2.4, "x": 1400, "y": 300, "text": "মনে রাখো!", "color": "blue"},
+  {"type": "particles", "at": 192.0, "dur": 2.2, "kind": "sparkle"}
+ ],
+ "sfx": [{"at": 133.0, "name": "pop_real", "volume": 0.45}]
+}
