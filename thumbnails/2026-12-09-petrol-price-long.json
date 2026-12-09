@@ -1,0 +1,14 @@
+{
+ "layout": "bold",
+ "lines": ["পেট্রোলের দাম", "কে ঠিক করে?"],
+ "colors": {"দাম": "#FFD400", "কে": "#FF2A2A"},
+ "sub": "এক লিটারে প্রায় ৩৭ টাকাই কর!",
+ "scene": "night", "drama": "fire",
+ "chars": [
+  {"type": "dad", "mood": "angry", "arm": "up", "x": 250, "scale": 1.0, "face": "right", "head_y": 470},
+  {"type": "daughter", "mood": "shock", "arm": "up", "x": 1040, "scale": 0.95, "face": "left", "head_y": 480}
+ ],
+ "prop": "fuel_pump", "prop_at": [640, 500], "prop_scale": 0.95,
+ "arrow": [860, 650, 690, 400],
+ "tag": "রায়বাড়ির গল্প • পর্ব ১১"
+}
