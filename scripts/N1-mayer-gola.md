@@ -26,7 +26,7 @@ desc:
 (নিশির ডাক — বাংলার লোককথা অনুযায়ী; গল্পটা কাল্পনিক।)
 তোমায় কখনো রাতে কেউ নাম ধরে ডেকেছে? কমেন্টে লেখো 👇
 পরের পর্ব: তৃতীয় ডাক… — সাবস্ক্রাইব করে রাখো
-<music credit line exactly from music/CREDITS.md>
+Music: "Darkest Child" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 #Shorts #BhuterCartoon #BanglaHorrorCartoon #BhuterGolpo #নিশিরডাক
 tags: নিশির ডাক, nishir daak, nishi daak, bhuter cartoon, bangla bhuter cartoon, bhuter golpo, bangla bhuter golpo, bangla horror cartoon, bangla horror story, bengali ghost story, ভূতের গল্প, ভূতের কার্টুন, horror cartoon, bhoot wala cartoon, nishir daak part 1
 
@@ -37,10 +37,13 @@ tags: নিশির ডাক, nishir daak, nishi daak, bhuter cartoon, bangla
 তোমায় কখনো রাতে কেউ নাম ধরে ডেকেছে? 👇
 পর্ব ২ আসছে আজ সন্ধ্যায় — ফলো করে রাখো 🔔
 #নিশিরডাক #ভূতেরগল্প #BhuterCartoon #BanglaHorror #BengaliReels
-<music credit line>
+Music: "Darkest Child" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 
 ## Cover/thumbnail
 dark room, বাবলু's scared face lit from the window, woman silhouette in glass · words ["কে ডাকছে?"] red "ডাকছে" · layout center.
 
 ## Source
 Wikipedia "Ghosts in Bengali culture" (Nishi calls in a familiar voice at night) · Culture Trip "Ghostly Bengali Legends" (calls only twice). Shown as folklore, story is fiction. No copy of any other video's story (6.2 L "মায়ের গলায় কে ডাকছিল" = bamboo-garden plot; ours = mother already beside him, window, count rule).
+
+## Produced (morning producer, 9 Dec)
+videos/2026-12-09-nishir-daak-1.mp4 · 11.3 s · EL eleven_v4 Kahani G (Nishi lines + echo filter) · music Darkest Child 0.09 · sfx clock_creepy + knock_wood · retention_check PASS (first sound 0.00 s, longest still 0.8 s, loop 0.96) · qc PASS -14.3 LUFS · FB 107216060824227_1802125285255245 10:00 · IG 17996875659026676 10:15
