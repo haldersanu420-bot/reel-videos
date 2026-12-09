@@ -29,7 +29,7 @@ desc:
 (নিশির ডাক — বাংলার লোককথা অনুযায়ী; গল্পটা কাল্পনিক।)
 তুমি হলে তৃতীয় ডাকে সাড়া দিতে? কমেন্টে লেখো 👇
 পরের পর্ব: পায়ের ছাপ… — সাবস্ক্রাইব করে রাখো
-<music credit line>
+Music: "Echoes of Time" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 #Shorts #BhuterCartoon #BanglaHorrorCartoon #BhuterGolpo #নিশিরডাক
 tags: same 15 as N1, last one "nishir daak part 2"
 
@@ -40,7 +40,11 @@ tags: same 15 as N1, last one "nishir daak part 2"
 তুমি হলে তৃতীয় ডাকে সাড়া দিতে? 👇
 পর্ব ৩ আসছে কাল সকালে — ফলো করে রাখো 🔔
 #নিশিরডাক #ভূতেরগল্প #BhuterCartoon #BanglaHorror #BengaliReels
-<music credit line>
+Music: "Echoes of Time" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 
 ## Source
 Culture Trip "Ghostly Bengali Legends" + Wikipedia "Ghosts in Bengali culture": Nishi calls only twice, third call = safe to answer (folk belief). Our twist breaks the rule in fiction; never claimed real.
+
+
+## Posted (evening producer 9 Dec)
+FB 107216060824227_1802617655206008 18:53 · 14.9 s · EL eleven_v4 (Dadu ×3 incl. Nishi+echo, Bhumi G) · music Echoes of Time 0.09 · retention_check PASS (first sound 0.00, still 0.5 s, loop 0.92, frame-1 Y 32) · spec scripts/specs/N2-spec-maker.py
