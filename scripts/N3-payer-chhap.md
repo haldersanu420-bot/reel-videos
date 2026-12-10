@@ -42,7 +42,7 @@ desc:
 (নিশির ডাক — বাংলার লোককথা অনুযায়ী; গল্পটা কাল্পনিক।)
 ছাপটা কার মনে হয়? কমেন্টে লেখো 👇
 পরের পর্ব: নেটওয়ার্ক নেই, তবু ফোন বাজল… — সাবস্ক্রাইব করে রাখো
-<music credit line exactly>
+Music: "Lost Frontier" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 #Shorts #BhuterCartoon #BanglaHorrorCartoon #BhuterGolpo #নিশিরডাক
 tags: নিশির ডাক, nishir daak, nishi daak, bhuter cartoon, bangla bhuter cartoon, bhuter golpo, bangla bhuter golpo, bangla horror cartoon, bangla horror story, bengali ghost story, ভূতের গল্প, ভূতের কার্টুন, horror cartoon, bhoot wala cartoon, nishir daak part 3
 
@@ -53,10 +53,13 @@ tags: নিশির ডাক, nishir daak, nishi daak, bhuter cartoon, bangla
 ছাপটা কার মনে হয়? 👇
 পর্ব ৪ আসছে আজ সন্ধ্যায় — ফলো করে রাখো 🔔
 #নিশিরডাক #ভূতেরগল্প #BhuterCartoon #BanglaHorror #BengaliReels
-<music credit line exactly>
+Music: "Lost Frontier" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 
 ## Cover/thumbnail
 foggy dawn, টুম্পা's scared face at the door, bare footprints leading in · words ["ফেরেনি?"] red "ফেরেনি" · layout center.
 
 ## Source
 Nishi folklore (familiar voice, calls at night; third call safe) — Wikipedia "Ghosts in Bengali culture", Culture Trip "Ghostly Bengali Legends". Footprints = our fiction, not part of the legend; never claimed real. Not copied from any video.
+
+## Produced (morning producer, 10 Dec)
+EL eleven_v4 148 credits (Bhumi G, Kahani G ×2, Bunty) · bg village dawn dim 0.35–0.4, grade dark 0.5 glow [560,1380] #C9D6FF, pale sun disc, fog, dew prints · spec scripts/specs/N3-spec-maker.py · 14.4 s · qc PASS (-17.2 LUFS warn) · retention_check PASS (sound 0.00 s, still 0.6 s, loop 0.96, Y 55).
