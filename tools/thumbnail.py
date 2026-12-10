@@ -133,6 +133,18 @@ def prop(kind):
         for i, (dx, dy) in enumerate(((-140, -150), (150, -190), (-170, 40))):
             s.append(f'<path d="M{x + dx},{y + dy - 26} Q{x + dx + 18},{y + dy} {x + dx},{y + dy + 14} Q{x + dx - 18},{y + dy} {x + dx},{y + dy - 26} Z" fill="#FFB300" stroke="#1A1A1A" stroke-width="5"/>')
         return "".join(s)
+    if kind == "window_silhouette":
+        # নিশির ডাক: night window, moonlit glass, a woman's head+shoulder silhouette behind it (no face, never a full ghost)
+        x, y, w, h = 470, 330, 180, 260
+        return (f'<rect x="{x - 16}" y="{y - 16}" width="{w + 32}" height="{h + 32}" rx="6" fill="#3E2A1E" stroke="#111" stroke-width="7"/>'
+                f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#5C7BB8"/>'
+                f'<circle cx="{x + 140}" cy="{y + 50}" r="24" fill="#E8F0FF" opacity="0.9"/>'
+                f'<ellipse cx="{x + 95}" cy="{y + 125}" rx="40" ry="48" fill="#0A0D18"/>'
+                f'<path d="M{x + 60},{y + 100} q-8,40 6,80 L{x + 30},{y + h} L{x + 160},{y + h} L{x + 124},{y + 180} q14,-40 6,-80 Z" fill="#0A0D18"/>'
+                f'<path d="M{x + 18},{y + h} Q{x + 95},{y + 150} {x + 172},{y + h} Z" fill="#0A0D18"/>'
+                f'<line x1="{x + w / 2}" y1="{y}" x2="{x + w / 2}" y2="{y + h}" stroke="#2B1D14" stroke-width="9"/>'
+                f'<line x1="{x}" y1="{y + h / 2}" x2="{x + w}" y2="{y + h / 2}" stroke="#2B1D14" stroke-width="9"/>'
+                f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="#2B1D14" stroke-width="10"/>')
     if kind == "banyan_loop":
         # banyan tree on a foggy night field, a dashed white loop of walking around it (কানাভুলো) — centred near (560,475)
         x, y = 560, 475
@@ -266,7 +278,8 @@ def build_bold(spec):
     s.append(f'<rect width="{TW}" height="{TH}" fill="{spec.get("tint", "#1A0A3A")}" opacity="{spec.get("tint_op", 0.35)}"/>')
     # burst rays behind the prop
     px, py = spec.get("prop_at", [640, 470])
-    for i in range(18):
+    ghost = bool(spec.get("ghost"))   # নিশির ডাক style A (bhoot-series §6): dark, one side light, no rays/marks/yellow
+    for i in range(0 if ghost else 18):
         a1, a2 = i * math.pi / 9, i * math.pi / 9 + math.pi / 18
         s.append(f'<path d="M{px},{py} L{px + 1200 * math.cos(a1):.0f},{py + 1200 * math.sin(a1):.0f} L{px + 1200 * math.cos(a2):.0f},{py + 1200 * math.sin(a2):.0f} Z" fill="#FFF59D" opacity="0.10"/>')
     drama = spec.get("drama")
@@ -287,7 +300,7 @@ def build_bold(spec):
                         0.0, (0, 0), c.get("face", "left"), 0, 0, False, c.get("tilt", 0))
         head_y = cr.FLOOR - 735 * sc
         s.append(f'<g transform="translate({c["x"]},{c.get("head_y", 470) - head_y:.0f})">{fig}</g>')
-        if spec.get("marks", True):
+        if spec.get("marks", not ghost):
             side = 1 if c["x"] < 640 else -1
             marks.append(_marks(c["x"] + side * -150 * sc, c.get("head_y", 470) - 150 * sc, c.get("mood", "shock"), sc))
     if spec.get("prop_front"):   # prop over the characters (e.g. a plate held up in front of the hero)
@@ -295,6 +308,20 @@ def build_bold(spec):
     s += marks
     if spec.get("arrow"):
         s.append(_arrow(*spec["arrow"]))
+    if ghost:   # "dark": 0..1 darkness away from the light; "glow": [x,y] light source (window/lamp); "glow_r" radius
+        gx, gy = spec.get("glow", [px, py]); gr_ = spec.get("glow_r", 330); gc = spec.get("glow_color", "#9DB4FF")
+        s.append(f'<defs><radialGradient id="hole" cx="{gx}" cy="{gy}" r="{gr_}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000"/>'
+                 f'<stop offset="0.35" stop-color="#000"/><stop offset="1" stop-color="#FFF"/></radialGradient>'
+                 f'<mask id="dk"><rect width="{TW}" height="{TH}" fill="url(#hole)"/></mask>'
+                 f'<radialGradient id="lt" cx="{gx}" cy="{gy}" r="{gr_}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="{gc}" stop-opacity="0.28"/>'
+                 f'<stop offset="1" stop-color="{gc}" stop-opacity="0"/></radialGradient></defs>')
+        s.append(f'<rect width="{TW}" height="{TH}" fill="#000" opacity="{spec.get("dark", 0.6)}" mask="url(#dk)"/>')
+        s.append(f'<rect width="{TW}" height="{TH}" fill="url(#lt)"/>')
+        if spec.get("side_shade", 0):   # light comes from the glow side: shade the far side of the face
+            left = gx > TW / 2
+            s.append(f'<defs><linearGradient id="ss" x1="{0 if left else 1}" y1="0" x2="{1 if left else 0}" y2="0">'
+                     f'<stop offset="0.25" stop-color="#000" stop-opacity="{spec["side_shade"]}"/><stop offset="0.52" stop-color="#000" stop-opacity="0"/></linearGradient></defs>'
+                     f'<rect width="{TW}" height="{TH}" fill="url(#ss)"/>')
     s.append(f'<rect width="{TW}" height="{TH}" fill="url(#vg)"/>')
     # dark band behind the headline so it always reads
     s.append(f'<rect x="0" y="0" width="{TW}" height="{spec.get("band_h", 150 if len(spec["lines"]) == 1 else 250)}" fill="#000" opacity="0.30"/>')
@@ -309,8 +336,9 @@ def build_bold(spec):
     if spec.get("tag"):   # small series tag, bottom-left (bottom-right is under YouTube's time stamp)
         tg = spec["tag"]; ts = 26; tw = _measure(tg, ts) + 34
         tx = L + 6 if not shorts else cxm - tw / 2
-        s.append(f'<rect x="{tx:.0f}" y="{TH - 54}" width="{tw:.0f}" height="40" rx="8" fill="#FFD400" stroke="#111" stroke-width="4"/>'
-                 + cr.txt(tx + tw / 2, TH - 24, tg, ts, "#111", None, 0))
+        tf, tc, tsk = ("#111", "#FFFFFF", "#FF2A2A") if ghost else ("#FFD400", "#111", "#111")
+        s.append(f'<rect x="{tx:.0f}" y="{TH - 54}" width="{tw:.0f}" height="40" rx="8" fill="{tf}" stroke="{tsk}" stroke-width="4"/>'
+                 + cr.txt(tx + tw / 2, TH - 24, tg, ts, tc, None, 0))
     s.append("</svg>")
     return "".join(s)
 

@@ -1,0 +1,13 @@
+{
+ "layout": "bold", "safe": "shorts", "ghost": true,
+ "lines": ["কে ডাকছে?"],
+ "colors": {"ডাকছে?": "#FF2A2A"},
+ "size": 84,
+ "scene": "night", "tint": "#050A1E", "tint_op": 0.55,
+ "chars": [
+  {"type": "son", "mood": "shock", "arm": "down", "x": 545, "scale": 0.95, "face": "right", "head_y": 480}
+ ],
+ "prop": "window_silhouette", "prop_at": [765, 420], "prop_scale": 0.85,
+ "dark": 0.68, "glow": [770, 410], "glow_r": 300, "glow_color": "#9DB4FF", "side_shade": 0.55,
+ "tag": "নিশির ডাক • পর্ব ১"
+}
