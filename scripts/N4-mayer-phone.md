@@ -1,5 +1,6 @@
 # নিশির ডাক পর্ব ৪ — "নেটওয়ার্ক নেই, তবু মায়ের ফোন?!" — FINAL SCRIPT (script doctor, 9 Dec 2026 11:2x IST) — Thu 10 Dec EVENING slot
 Rules: `rules/bhoot-series.md` (§8 retention gate). Format A, target 13–15 s (≤ 20), 17 spoken words, 4 scenes, 2 characters on screen (মামা + নিশি only as a voice).
+Made 10 Dec evening with dim 0.35–0.4 + dark 0.5–0.6 (bhoot §2; spec scripts/specs/N4-spec-maker.py), music Echoes of Time.
 Spec flags (same as N1–N3): NO `badge`, NO `headline`, `"tags": false`, no bubbles, no cards, no black end/teaser card. Captions on. bg `veranda` night, `dim` 0.6, `"grade": {"dark": 0.55, "glow": [600, 900], "glow_color": "#9DB4FF"}` (the phone screen is the only light, from below on মামা's face), ambience `amb_night` 0.12 + crickets, music Echoes of Time (dark, unnerving) 0.08. Slow push-in always; phone glow flickers; never still > 2.5 s.
 Continuity: same night as পর্ব ৩'s question "ও এখনো বাড়িতেই?" — everyone sleeps inside; পল্টু মামা says "সব গল্প" and sleeps alone on the বারান্দা (said in the caption, not on screen, to keep the reel short). Scare type changes: N3 = silent proof at dawn → N4 = modern device (phone) + a voice that is suddenly BEHIND him. Setting: outdoor বারান্দা (N1/N2 bedroom, N3 উঠোন).
 Who is "মা" here: মামার নিজের মা, who lives in another village (alive, never shown) — the phone shows "মা কলিং". Nothing implies anyone died.
@@ -42,7 +43,7 @@ desc:
 (নিশির ডাক — বাংলার লোককথা অনুযায়ী; গল্পটা কাল্পনিক।)
 মামা কি পেছনে তাকাবে? কমেন্টে লেখো 👇
 পরের পর্ব: ৬ জনের বাড়ি, থালা ৭টা… — সাবস্ক্রাইব করে রাখো
-<music credit line exactly>
+Music: "Echoes of Time" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 #Shorts #BhuterCartoon #BanglaHorrorCartoon #BhuterGolpo #নিশিরডাক
 tags: নিশির ডাক, nishir daak, nishi daak, bhuter cartoon, bangla bhuter cartoon, bhuter golpo, bangla bhuter golpo, bangla horror cartoon, bangla horror story, bengali ghost story, ভূতের গল্প, ভূতের কার্টুন, horror cartoon, bhoot wala cartoon, nishir daak part 4
 
@@ -53,7 +54,7 @@ tags: নিশির ডাক, nishir daak, nishi daak, bhuter cartoon, bangla
 মামা কি পেছনে তাকাবে? 👇
 পর্ব ৫ আসছে কাল সকালে — ফলো করে রাখো 🔔
 #নিশিরডাক #ভূতেরগল্প #BhuterCartoon #BanglaHorror #BengaliReels
-<music credit line exactly>
+Music: "Echoes of Time" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 
 ## Cover/thumbnail
 মামা's face lit only by the phone, eyes wide; phone screen "মা কলিং" with empty bars; dark shadow behind his shoulder · words ["কে ফোন করল?"] red "ফোন" · layout center.
