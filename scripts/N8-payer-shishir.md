@@ -42,7 +42,7 @@ desc:
 দরজায় খিল ভেতর থেকে দেওয়া — তবু ভোরে বাবলুর খালি পায়ে ভেজা শিশির আর ঘাস! রাতে সাড়া দেওয়ার পর বাবলু কোথায় গিয়েছিল?
 (নিশির ডাক — বাংলার লোককথা অনুযায়ী; গল্পটা কাল্পনিক।)
 বাবলু রাতে কোথায় গিয়েছিল মনে হয়? কমেন্টে লেখো 👇
-পরের পর্ব: ৫ জন… দেয়ালে ছায়া ৬টা — সাবস্ক্রাইব করে রাখো
+পরের পর্ব: ৩ জন ঘরে… দেয়ালে ছায়া ৪টে — সাবস্ক্রাইব করে রাখো
 Music: "Lost Frontier" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 #Shorts #BhuterCartoon #BanglaHorrorCartoon #BhuterGolpo #নিশিরডাক
 tags: নিশির ডাক, nishir daak, nishi daak, bhuter cartoon, bangla bhuter cartoon, bhuter golpo, bangla bhuter golpo, bangla horror cartoon, bangla horror story, bengali ghost story, ভূতের গল্প, ভূতের কার্টুন, horror cartoon, bhoot wala cartoon, nishir daak part 8
