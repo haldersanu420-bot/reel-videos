@@ -44,7 +44,7 @@ desc:
 (নিশির ডাক — বাংলার লোককথা অনুযায়ী; গল্পটা কাল্পনিক।)
 সপ্তম থালাটা কার? কমেন্টে লেখো 👇
 পরের পর্ব: দাদুর পুরনো খাতায় নিশির কথা… — সাবস্ক্রাইব করে রাখো
-<music credit line exactly — Night Vigil>
+Music: "Night Vigil" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 #Shorts #BhuterCartoon #BanglaHorrorCartoon #BhuterGolpo #নিশিরডাক
 tags: নিশির ডাক, nishir daak, nishi daak, bhuter cartoon, bangla bhuter cartoon, bhuter golpo, bangla bhuter golpo, bangla horror cartoon, bangla horror story, bengali ghost story, ভূতের গল্প, ভূতের কার্টুন, horror cartoon, bhoot wala cartoon, nishir daak part 5
 
@@ -55,7 +55,7 @@ tags: নিশির ডাক, nishir daak, nishi daak, bhuter cartoon, bangla
 সপ্তম থালাটা কার? 👇
 পর্ব ৬ আসছে আজ সন্ধ্যায় — ফলো করে রাখো 🔔
 #নিশিরডাক #ভূতেরগল্প #BhuterCartoon #BanglaHorror #BengaliReels
-<music credit line exactly — Night Vigil>
+Music: "Night Vigil" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 
 ## Cover/thumbnail
 lamp-lit row of 7 steel plates, the 7th by a black window with two pale eye-glints; মা's scared face at left · words ["৭টা থালা?"] red "৭টা" · `"layout":"bold"` + `"safe":"shorts"` (all key things in x 438–842).
