@@ -1,0 +1,13 @@
+{
+ "layout": "bold", "safe": "shorts", "ghost": true,
+ "lines": ["তবু ওটা কে?"],
+ "colors": {"কে?": "#FF2A2A"},
+ "size": 72,
+ "scene": "night", "tint": "#050A1E", "tint_op": 0.55,
+ "chars": [
+  {"type": "grandpa", "mood": "shock", "arm": "down", "x": 572, "scale": 0.95, "face": "right", "head_y": 480}
+ ],
+ "prop": "door_chain", "prop_at": [742, 430], "prop_scale": 0.8,
+ "dark": 0.68, "glow": [745, 560], "glow_r": 300, "glow_color": "#9DB4FF", "side_shade": 0.55,
+ "tag": "নিশির ডাক • পর্ব ২"
+}

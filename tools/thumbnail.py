@@ -145,6 +145,21 @@ def prop(kind):
                 f'<line x1="{x + w / 2}" y1="{y}" x2="{x + w / 2}" y2="{y + h}" stroke="#2B1D14" stroke-width="9"/>'
                 f'<line x1="{x}" y1="{y + h / 2}" x2="{x + w}" y2="{y + h / 2}" stroke="#2B1D14" stroke-width="9"/>'
                 f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="#2B1D14" stroke-width="10"/>')
+    if kind == "door_chain":
+        # নিশির ডাক ২: closed wooden door with a hanging chain, cold light under it, three knock marks (no figure)
+        x, y, w, h = 470, 300, 190, 330
+        s = [f'<rect x="{x - 18}" y="{y - 18}" width="{w + 36}" height="{h + 18}" fill="#2B1D14" stroke="#111" stroke-width="7"/>',
+             f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#5D4037" stroke="#1A1A1A" stroke-width="6"/>']
+        for i in range(1, 4):
+            s.append(f'<line x1="{x + i * w / 4}" y1="{y + 6}" x2="{x + i * w / 4}" y2="{y + h - 6}" stroke="#3E2A1E" stroke-width="5"/>')
+        s.append(f'<rect x="{x - 10}" y="{y + h - 4}" width="{w + 20}" height="10" fill="#B8CCFF" opacity="0.85"/>')
+        cx, cy = x + w - 30, y + 120   # chain: hasp on door, links hanging to the frame
+        s.append(f'<rect x="{cx - 10}" y="{cy - 16}" width="22" height="32" rx="4" fill="#9E9E9E" stroke="#111" stroke-width="4"/>')
+        for k in range(5):
+            s.append(f'<ellipse cx="{cx + 8 + k * 9}" cy="{cy + 18 + k * 15}" rx="7" ry="10" fill="none" stroke="#BDBDBD" stroke-width="5"/>')
+        for k, (dx, dy) in enumerate(((-50, -10), (-30, 30), (-55, 70))):   # three knocks "ঠক"
+            s.append(f'<path d="M{x + w / 2 + dx - 20},{y + 110 + dy} l14,-6 M{x + w / 2 + dx - 20},{y + 122 + dy} l16,0 M{x + w / 2 + dx - 20},{y + 134 + dy} l14,6" stroke="#E8F0FF" stroke-width="5" stroke-linecap="round" opacity="0.8"/>')
+        return "".join(s)
     if kind == "banyan_loop":
         # banyan tree on a foggy night field, a dashed white loop of walking around it (কানাভুলো) — centred near (560,475)
         x, y = 560, 475
