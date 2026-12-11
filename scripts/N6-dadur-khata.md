@@ -43,7 +43,7 @@ desc:
 (নিশির ডাক — বাংলার লোককথা অনুযায়ী; গল্পটা কাল্পনিক।)
 খাতার ছেঁড়া পাতায় কী লেখা ছিল? কমেন্টে লেখো 👇
 পরের পর্ব: ঘুমের ঘোরে কে সাড়া দিল… — সাবস্ক্রাইব করে রাখো
-<music credit line exactly — Ghost Story>
+Music: "Ghost Story" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 #Shorts #BhuterCartoon #BanglaHorrorCartoon #BhuterGolpo #নিশিরডাক
 tags: নিশির ডাক, nishir daak, nishi daak, bhuter cartoon, bangla bhuter cartoon, bhuter golpo, bangla bhuter golpo, bangla horror cartoon, bangla horror story, bengali ghost story, ভূতের গল্প, ভূতের কার্টুন, horror cartoon, bhoot wala cartoon, nishir daak part 6
 
@@ -54,7 +54,7 @@ tags: নিশির ডাক, nishir daak, nishi daak, bhuter cartoon, bangla
 খাতার ছেঁড়া পাতায় কী লেখা ছিল? 👇
 পর্ব ৭ আসছে কাল সকালে — ফলো করে রাখো 🔔
 #নিশিরডাক #ভূতেরগল্প #BhuterCartoon #BanglaHorror #BengaliReels
-<music credit line exactly — Ghost Story>
+Music: "Ghost Story" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 
 ## Cover/thumbnail
 lamp light on an old yellow notebook "১৯৮২" with a torn last page; দাদু's scared face, dark window behind · words ["ছেঁড়া পাতা?"] red "ছেঁড়া" · `"layout":"bold"` + `"safe":"shorts"`.
