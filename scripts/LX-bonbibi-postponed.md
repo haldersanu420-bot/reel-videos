@@ -1,4 +1,5 @@
 # L3 — LONG (16:9, YouTube only) — "মামার দশ কেজি মধু আর মা বনবিবির গল্প!"
+> **স্থগিত (মালিক, ১১ ডিসেম্বর): রবি ১৩ ডিসের লম্বা স্লটে এখন নিশির ডাক L3। এই বনবিবি স্ক্রিপ্ট পরে, মালিক বললে।**
 Slot: **Sun 13 Dec 12:43** (midday producer). Script doctor, 9 Dec 2026 11:2x IST. Status: **FINAL SCRIPT — READY** (owner records the voice himself).
 Format: family COMEDY (owner 8 Dec 23:34 — LONG focus = রায়বাড়ির কমেডি) wrapped around the বনবিবি লোককথা from the strategist's plan. 55 lines, 554 spoken words (counted by script, tags excluded), ~4–4.5 min with 1 s gaps, 32 scenes, 5 chapters, twist at line 42 (72% of words).
 Badge: "রায়বাড়ি • পর্ব N" (next LONG number, long-video.md). `"aspect": "16:9"`. Voice = owner's own recording `voice/L3.mp3` only (no TTS by the producer).
