@@ -1,0 +1,13 @@
+{
+ "layout": "bold", "safe": "shorts", "ghost": true,
+ "lines": ["এসেছে, ফেরেনি?"],
+ "colors": {"ফেরেনি?": "#FF2A2A"},
+ "size": 62,
+ "scene": "village", "tint": "#050A1E", "tint_op": 0.5,
+ "chars": [
+  {"type": "daughter", "mood": "shock", "arm": "down", "x": 545, "scale": 0.9, "face": "right", "head_y": 480}
+ ],
+ "prop": "door_footprints", "prop_at": [720, 440], "prop_scale": 0.8,
+ "dark": 0.66, "glow": [745, 470], "glow_r": 300, "glow_color": "#C9D6FF", "side_shade": 0.55,
+ "tag": "নিশির ডাক • পর্ব ৩"
+}

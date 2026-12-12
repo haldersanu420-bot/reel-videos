@@ -160,6 +160,25 @@ def prop(kind):
         for k, (dx, dy) in enumerate(((-50, -10), (-30, 30), (-55, 70))):   # three knocks "ঠক"
             s.append(f'<path d="M{x + w / 2 + dx - 20},{y + 110 + dy} l14,-6 M{x + w / 2 + dx - 20},{y + 122 + dy} l16,0 M{x + w / 2 + dx - 20},{y + 134 + dy} l14,6" stroke="#E8F0FF" stroke-width="5" stroke-linecap="round" opacity="0.8"/>')
         return "".join(s)
+    if kind == "door_footprints":
+        # নিশির ডাক ৩: half-open door, loose chain, cold dawn light inside, bare footprints leading IN only (no figure)
+        x, y, w, h = 500, 270, 170, 320
+        s = [f'<rect x="{x - 18}" y="{y - 18}" width="{w + 36}" height="{h + 18}" fill="#2B1D14" stroke="#111" stroke-width="7"/>',
+             f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#C9D6FF" opacity="0.9"/>',
+             f'<path d="M{x},{y} L{x + 70},{y + 22} L{x + 70},{y + h - 10} L{x},{y + h} Z" fill="#5D4037" stroke="#1A1A1A" stroke-width="6"/>']
+        for k in range(5):   # chain hanging loose from the frame
+            s.append(f'<ellipse cx="{x + w + 4}" cy="{y + 110 + k * 15}" rx="7" ry="10" fill="none" stroke="#BDBDBD" stroke-width="5"/>')
+        def foot(fx, fy, sc, rot):
+            return (f'<g transform="translate({fx},{fy}) rotate({rot}) scale({sc})">'
+                    f'<ellipse cx="0" cy="0" rx="14" ry="26" fill="#0B0F1C" opacity="0.85"/>'
+                    + "".join(f'<circle cx="{tx}" cy="{ty}" r="{tr}" fill="#0B0F1C" opacity="0.85"/>' for tx, ty, tr in ((-9, -34, 5), (-2, -37, 4.5), (5, -36, 4), (11, -32, 3.5)))
+                    + '</g>')
+        for i in range(6):   # from bottom-right foreground up to the doorstep, alternating L/R, getting smaller
+            t = i / 5
+            fx = 640 + (x + w / 2 - 640) * t + (16 if i % 2 else -16) * (1 - 0.5 * t)
+            fy = 800 - (800 - (y + h + 14)) * t
+            s.append(foot(fx, fy, 1.15 - 0.6 * t, -25 * (1 - t)))
+        return "".join(s)
     if kind == "banyan_loop":
         # banyan tree on a foggy night field, a dashed white loop of walking around it (কানাভুলো) — centred near (560,475)
         x, y = 560, 475
