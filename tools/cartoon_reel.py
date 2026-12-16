@@ -656,6 +656,12 @@ def prop_svg(p, t, at, tap):
         out.append(pop(x, y, k, inner))
     elif kind == "svg":
         out.append(pop(p.get("cx", 540), p.get("cy", 900), k, p["svg"]))
+    elif kind == "wave":      # moving audio waveform (phone recording): {"x","y","w","h","n","color","voice": who makes it spike}
+        n, w0 = int(p.get("n", 21)), p.get("w", 300); lv = p.get("_lvl", 0.0); step = w0 / n
+        for i in range(n):
+            a = 0.10 + 0.06 * math.sin(t * 9 + i * 1.7) + lv * (0.45 + 0.55 * abs(math.sin(t * 17 + i * 2.3))) * math.sin(math.pi * (i + 0.5) / n)
+            hh = max(6, p.get("h", 200) * min(1.0, a))
+            out.append(f'<rect x="{p.get("x", 540) - w0/2 + i*step + step*0.2:.1f}" y="{p.get("y", 900) - hh/2:.1f}" width="{step*0.6:.1f}" height="{hh:.1f}" rx="{step*0.3:.1f}" fill="{p.get("color", "#0B5D3B")}"/>')
     elif kind == "hearts":
         kk = t - at
         for i, dx in enumerate((-60, 40, 120)):
@@ -1064,6 +1070,8 @@ class Show:
             until = self.word_time(si, p["until"], None) if p.get("until") is not None else None
             if t >= at and (until is None or t < until):
                 tap = self.word_time(si, p["tap"], None) if p.get("tap") is not None else None
+                if p["type"] == "wave":
+                    p = {**p, "_lvl": self.level(t) if sp is not None and sp["who"] == p.get("voice") else 0.0}
                 world.append(prop_svg(p, t, at, tap))
         # bubble for current spoken line (placed after the camera is known, in screen space)
         bub = None
