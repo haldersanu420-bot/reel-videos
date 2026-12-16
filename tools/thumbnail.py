@@ -179,6 +179,20 @@ def prop(kind):
             fy = 800 - (800 - (y + h + 14)) * t
             s.append(foot(fx, fy, 1.15 - 0.6 * t, -25 * (1 - t)))
         return "".join(s)
+    if kind == "phone_calling":
+        # নিশির ডাক ৪: big phone ringing "মা কলিং…" with empty signal bars (generic phone, no brand) — same as the reel's scene 1
+        x, y, w, h = 455, 285, 210, 380
+        s = [f'<g transform="rotate(5,{x + w / 2},{y + h / 2})">',
+             f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="30" fill="#111" stroke="#000" stroke-width="7"/>',
+             f'<rect x="{x + 13}" y="{y + 26}" width="{w - 26}" height="{h - 52}" rx="12" fill="#3A4F8C"/>']
+        for i in range(4):   # empty bars + red cross
+            bh = 10 + i * 7
+            s.append(f'<rect x="{x + 28 + i * 15}" y="{y + 70 - bh}" width="10" height="{bh}" fill="none" stroke="#DCE4FF" stroke-width="3"/>')
+        s.append(f'<path d="M{x + 100},{y + 46} l22,22 m0,-22 l-22,22" stroke="#FF2A2A" stroke-width="7" stroke-linecap="round"/>')
+        s.append(f'<circle cx="{x + w / 2}" cy="{y + 138}" r="46" fill="#5C6BC0" stroke="#DCE4FF" stroke-width="5"/>'
+                 + cr.txt(x + w / 2, y + 160, "মা", 60, "#FFFFFF", None, 0) + cr.txt(x + w / 2, y + 240, "কলিং…", 50, "#FFFFFF", None, 0))
+        s.append(f'<circle cx="{x + 60}" cy="{y + 302}" r="27" fill="#E53935"/><circle cx="{x + w - 60}" cy="{y + 302}" r="27" fill="#43A047"/></g>')
+        return "".join(s)
     if kind == "banyan_loop":
         # banyan tree on a foggy night field, a dashed white loop of walking around it (কানাভুলো) — centred near (560,475)
         x, y = 560, 475
@@ -326,6 +340,11 @@ def build_bold(spec):
     prop_svg = f'<g transform="translate({px},{py}) scale({ps}) translate(-560,-475)">{prop(spec["prop"])}</g>' if spec.get("prop") else ""
     if not spec.get("prop_front"):
         s.append(prop_svg)
+    if spec.get("shadow"):   # ghost: faceless shadow on a faintly lit wall behind the hero, {"x","y","scale"} (only a shadow, never a ghost body)
+        w_ = spec["shadow"]
+        s.append('<defs><radialGradient id="wl" cx="0.5" cy="0.4" r="0.5"><stop offset="0" stop-color="#8FA6E0" stop-opacity="0.75"/><stop offset="1" stop-color="#8FA6E0" stop-opacity="0"/></radialGradient></defs>'
+                 f'<g transform="translate({w_["x"]},{w_["y"]}) scale({w_.get("scale", 1)})"><ellipse cx="0" cy="90" rx="210" ry="300" fill="url(#wl)"/>'
+                 '<ellipse cx="0" cy="0" rx="52" ry="66" fill="#05070F"/><path d="M-16,50 L16,50 L20,84 Q84,96 92,170 L104,620 L-104,620 L-92,170 Q-84,96 -20,84 Z" fill="#05070F"/></g>')
     # characters: big busts, faces ~ 250–320 px
     marks = []
     for c in spec.get("chars", []):

@@ -1,0 +1,14 @@
+{
+ "layout": "bold", "safe": "shorts", "ghost": true,
+ "lines": ["কে ফোন করল?"],
+ "colors": {"ফোন": "#FF2A2A"},
+ "size": 72,
+ "scene": "night", "tint": "#050A1E", "tint_op": 0.6,
+ "shadow": {"x": 492, "y": 262, "scale": 0.85},
+ "chars": [
+  {"type": "uncle", "mood": "shock", "arm": "down", "x": 588, "scale": 0.9, "face": "right", "head_y": 480}
+ ],
+ "prop": "phone_calling", "prop_at": [757, 400], "prop_scale": 0.72, "prop_front": true,
+ "dark": 0.66, "glow": [735, 420], "glow_r": 340, "glow_color": "#9DB4FF", "side_shade": 0.35,
+ "tag": "নিশির ডাক • পর্ব ৪"
+}
