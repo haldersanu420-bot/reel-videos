@@ -43,7 +43,7 @@ desc:
 মেলা ভেঙে গেছে, দোকান বন্ধ, চারদিকে কুয়াশা। অথচ বাঁশের মাথার মাইক থেকে মায়ের গলা — "টুম্পা… বাড়ি আয়…"। মা তো বাড়িতে। দাদু হারিকেন তুলে দেখলেন, মাইকের তারটাই কাটা। তাহলে ডাকছে কে?
 (নিশির ডাক — বাংলার লোককথা অনুযায়ী; গল্পটা কাল্পনিক।)
 ফাঁকা জায়গায় কখনো চেনা গলা শুনেছ? কমেন্টে লেখো 👇
-পরের পর্ব: ঘড়িতে সকাল, বাইরে তবু রাত? — সাবস্ক্রাইব করে রাখো
+পরের পর্ব: ঘড়িতে সকাল, বাইরে তবু রাত? — পর্ব ২০ চাইলে কমেন্টে লেখো "২০", সাবস্ক্রাইব করে রাখো
 Music: "Echoes of Time" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 #Shorts #BhuterCartoon #BanglaHorrorCartoon #BhuterGolpo #নিশিরডাক
 tags: নিশির ডাক, nishir daak, nishi daak, bhuter cartoon, bangla bhuter cartoon, bhuter golpo, bangla bhuter golpo, bangla horror cartoon, bangla horror story, bengali ghost story, ভূতের গল্প, ভূতের কার্টুন, horror cartoon, bhoot wala cartoon, nishir daak part 19
@@ -54,7 +54,7 @@ tags: নিশির ডাক, nishir daak, nishi daak, bhuter cartoon, bangla
 ভাঙা মেলার কুয়াশায় মাইক ডাকছে "টুম্পা… বাড়ি আয়…" — অথচ মাইকের তারটাই কাটা!
 (বাংলার লোককথা অনুযায়ী, গল্পটা কাল্পনিক)
 ফাঁকা জায়গায় কখনো চেনা গলা শুনেছ? 👇
-পর্ব ২০ আসছে — ফলো করে রাখো 🔔
+পর্ব ২০ আসছে — চাইলে কমেন্টে লেখো "২০", ফলো করে রাখো 🔔
 #নিশিরডাক #ভূতেরগল্প #BhuterCartoon #BanglaHorror #BengaliReels
 Music: "Echoes of Time" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 

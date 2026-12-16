@@ -43,7 +43,7 @@ desc:
 কুয়াশার রাতে বারান্দায় বসে দাদু ডাক গুনছিলেন — নিশি তো দু'বারের বেশি ডাকে না। তবু এল তৃতীয় ডাক, টুম্পার গলায়… তারপর চতুর্থ! চতুর্থ ডাক মানে কী?
 (নিশির ডাক — বাংলার লোককথা অনুযায়ী; গল্পটা কাল্পনিক।)
 তুমি হলে চতুর্থ ডাকের পর কুয়াশার দিকে তাকাতে? কমেন্টে লেখো 👇
-পরের পর্ব: সবাই লেপে, তবু উঠোনে আগুন পোহায় কে? — সাবস্ক্রাইব করে রাখো
+পরের পর্ব: সবাই লেপে, তবু উঠোনে আগুন পোহায় কে? — পর্ব ১২ চাইলে কমেন্টে লেখো "১২", সাবস্ক্রাইব করে রাখো
 Music: "Ghost Story" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 #Shorts #BhuterCartoon #BanglaHorrorCartoon #BhuterGolpo #নিশিরডাক
 tags: নিশির ডাক, nishir daak, nishi daak, bhuter cartoon, bangla bhuter cartoon, bhuter golpo, bangla bhuter golpo, bangla horror cartoon, bangla horror story, bengali ghost story, ভূতের গল্প, ভূতের কার্টুন, horror cartoon, bhoot wala cartoon, nishir daak part 11
@@ -54,7 +54,7 @@ tags: নিশির ডাক, nishir daak, nishi daak, bhuter cartoon, bangla
 দাদু আঙুলে গুনছিলেন — তৃতীয় ডাক টুম্পার গলায়, অথচ টুম্পা ঘুমিয়ে। তারপর চতুর্থ… বাবলুর গলায়।
 (বাংলার লোককথা অনুযায়ী, গল্পটা কাল্পনিক)
 তুমি হলে চতুর্থ ডাকের পর কুয়াশার দিকে তাকাতে? 👇
-পর্ব ১২ আসছে — ফলো করে রাখো 🔔
+পর্ব ১২ আসছে — চাইলে কমেন্টে লেখো "১২", ফলো করে রাখো 🔔
 #নিশিরডাক #ভূতেরগল্প #BhuterCartoon #BanglaHorror #BengaliReels
 Music: "Ghost Story" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 

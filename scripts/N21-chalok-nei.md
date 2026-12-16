@@ -42,7 +42,7 @@ desc:
 কুয়াশা ফুঁড়ে একটা বাস এসে দাঁড়াল। আলো জ্বলছে, চালকের সিট ফাঁকা, আর ভেতর থেকে বাবার গলা — "টুম্পা… উঠে আয়…"। অথচ ফোনে বাবা বলছেন, তিনি বাড়িতে। তাহলে বাসে কে? আর পেছনের সিটে ওরা কারা?
 (নিশির ডাক — বাংলার লোককথা অনুযায়ী; গল্পটা কাল্পনিক।)
 তুমি হলে ওই বাসে উঠতে? কমেন্টে লেখো 👇
-পরের পর্ব: পেছনের সিটে যারা বসে, তারা কারা? — সাবস্ক্রাইব করে রাখো
+পরের পর্ব: পেছনের সিটে যারা বসে, তারা কারা? — পর্ব ২২ চাইলে কমেন্টে লেখো "২২", সাবস্ক্রাইব করে রাখো
 Music: "Lost Frontier" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 #Shorts #BhuterCartoon #BanglaHorrorCartoon #BhuterGolpo #নিশিরডাক
 tags: নিশির ডাক, nishir daak, nishi daak, bhuter cartoon, bangla bhuter cartoon, bhuter golpo, bangla bhuter golpo, bangla horror cartoon, bangla horror story, bengali ghost story, ভূতের গল্প, ভূতের কার্টুন, horror cartoon, bhoot wala cartoon, nishir daak part 21
@@ -53,7 +53,7 @@ tags: নিশির ডাক, nishir daak, nishi daak, bhuter cartoon, bangla
 কুয়াশায় ফাঁকা বাস ডাকছে "উঠে আয়…" — অথচ বাবা তো বাড়িতে, ফোনের ওপারে!
 (বাংলার লোককথা অনুযায়ী, গল্পটা কাল্পনিক)
 তুমি হলে ওই বাসে উঠতে? 👇
-পর্ব ২২ আসছে — ফলো করে রাখো 🔔
+পর্ব ২২ আসছে — চাইলে কমেন্টে লেখো "২২", ফলো করে রাখো 🔔
 #নিশিরডাক #ভূতেরগল্প #BhuterCartoon #BanglaHorror #BengaliReels
 Music: "Lost Frontier" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 

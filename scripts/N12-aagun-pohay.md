@@ -41,7 +41,7 @@ desc:
 শীতের রাতে চতুর্থ ডাকের পর সবাই লেপের তলায় — অথচ উঠোনে খড়ের আগুনে দুটো হাত সেঁকছে কেউ। আর সেই হাতে দাদুর আংটি! দাদু তো ঘরে… তাহলে ওটা কে?
 (নিশির ডাক — বাংলার লোককথা অনুযায়ী; গল্পটা কাল্পনিক।)
 শীতের রাতে উঠোনে আগুন জ্বলতে দেখলে তুমি জানলা খুলতে? কমেন্টে লেখো 👇
-পরের পর্ব: দাদু ঘরে, তবু ছাইয়ে দাদুর আংটি? — সাবস্ক্রাইব করে রাখো
+পরের পর্ব: দাদু ঘরে, তবু ছাইয়ে দাদুর আংটি? — পর্ব ১৩ চাইলে কমেন্টে লেখো "১৩", সাবস্ক্রাইব করে রাখো
 Music: "Darkest Child" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 #Shorts #BhuterCartoon #BanglaHorrorCartoon #BhuterGolpo #নিশিরডাক
 tags: নিশির ডাক, nishir daak, nishi daak, bhuter cartoon, bangla bhuter cartoon, bhuter golpo, bangla bhuter golpo, bangla horror cartoon, bangla horror story, bengali ghost story, ভূতের গল্প, ভূতের কার্টুন, horror cartoon, bhoot wala cartoon, nishir daak part 12
@@ -52,7 +52,7 @@ tags: নিশির ডাক, nishir daak, nishi daak, bhuter cartoon, bangla
 খড়ের আগুনে শুধু দুটো হাত — আর একটা হাতে দাদুর আংটি। অথচ দাদু লেপের তলায়।
 (বাংলার লোককথা অনুযায়ী, গল্পটা কাল্পনিক)
 তুমি হলে জানলা খুলে দেখতে? 👇
-পর্ব ১৩ আসছে — ফলো করে রাখো 🔔
+পর্ব ১৩ আসছে — চাইলে কমেন্টে লেখো "১৩", ফলো করে রাখো 🔔
 #নিশিরডাক #ভূতেরগল্প #BhuterCartoon #BanglaHorror #BengaliReels
 Music: "Darkest Child" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 

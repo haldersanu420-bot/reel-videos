@@ -44,7 +44,7 @@ desc:
 ঘড়িতে সকাল সাতটা, দাদুর হাতঘড়িতেও তাই। অথচ আকাশ কুচকুচে কালো, আর ঘড়ির কাঁটা ঘুরছে উল্টো দিকে। দূর অন্ধকার থেকে দাদুরই গলায় কে যেন বলল, "ভোর… আজ হবে না…"। দাদু তো পাশেই চুপ করে বসে। তাহলে ওটা কে?
 (নিশির ডাক — বাংলার লোককথা অনুযায়ী; গল্পটা কাল্পনিক।)
 তুমি হলে এখন কী করতে? কমেন্টে লেখো 👇
-পরের পর্ব: কুয়াশার ভেতর একটা বাস আসছে… চালক কই? — সাবস্ক্রাইব করে রাখো
+পরের পর্ব: কুয়াশার ভেতর একটা বাস আসছে… চালক কই? — পর্ব ২১ চাইলে কমেন্টে লেখো "২১", সাবস্ক্রাইব করে রাখো
 Music: "Ghost Story" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 #Shorts #BhuterCartoon #BanglaHorrorCartoon #BhuterGolpo #নিশিরডাক
 tags: নিশির ডাক, nishir daak, nishi daak, bhuter cartoon, bangla bhuter cartoon, bhuter golpo, bangla bhuter golpo, bangla horror cartoon, bangla horror story, bengali ghost story, ভূতের গল্প, ভূতের কার্টুন, horror cartoon, bhoot wala cartoon, nishir daak part 20
@@ -55,7 +55,7 @@ tags: নিশির ডাক, nishir daak, nishi daak, bhuter cartoon, bangla
 বছরের সবচেয়ে লম্বা রাত… ঘড়ির কাঁটা ঘুরছে উল্টো, আর অন্ধকার থেকে কে যেন বলছে "ভোর… আজ হবে না…"
 (বাংলার লোককথা অনুযায়ী, গল্পটা কাল্পনিক)
 তুমি হলে এখন কী করতে? 👇
-পর্ব ২১ আসছে — ফলো করে রাখো 🔔
+পর্ব ২১ আসছে — চাইলে কমেন্টে লেখো "২১", ফলো করে রাখো 🔔
 #নিশিরডাক #ভূতেরগল্প #BhuterCartoon #BanglaHorror #BengaliReels
 Music: "Ghost Story" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 **If it is NOT posted on 21 Dec:** replace "বছরের সবচেয়ে লম্বা রাত…" with "শীতের লম্বা রাত…" (the date claim is true only for that night).

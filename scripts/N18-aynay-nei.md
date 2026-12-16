@@ -42,7 +42,7 @@ desc:
 রাতের বারান্দায় ঢাকা দেওয়া আয়নার চাদর নিজে থেকেই খসে পড়ল। আয়নায় দাদু আছেন, টুম্পা নেই — অথচ দাদু তার হাত ধরেই দাঁড়িয়ে। তখনই পেছন থেকে টুম্পার গলা। তাহলে দাদু কার হাত ধরে আছেন?
 (নিশির ডাক — বাংলার লোককথা অনুযায়ী; গল্পটা কাল্পনিক।)
 তুমি হলে পেছনে ফিরে তাকাতে? কমেন্টে লেখো 👇
-পরের পর্ব: ভাঙা মেলার মাইকে কার গলা? — সাবস্ক্রাইব করে রাখো
+পরের পর্ব: ভাঙা মেলার মাইকে কার গলা? — পর্ব ১৯ চাইলে কমেন্টে লেখো "১৯", সাবস্ক্রাইব করে রাখো
 Music: "Night Vigil" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 #Shorts #BhuterCartoon #BanglaHorrorCartoon #BhuterGolpo #নিশিরডাক
 tags: নিশির ডাক, nishir daak, nishi daak, bhuter cartoon, bangla bhuter cartoon, bhuter golpo, bangla bhuter golpo, bangla horror cartoon, bangla horror story, bengali ghost story, ভূতের গল্প, ভূতের কার্টুন, horror cartoon, bhoot wala cartoon, nishir daak part 18
@@ -53,7 +53,7 @@ tags: নিশির ডাক, nishir daak, nishi daak, bhuter cartoon, bangla
 আয়নায় দাদুর মুঠো ফাঁকা… আর ঠিক তখনই পেছন থেকে টুম্পার গলা!
 (বাংলার লোককথা অনুযায়ী, গল্পটা কাল্পনিক)
 তুমি হলে পেছনে ফিরে তাকাতে? 👇
-পর্ব ১৯ আসছে — ফলো করে রাখো 🔔
+পর্ব ১৯ আসছে — চাইলে কমেন্টে লেখো "১৯", ফলো করে রাখো 🔔
 #নিশিরডাক #ভূতেরগল্প #BhuterCartoon #BanglaHorror #BengaliReels
 Music: "Night Vigil" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 
