@@ -1004,6 +1004,17 @@ class Show:
                             state[cid]["_hop_t"] = s["s"]
                         state[cid].update(ch)
         world = [bg(sc.get("bg", "room"), sc.get("dim", 0))]
+        # props marked "behind": true (wall shadows…) go between background and characters; optional
+        # "sway": degrees (rocks round "pivot" [x, y]) and "slide": [dx, dy, seconds] (glides in from that offset)
+        for p in (q for q in sc.get("props", []) if q.get("behind")):
+            at = self.word_time(si, p.get("at", -1), s0)
+            until = self.word_time(si, p["until"], None) if p.get("until") is not None else None
+            if t >= at and (until is None or t < until):
+                px, py = p.get("pivot", [540, FLOOR])
+                a = float(p.get("sway", 0)) * math.sin(t * 2.6 + px * 0.01)
+                sdx, sdy, sd = p.get("slide", [0, 0, 1])
+                k = 1 - ease_io((t - at) / max(0.05, sd))
+                world.append(f'<g transform="translate({sdx*k:.1f},{sdy*k:.1f}) rotate({a:.2f},{px},{py})">{p["svg"]}</g>')
         # characters
         pos = {}
         for c in sc.get("chars", []):
@@ -1048,7 +1059,7 @@ class Show:
                 if not state[c["id"]].get("enter") or lt > 0.6:
                     world.append(name_tag(x, FLOOR + 110, lab))
         # props
-        for p in sc.get("props", []):
+        for p in (q for q in sc.get("props", []) if not q.get("behind")):
             at = self.word_time(si, p.get("at", 0.15), s0 + 0.15)
             until = self.word_time(si, p["until"], None) if p.get("until") is not None else None
             if t >= at and (until is None or t < until):
