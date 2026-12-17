@@ -66,3 +66,4 @@ Whole-reel background: top-level `"ambience": "amb_village"` (+ optional `"ambie
 - Ambience (30 s loops): amb_village, amb_birds, amb_night, amb_room, amb_city, amb_river
 
 - sfx/knock_wood.ogg — synthesized in-house with ffmpeg (sine + brown noise), 9 Dec 2026; no credit needed.
+- sfx/fire_crackle.ogg — synthesized in-house with Python (noise), 17 Dec 2026; no credit needed.
