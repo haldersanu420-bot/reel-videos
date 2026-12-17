@@ -41,7 +41,7 @@ desc:
 লোডশেডিংয়ের রাতে টর্চ জ্বেলে বাবা দেখলেন — টুম্পার খাটের তলায় ধুলোয় একটা মানুষের শোয়ার দাগ, পাশে মায়ের হারানো শাল। কেউ সারারাত ওখানে শুয়ে ছিল… আর দাগটা বেরিয়ে গেছে আলমারির দিকে। ভেতরে কী?
 (নিশির ডাক — বাংলার লোককথা অনুযায়ী; গল্পটা কাল্পনিক।)
 রাতে খাটের তলায় তাকাতে তোমার ভয় লাগে? কমেন্টে লেখো 👇
-পরের পর্ব: আলমারির আয়নায় কে? — সাবস্ক্রাইব করে রাখো
+পরের পর্ব: আলমারির আয়নায় কে? — পর্ব ১৭ চাইলে কমেন্টে লেখো "১৭", সাবস্ক্রাইব করে রাখো
 Music: "Ghost Story" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 #Shorts #BhuterCartoon #BanglaHorrorCartoon #BhuterGolpo #নিশিরডাক
 tags: নিশির ডাক, nishir daak, nishi daak, bhuter cartoon, bangla bhuter cartoon, bhuter golpo, bangla bhuter golpo, bangla horror cartoon, bangla horror story, bengali ghost story, ভূতের গল্প, ভূতের কার্টুন, horror cartoon, bhoot wala cartoon, nishir daak part 16

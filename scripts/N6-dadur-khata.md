@@ -42,7 +42,7 @@ desc:
 টুম্পা দাদুর ১৯৮২-র খাতায় পড়ল "নিশি আমায় তিন রাত ডেকেছিল" — শেষ পাতাটা ছেঁড়া। আজও তো তৃতীয় রাত… আর বাইরে থেকে দাদুর গলায় কে ডাকল বাবাকে?
 (নিশির ডাক — বাংলার লোককথা অনুযায়ী; গল্পটা কাল্পনিক।)
 খাতার ছেঁড়া পাতায় কী লেখা ছিল? কমেন্টে লেখো 👇
-পরের পর্ব: ঘুমের ঘোরে কে সাড়া দিল… — সাবস্ক্রাইব করে রাখো
+পরের পর্ব: ঘুমের ঘোরে কে সাড়া দিল… — পর্ব ৭ চাইলে কমেন্টে লেখো "৭", সাবস্ক্রাইব করে রাখো
 Music: "Ghost Story" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 #Shorts #BhuterCartoon #BanglaHorrorCartoon #BhuterGolpo #নিশিরডাক
 tags: নিশির ডাক, nishir daak, nishi daak, bhuter cartoon, bangla bhuter cartoon, bhuter golpo, bangla bhuter golpo, bangla horror cartoon, bangla horror story, bengali ghost story, ভূতের গল্প, ভূতের কার্টুন, horror cartoon, bhoot wala cartoon, nishir daak part 6

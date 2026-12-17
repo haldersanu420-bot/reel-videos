@@ -43,7 +43,7 @@ desc:
 লোডশেডিংয়ের রাত, ঘষা কাচে বাইরে থেকে কেউ আঙুল দিয়ে লিখছে "বাবলু"। সঙ্গে দাদুর কাশি — অথচ দাদু ওদের পাশেই অঘোরে ঘুমোচ্ছেন। তারপর নিচে নতুন লেখা শুরু হল, "টু…"। এবার কার নাম?
 (নিশির ডাক — বাংলার লোককথা অনুযায়ী; গল্পটা কাল্পনিক।)
 রাতে জানলার কাচে কখনো অদ্ভুত কিছু দেখেছ? কমেন্টে লেখো 👇
-পরের পর্ব: এবার টুম্পার পালা? — সাবস্ক্রাইব করে রাখো
+পরের পর্ব: এবার টুম্পার পালা? — পর্ব ১৫ চাইলে কমেন্টে লেখো "১৫", সাবস্ক্রাইব করে রাখো
 Music: "Echoes of Time" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 #Shorts #BhuterCartoon #BanglaHorrorCartoon #BhuterGolpo #নিশিরডাক
 tags: নিশির ডাক, nishir daak, nishi daak, bhuter cartoon, bangla bhuter cartoon, bhuter golpo, bangla bhuter golpo, bangla horror cartoon, bangla horror story, bengali ghost story, ভূতের গল্প, ভূতের কার্টুন, horror cartoon, bhoot wala cartoon, nishir daak part 14

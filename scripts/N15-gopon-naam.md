@@ -43,7 +43,7 @@ desc:
 নিশির হাত থেকে বাঁচাতে দাদু টুম্পার একটা গোপন নাম রাখলেন — শুধু ঘরের চারজন জানে। তবু রাতে দরজার বাইরে মায়ের গলায় সেই নামেই ডাক এল… অথচ মা ঘরের ভেতরেই। তাহলে ঘরের ভেতর কে শুনছিল?
 (নিশির ডাক — বাংলার লোককথা অনুযায়ী; গল্পটা কাল্পনিক।)
 তোমার বাড়িতে রাতে নাম ধরে ডাকা নিয়ে কোনো নিষেধ আছে? কমেন্টে লেখো 👇
-পরের পর্ব: খাটের তলায় কে? — সাবস্ক্রাইব করে রাখো
+পরের পর্ব: খাটের তলায় কে? — পর্ব ১৬ চাইলে কমেন্টে লেখো "১৬", সাবস্ক্রাইব করে রাখো
 Music: "Lost Frontier" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 #Shorts #BhuterCartoon #BanglaHorrorCartoon #BhuterGolpo #নিশিরডাক
 tags: নিশির ডাক, nishir daak, nishi daak, bhuter cartoon, bangla bhuter cartoon, bhuter golpo, bangla bhuter golpo, bangla horror cartoon, bangla horror story, bengali ghost story, ভূতের গল্প, ভূতের কার্টুন, horror cartoon, bhoot wala cartoon, nishir daak part 15

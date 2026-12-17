@@ -41,7 +41,7 @@ desc:
 আগুন নিভে গেছে, ছাই ঠান্ডা — অথচ ছাইয়ের মধ্যে দাদুর আংটি এখনো গরম। দাদুর চাদরে উঠোনের ছাই, কিন্তু দাদুর কিছুই মনে নেই। তাহলে কাল রাতে উঠোনে কে গিয়েছিল?
 (নিশির ডাক — বাংলার লোককথা অনুযায়ী; গল্পটা কাল্পনিক।)
 তুমি কখনো ঘুমের ঘোরে কারো ডাকে সাড়া দিয়েছ? কমেন্টে লেখো 👇
-পরের পর্ব: দাদু কাকে সাড়া দিয়েছিলেন? — সাবস্ক্রাইব করে রাখো
+পরের পর্ব: দাদু কাকে সাড়া দিয়েছিলেন? — পর্ব ১৪ চাইলে কমেন্টে লেখো "১৪", সাবস্ক্রাইব করে রাখো
 Music: "Night Vigil" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 #Shorts #BhuterCartoon #BanglaHorrorCartoon #BhuterGolpo #নিশিরডাক
 tags: নিশির ডাক, nishir daak, nishi daak, bhuter cartoon, bangla bhuter cartoon, bhuter golpo, bangla bhuter golpo, bangla horror cartoon, bangla horror story, bengali ghost story, ভূতের গল্প, ভূতের কার্টুন, horror cartoon, bhoot wala cartoon, nishir daak part 13

@@ -45,7 +45,7 @@ desc:
 সারারাত ফোনে রেকর্ডিং চালিয়ে রেখেছিল টুম্পা — দু'বার বাবলুর গলায় ডাক, আর তৃতীয়বার… টুম্পার নিজের গলায়! তৃতীয় ডাকটা কার?
 (নিশির ডাক — বাংলার লোককথা অনুযায়ী; গল্পটা কাল্পনিক।)
 তুমি হলে এই রেকর্ডিং আবার শুনতে? কমেন্টে লেখো 👇
-পরের পর্ব: দু'বারে থামে… এবার ডাকল চারবার — সাবস্ক্রাইব করে রাখো
+পরের পর্ব: দু'বারে থামে… এবার ডাকল চারবার — পর্ব ১১ চাইলে কমেন্টে লেখো "১১", সাবস্ক্রাইব করে রাখো
 Music: "Echoes of Time" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 #Shorts #BhuterCartoon #BanglaHorrorCartoon #BhuterGolpo #নিশিরডাক
 tags: নিশির ডাক, nishir daak, nishi daak, bhuter cartoon, bangla bhuter cartoon, bhuter golpo, bangla bhuter golpo, bangla horror cartoon, bangla horror story, bengali ghost story, ভূতের গল্প, ভূতের কার্টুন, horror cartoon, bhoot wala cartoon, nishir daak part 10

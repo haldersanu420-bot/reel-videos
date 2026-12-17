@@ -42,7 +42,7 @@ desc:
 সবাই পাশে ঘুমিয়ে, অথচ জানলার বাইরে মা আর টুম্পার গলায় কে ডাকছে বাবলুকে? ঘুমের ঘোরে বাবলু সাড়া দিয়ে ফেলল… এবার কী হবে?
 (নিশির ডাক — বাংলার লোককথা অনুযায়ী; গল্পটা কাল্পনিক।)
 তুমি কখনো ঘুমের মধ্যে কারো ডাকে সাড়া দিয়েছ? কমেন্টে লেখো — আর পর্ব ৮ চাইলে লেখো "৮" 👇
-পরের পর্ব: সকালে বাবলুর পায়ে শিশির… — সাবস্ক্রাইব করে রাখো
+পরের পর্ব: সকালে বাবলুর পায়ে শিশির… — পর্ব ৮ চাইলে কমেন্টে লেখো "৮", সাবস্ক্রাইব করে রাখো
 Music: "Darkest Child" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 #Shorts #BhuterCartoon #BanglaHorrorCartoon #BhuterGolpo #নিশিরডাক
 tags: নিশির ডাক, nishir daak, nishi daak, bhuter cartoon, bangla bhuter cartoon, bhuter golpo, bangla bhuter golpo, bangla horror cartoon, bangla horror story, bengali ghost story, ভূতের গল্প, ভূতের কার্টুন, horror cartoon, bhoot wala cartoon, nishir daak part 7

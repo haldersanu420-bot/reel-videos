@@ -42,7 +42,7 @@ desc:
 নিশির রাতে দাদু সবাইকে এক ঘরে হারিকেনের আলোয় বসালেন — কিন্তু তিনজনের দেয়ালে ছায়া চারটে! চার নম্বর ছায়াটা কার?
 (নিশির ডাক — বাংলার লোককথা অনুযায়ী; গল্পটা কাল্পনিক।)
 তুমি হলে আলো নিভে গেলে কী করতে? কমেন্টে লেখো 👇
-পরের পর্ব: সারারাত ফোনে রেকর্ডিং চলল… তাতে কার গলা? — সাবস্ক্রাইব করে রাখো
+পরের পর্ব: সারারাত ফোনে রেকর্ডিং চলল… তাতে কার গলা? — পর্ব ১০ চাইলে কমেন্টে লেখো "১০", সাবস্ক্রাইব করে রাখো
 Music: "Night Vigil" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 #Shorts #BhuterCartoon #BanglaHorrorCartoon #BhuterGolpo #নিশিরডাক
 tags: নিশির ডাক, nishir daak, nishi daak, bhuter cartoon, bangla bhuter cartoon, bhuter golpo, bangla bhuter golpo, bangla horror cartoon, bangla horror story, bengali ghost story, ভূতের গল্প, ভূতের কার্টুন, horror cartoon, bhoot wala cartoon, nishir daak part 9

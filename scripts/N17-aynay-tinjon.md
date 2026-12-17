@@ -41,7 +41,7 @@ desc:
 কুয়াশার ভোরে মা আলমারি খুলতেই আয়নায় টুম্পা দেখল — ঘরে ওরা দুজন, আয়নায় তিনজন। মায়ের ঠিক পেছনে একটা কালো ছায়া, দুটো চোখ। দাদু আয়না ঢেকে দিলেন… তখন চাদরের ওপার থেকে মায়ের গলা। ওটা কে?
 (নিশির ডাক — বাংলার লোককথা অনুযায়ী; গল্পটা কাল্পনিক।)
 রাতে আয়নার দিকে তাকাতে তোমার কখনো ভয় লেগেছে? কমেন্টে লেখো 👇
-পরের পর্ব: চাদরের ওপারে কে? — সাবস্ক্রাইব করে রাখো
+পরের পর্ব: দাদু হাত ধরে হাঁটছেন, অথচ রাস্তায় টুম্পার পায়ের ছাপ নেই — পর্ব ১৮ চাইলে কমেন্টে লেখো "১৮", সাবস্ক্রাইব করে রাখো
 Music: "Darkest Child" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 #Shorts #BhuterCartoon #BanglaHorrorCartoon #BhuterGolpo #নিশিরডাক
 tags: নিশির ডাক, nishir daak, nishi daak, bhuter cartoon, bangla bhuter cartoon, bhuter golpo, bangla bhuter golpo, bangla horror cartoon, bangla horror story, bengali ghost story, ভূতের গল্প, ভূতের কার্টুন, horror cartoon, bhoot wala cartoon, nishir daak part 17
