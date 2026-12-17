@@ -116,3 +116,7 @@ Proof lines used: yt_search 7–8 Dec (খেজুর রস cartoon 1.3 L; ট
 - N23 · H4 "আমরা বাইরে, ঘরে তবু আমরাই বসে?!" · cliff মা: "আমার টুম্পা… কোনটা?" · 18 words, scripts/N23-ghore-amrai.md (d83abdb) · 28/30 (Gemini 27)
 - N24 plan (strategist 16 Dec) · H2 "ছবিতে ছিলাম ৬ জন, আজ গুনে ৭?!" · cliff দাদু: "তাহলে ও… এখন কোথায়?" · count n=2 own; photo = অনুমান
 - N25 plan (strategist 16 Dec) · H5 "ভিডিও কলে মামা, পেছনে আমাদেরই দরজা?!" · cliff মামা: "দরজা… খুলিস না…" · প্রমাণ: CBXBlZN8YwU 2.9K/d + N4 FB 6.4K
+
+## Moved 17 Dec 2026 19:10 IST (evening producer — full lines of N9 + N10; the log keeps short lines)
+- 2026-12-16 morning · নিশির ডাক পর্ব ৯ (N9) · posted FB+IG (morning) · FB 107216060824227_1810851214382652 (video 2194529751185346) 10:00 · IG: 18144063037626535 10:15 · YT: queue · 14.2 s, 4 scenes · voice: EL v4 Bhumi G/Dadu/Bunty (+Nishi echo), ~80 cr · music Night Vigil 0.08 · qc PASS (-16.1 LUFS) · retention_check PASS (sound 0.00 s, still 0.5 s, loop 0.88, Y 56) · spec scripts/specs/N9-spec-maker.py (a22aa2d; new "behind"/"sway"/"slide" wall-shadow props)
+- 2026-12-16 evening · নিশির ডাক পর্ব ১০ (N10) · posted FB+IG (evening) · FB 107216060824227_1811266244341149 (video 2327324867826589) 18:50 · IG: 17998839291062164 19:05 · YT: queue · 15.6 s, 4 scenes · voice: EL v4 Bunty + Bhumi G (Nishi echo + phone filter), 88 cr · music Echoes of Time 0.08 · qc PASS (-13.9 LUFS) · retention_check PASS (sound 0.00 s, still 0.3 s, loop 0.96, Y 54) · spec scripts/specs/N10-spec-maker.py (f55cb0e; new "wave" prop)
