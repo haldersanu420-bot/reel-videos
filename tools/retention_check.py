@@ -2,7 +2,8 @@
 """Retention gate for "নিশির ডাক" Shorts (owner 9 Dec 2026: average view must reach 70–80%).
 Run on the FINAL watermarked MP4, after tools/qc.py, before Facebook/Instagram/YouTube:
 
-  python3 tools/retention_check.py videos/<file>.mp4
+  python3 tools/retention_check.py videos/<file>.mp4            # ghost, 7–20 s
+  python3 tools/retention_check.py videos/<file>.mp4 --torko    # morning debate, 30–75 s
 
 FAIL (exit 1) = fix and render again; never post a FAIL. WARN = fix if you can, else one line in the log.
 Checks (all free, ffmpeg only):
@@ -46,12 +47,13 @@ def frame_luma(f, t):
     return float(m.group(1)) if m else -1
 
 
-def main(f):
+def main(f, torko=False):
     fails, warns, info = [], [], []
     dur = duration(f)
     info.append(f"length {dur:.1f} s")
-    if not 7.0 <= dur <= 20.5:
-        fails.append(f"length {dur:.1f} s — Season 1 reels must be 7–20 s (cut words/scenes, never speed up the voice)")
+    lo, hi = (30.0, 75.0) if torko else (7.0, 20.5)   # --torko = morning debate reel (rules/torko-series.md)
+    if not lo <= dur <= hi:
+        fails.append(f"length {dur:.1f} s — must be {lo:.0f}–{hi:.0f} s (cut words/scenes, never speed up the voice)")
 
     t0 = first_sound(f, -45)
     t1 = first_sound(f, -24)
@@ -116,7 +118,8 @@ def main(f):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    files = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if len(files) != 1:
         print(__doc__)
         sys.exit(2)
-    sys.exit(main(sys.argv[1]))
+    sys.exit(main(files[0], "--torko" in sys.argv))

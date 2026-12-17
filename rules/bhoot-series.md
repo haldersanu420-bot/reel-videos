@@ -1,5 +1,8 @@
 # শর্টস = খাঁটি বাংলা ভূতের গল্প — সিরিজ "নিশির ডাক" (মালিক, ৯ ডিসেম্বর ২০২৬ ০০:৩২)
 
+**🔴 মালিক, ১৭ ডিসেম্বর ১৪:০০ (সবচেয়ে নতুন): এই ফাইল এখন শুধু সন্ধ্যার রিল + YouTube Shorts-এর। রোজ সকালের FB/IG রিল = রাজনীতি/খবরের তর্ক → `rules/torko-series.md` পড়ো, সকালে সেটাই জিতবে (prompt-এ "next নিশির ডাক episode" বা "only ghost" লেখা থাকলেও)। ভূতের পর্ব দিনে ১টা, সন্ধ্যায়।**
+OWNER 17 Dec: MORNING FB/IG reel = political debate, rules/torko-series.md wins there. This file = EVENING reel + YouTube Shorts only.
+
 **এই ফাইল শর্টসের (Facebook/Instagram/YouTube রিল) জন্য সবার উপরে।** `rules/shorts-make.md`, `rules/publish.md` §৯ (SEO), `rules/strategy.md` §৬ বা কোনো এজেন্টের prompt-এর সাথে না মিললে **এই ফাইল জিতবে**। লম্বা ভিডিওর নিয়ম (`rules/long-video.md`) আগের মতোই।
 This file overrides shorts-make / publish SEO / strategy / any task prompt for Shorts. LONG videos unchanged.
 
