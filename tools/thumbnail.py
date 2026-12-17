@@ -193,6 +193,31 @@ def prop(kind):
                  + cr.txt(x + w / 2, y + 160, "মা", 60, "#FFFFFF", None, 0) + cr.txt(x + w / 2, y + 240, "কলিং…", 50, "#FFFFFF", None, 0))
         s.append(f'<circle cx="{x + 60}" cy="{y + 302}" r="27" fill="#E53935"/><circle cx="{x + w - 60}" cy="{y + 302}" r="27" fill="#43A047"/></g>')
         return "".join(s)
+    if kind == "seven_plates":
+        # নিশির ডাক ৫: six empty steel plates on the dinner floor + a 7th in front with rice already served; dark window with two eye-glints
+        x, y = 560, 475
+        s = [f'<rect x="{x - 700}" y="{y - 22}" width="1400" height="400" fill="#4A2E1C"/>',
+             f'<path d="M{x - 700},{y - 22} H{x + 700}" stroke="#1A1A1A" stroke-width="6"/>']
+        wx, wy, ww, wh = x + 66, y - 340, 124, 190   # window
+        s.append(f'<rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" fill="#0A1230" stroke="#3B2A1E" stroke-width="12"/>')
+        for k in (0.2, 0.8):
+            s.append(f'<path d="M{wx + ww * k:.0f},{wy} v{wh}" stroke="#3B2A1E" stroke-width="5"/>')
+        for ex in (-15, 15):
+            s.append(f'<ellipse cx="{wx + ww / 2 + ex}" cy="{wy + 95}" rx="11" ry="8" fill="#FFFFFF"/>')
+        def plate(cx, cy, r, rice=False):
+            o = (f'<ellipse cx="{cx}" cy="{cy + r * 0.10:.0f}" rx="{r * 1.05:.0f}" ry="{r * 0.42:.0f}" fill="#000" opacity="0.45"/>'
+                 f'<ellipse cx="{cx}" cy="{cy}" rx="{r}" ry="{r * 0.38:.0f}" fill="#D5DCE3" stroke="#1A1A1A" stroke-width="5"/>'
+                 f'<ellipse cx="{cx}" cy="{cy + 1}" rx="{r * 0.74:.0f}" ry="{r * 0.25:.0f}" fill="#9FAAB5"/>')
+            if rice:
+                o += (f'<path d="M{cx - r * 0.62:.0f},{cy + 3} Q{cx - r * 0.45:.0f},{cy - r * 0.62:.0f} {cx},{cy - r * 0.66:.0f} Q{cx + r * 0.45:.0f},{cy - r * 0.62:.0f} {cx + r * 0.62:.0f},{cy + 3} Q{cx},{cy + r * 0.24:.0f} {cx - r * 0.62:.0f},{cy + 3} Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="5"/>'
+                      + "".join(f'<path d="M{cx + r * a:.0f},{cy - r * b:.0f} l8,-4" stroke="#B8BEC6" stroke-width="4" stroke-linecap="round"/>' for a, b in ((-0.35, 0.12), (-0.12, 0.4), (0.08, 0.18), (0.3, 0.3), (-0.2, 0.02), (0.25, 0.02))))
+            return o
+        for cx in (x - 128, x, x + 128):
+            s.append(plate(cx, y + 18, 52))
+        for cx in (x - 130, x, x + 130):
+            s.append(plate(cx, y + 66, 56))
+        s.append(plate(x, y + 148, 98, True))
+        return "".join(s)
     if kind == "banyan_loop":
         # banyan tree on a foggy night field, a dashed white loop of walking around it (কানাভুলো) — centred near (560,475)
         x, y = 560, 475

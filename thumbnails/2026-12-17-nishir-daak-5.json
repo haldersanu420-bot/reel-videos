@@ -1,0 +1,13 @@
+{
+ "layout": "bold", "safe": "shorts", "ghost": true,
+ "lines": ["থালাটা কার?"],
+ "colors": {"কার?": "#FF2A2A"},
+ "size": 76,
+ "scene": "night", "tint": "#050A1E", "tint_op": 0.66,
+ "chars": [
+  {"type": "mom", "mood": "shock", "arm": "down", "x": 560, "scale": 0.85, "face": "right", "head_y": 270}
+ ],
+ "prop": "seven_plates", "prop_at": [640, 475], "prop_scale": 1.0, "prop_front": true,
+ "dark": 0.8, "glow": [670, 430], "glow_r": 390, "glow_color": "#FFB347", "side_shade": 0.3,
+ "tag": "নিশির ডাক • পর্ব ৫"
+}
