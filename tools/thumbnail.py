@@ -218,6 +218,27 @@ def prop(kind):
             s.append(plate(cx, y + 66, 56))
         s.append(plate(x, y + 148, 98, True))
         return "".join(s)
+    if kind == "torn_diary":
+        # নিশির ডাক ৬: দাদুর old yellow notebook open, "১৯৮২" + scribbled lines on the left page, right page torn out (ragged stub); hurricane lamp beside
+        x, y = 560, 475
+        s = [f'<ellipse cx="{x}" cy="{y + 120}" rx="260" ry="40" fill="#000" opacity="0.45"/>',
+             f'<path d="M{x - 230},{y - 70} L{x},{y - 50} L{x},{y + 110} L{x - 230},{y + 95} Z" fill="#E8C97A" stroke="#1A1A1A" stroke-width="6"/>',
+             f'<rect x="{x - 8}" y="{y - 56}" width="16" height="170" fill="#6D4C41"/>']
+        s.append(cr.txt(x - 115, y - 12, "১৯৮২", 36, "#5D2E0E", None, 0))
+        for k in range(4):   # handwritten scribble lines (unreadable)
+            yy = y + 18 + k * 20
+            s.append(f'<path d="M{x - 200},{yy} q18,-7 36,0 t36,0 t36,0 t36,0 t30,0" fill="none" stroke="#5D2E0E" stroke-width="3.5" opacity="0.8"/>')
+        rag = " ".join(f'L{x + 22 + (12 if i % 2 else 0)},{y - 48 + i * 16}' for i in range(11))   # torn stub of the right page
+        s.append(f'<path d="M{x + 8},{y - 50} {rag} L{x + 8},{y + 112} Z" fill="#E8C97A" stroke="#1A1A1A" stroke-width="5"/>')
+        s.append(f'<path d="M{x + 8},{y - 48} L{x + 230},{y - 68} L{x + 230},{y + 96} L{x + 8},{y + 112} Z" fill="#2A1A10" opacity="0.6"/>')
+        lx, ly = x + 300, y + 40   # hurricane lamp
+        s.append(f'<ellipse cx="{lx}" cy="{ly - 40}" rx="120" ry="120" fill="#FFB347" opacity="0.25"/>'
+                 f'<rect x="{lx - 40}" y="{ly + 40}" width="80" height="22" rx="6" fill="#B71C1C" stroke="#111" stroke-width="5"/>'
+                 f'<ellipse cx="{lx}" cy="{ly - 5}" rx="38" ry="52" fill="#FFE0A0" stroke="#111" stroke-width="5" opacity="0.95"/>'
+                 f'<path d="M{lx},{ly - 30} q-12,22 0,40 q12,-18 0,-40 Z" fill="#FF8F00"/>'
+                 f'<rect x="{lx - 30}" y="{ly - 72}" width="60" height="16" rx="5" fill="#B71C1C" stroke="#111" stroke-width="5"/>'
+                 f'<path d="M{lx - 30},{ly - 72} q30,-50 60,0" fill="none" stroke="#111" stroke-width="5"/>')
+        return "".join(s)
     if kind == "banyan_loop":
         # banyan tree on a foggy night field, a dashed white loop of walking around it (কানাভুলো) — centred near (560,475)
         x, y = 560, 475

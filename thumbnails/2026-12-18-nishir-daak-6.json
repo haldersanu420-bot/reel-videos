@@ -1,0 +1,13 @@
+{
+ "layout": "bold", "safe": "shorts", "ghost": true,
+ "lines": ["ছেঁড়া পাতা?"],
+ "colors": {"ছেঁড়া": "#FF2A2A"},
+ "size": 76,
+ "scene": "night", "tint": "#050A1E", "tint_op": 0.62,
+ "chars": [
+  {"type": "grandpa", "mood": "shock", "arm": "down", "x": 600, "scale": 0.9, "face": "right", "head_y": 300}
+ ],
+ "prop": "torn_diary", "prop_at": [575, 568], "prop_scale": 0.72, "prop_front": true,
+ "dark": 0.78, "glow": [770, 500], "glow_r": 380, "glow_color": "#FFB347", "side_shade": 0.4,
+ "tag": "নিশির ডাক • পর্ব ৬"
+}
