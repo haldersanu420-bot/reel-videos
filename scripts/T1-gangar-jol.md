@@ -17,13 +17,16 @@ Balance: মামা 4 lines (India's need), দাদু 4 lines (share + rule
 
 ## ক্যাপশন (FB = IG)
 চুক্তি শেষ! গঙ্গার জল এবার কার? 🌊
-৩০ বছরের ভারত-বাংলাদেশ গঙ্গা চুক্তির মেয়াদ ১২ ডিসেম্বর শেষ, নতুন চুক্তি এখনও হয়নি।
+৩০ বছরের ভারত-বাংলাদেশ গঙ্গা চুক্তির মেয়াদ ১২ ডিসেম্বর শেষ, নতুন চুক্তি এখনও হয়নি (বাংলাদেশের দাবি, চুক্তি ৩১ ডিসেম্বর পর্যন্ত চালু)।
 তুমি কার দলে? কমেন্টে লেখো: মামা / দাদু 👇
-তথ্যসূত্র: Outlook India, Business Today, The Daily Jagran (ডিসেম্বর ২০২৬)। চরিত্রগুলো কাল্পনিক, ভয়েস AI দিয়ে তৈরি।
-<মিউজিক ক্রেডিট music/CREDITS.md থেকে>
+তথ্যসূত্র: Outlook India, Business Today, ANI, যুগান্তর (ডিসেম্বর ২০২৬)। চরিত্রগুলো কাল্পনিক, ভয়েস AI দিয়ে তৈরি।
+Music: "Investigations" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 #মামা_বনাম_দাদু #গঙ্গা #ফরাক্কা #বাংলাখবর #BanglaCartoon
 
 ## তথ্য (১৭ ডিসেম্বর দেখা) — পোস্টের আগে আবার দেখো নতুন চুক্তি/বৈঠক হয়েছে কিনা
 - মেয়াদ শেষ, নবীকরণ হয়নি; শুখা মরসুমের ভাগ ১ জানুয়ারি–৩১ মে, ফরাক্কায়: outlookindia.com (১১ ডিসে), indianopinion.org
 - বাংলাদেশের মন্ত্রীর দাবি ৩১ ডিসেম্বর পর্যন্ত চালু: thedailyjagran.com (তাই ক্যাপশনে "মেয়াদ শেষ" বলা, "জল বন্ধ" নয়)
 - কলকাতা বন্দরের জল: businesstoday.in (১১ ডিসে) · ন্যূনতম গ্যারান্টির দাবি, রাজ্যের বাড়তি চাহিদা: particle.news
+
+## POSTED 18 Dec (producer 2)
+- videos/2026-12-18-torko-1.mp4 · 39.8 s · EL v4 Jeet/Dadu/Bhumi G · music Investigations 0.09 · qc --torko PASS · retention --torko PASS · re-checked 18 Dec 09:4x: still no new deal (The Week 17 Dec, ANI 12 Dec; যুগান্তর: BD says valid till 31 Dec)
