@@ -270,7 +270,9 @@ def hair_back(st):
     if h.startswith("bun"):
         return f'<circle cx="0" cy="-112" r="46" fill="{col}" stroke="{OL}" stroke-width="6"/>'
     if h == "long_black":
-        return f'<path d="M-118,-20 Q-130,170 -70,190 L70,190 Q130,170 118,-20 Z" fill="{col}" stroke="{OL}" stroke-width="6"/>'
+        # two side locks with a gap under the chin (one wide shape under the face looked like a BEARD — checker 18 Dec)
+        return (f'<path d="M-118,-20 Q-134,150 -96,200 L-58,200 Q-76,120 -84,40 Z" fill="{col}" stroke="{OL}" stroke-width="6"/>'
+                f'<path d="M118,-20 Q134,150 96,200 L58,200 Q76,120 84,40 Z" fill="{col}" stroke="{OL}" stroke-width="6"/>')
     return ""
 
 def hair_front(st):
@@ -1121,7 +1123,7 @@ class Show:
                 pop(540, 260, hk, header(self.spec)), caption(self.sents, t),
                 f'<rect x="0" y="{H-16}" width="{W}" height="16" fill="#000" opacity="0.35"/>'
                 f'<rect x="0" y="{H-16}" width="{W*prog:.1f}" height="16" fill="#FFD23F"/>']
-        if si > 0 and lt < 0.22:
+        if si > 0 and lt < 0.22 and not self.spec.get("grade"):   # no white flash in horror reels (checker 16 Dec)
             body.append(f'<rect width="{W}" height="{H}" fill="#FFF" opacity="{1 - lt/0.22:.2f}"/>')
         if self.spec.get("aspect") == "16:9":
             return self.landscape(sc, world, z, dx, dy, fy, t, si, lt, prog)
@@ -1149,7 +1151,7 @@ class Show:
         body.append(cap)
         body.append(f'<rect x="0" y="{LH-10}" width="{LW}" height="10" fill="#000" opacity="0.35"/>'
                     f'<rect x="0" y="{LH-10}" width="{LW*prog:.1f}" height="10" fill="#FFD23F"/>')
-        if si > 0 and lt < 0.22:
+        if si > 0 and lt < 0.22 and not self.spec.get("grade"):   # no white flash in horror reels (checker 16 Dec)
             body.append(f'<rect width="{LW}" height="{LH}" fill="#FFF" opacity="{1 - lt/0.22:.2f}"/>')
         return f'<svg xmlns="http://www.w3.org/2000/svg" width="{LW}" height="{LH}" viewBox="0 0 {LW} {LH}">' + "".join(body) + "</svg>"
 
