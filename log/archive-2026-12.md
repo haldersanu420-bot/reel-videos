@@ -120,3 +120,25 @@ Proof lines used: yt_search 7–8 Dec (খেজুর রস cartoon 1.3 L; ট
 ## Moved 17 Dec 2026 19:10 IST (evening producer — full lines of N9 + N10; the log keeps short lines)
 - 2026-12-16 morning · নিশির ডাক পর্ব ৯ (N9) · posted FB+IG (morning) · FB 107216060824227_1810851214382652 (video 2194529751185346) 10:00 · IG: 18144063037626535 10:15 · YT: queue · 14.2 s, 4 scenes · voice: EL v4 Bhumi G/Dadu/Bunty (+Nishi echo), ~80 cr · music Night Vigil 0.08 · qc PASS (-16.1 LUFS) · retention_check PASS (sound 0.00 s, still 0.5 s, loop 0.88, Y 56) · spec scripts/specs/N9-spec-maker.py (a22aa2d; new "behind"/"sway"/"slide" wall-shadow props)
 - 2026-12-16 evening · নিশির ডাক পর্ব ১০ (N10) · posted FB+IG (evening) · FB 107216060824227_1811266244341149 (video 2327324867826589) 18:50 · IG: 17998839291062164 19:05 · YT: queue · 15.6 s, 4 scenes · voice: EL v4 Bunty + Bhumi G (Nishi echo + phone filter), 88 cr · music Echoes of Time 0.08 · qc PASS (-13.9 LUFS) · retention_check PASS (sound 0.00 s, still 0.3 s, loop 0.96, Y 54) · spec scripts/specs/N10-spec-maker.py (f55cb0e; new "wave" prop)
+
+## Moved 18 Dec 2026 17:5x IST (evening producer — memory log was 46.6/49.2 KB; checker OPEN 11 Dec)
+### Posted reels (short lines, 11–12 Dec)
+- 2026-12-11 morning · নিশির ডাক পর্ব ৫ "৬ জনের বাড়ি, থালা সাজানো ৭টা?!" (N5) · posted FB+IG (morning) · FB 107216060824227_1804624468338660 (video 1432520548655121) 10:00 · IG: 18035115605858643 10:15 · YT ONEhPCRhAL8 12:44 17 Dec · 14.4 s
+- 2026-12-11 evening · নিশির ডাক পর্ব ৬ (N6) · posted FB+IG (evening) · FB 107216060824227_1805075998293507 (video 1197023076232762) 18:50 · IG: 17988073937904559 19:05 · YT: queue · 16.8 s
+- 2026-12-12 morning · নিশির ডাক পর্ব ৭ (N7) · posted FB+IG (morning) · FB 107216060824227_1805888768212230 (video 1385711943524431) 10:00 · IG: 18614119420069105 10:15 · YT: queue · 13.5 s
+- 2026-12-12 evening · নিশির ডাক পর্ব ৮ (N8) · posted FB+IG (evening) · FB 107216060824227_1806335071500933 (video 1713047327017644) 18:50 · IG: 18345595810260629 19:05 · YT: queue · 15.4 s · EL acct starter, reset ~12 Jan
+### SEO learnings
+- P5 edit (Windsor update_video_details OK): title "ফেলে দিও না! এই মাটির ঘোড়া ডাকটিকিটে ছিল | Bankura Horse" (was "মাটির ঘোড়া ডাকটিকিটে কেন? …| রায়বাড়ি ৫") · desc rewritten, music credit kept exact · 5 hashtags · 15 tags (+terracotta horse, matir ghora). Result 7 Dec 23:18: 569→572 in 24 h = no lift (feed, not search).
+- 11 Dec runs: 0 edits. 12 Dec 12:21: Windsor OK but N1/N2/L2 missing → Gemini · N1 @47 h 7.7K v (~6× median) → no edit · vidIQ 0 · L2 judge 23:17 (1 v). 12 Dec 23:21: Windsor OK (N1–N3 still missing) · L2 @76 h 1 v/2 sh → NO edit (title in rules; reach problem like L1) · N2 YT @28 h → judge Sun 12:17 · 0 edits.
+- 16–17 Dec runs: 0 edits · N2 67 v/90.9%, N3 94 v/81.5% = under, but titles = bhoot §6's own H3/H4 examples → no edit (reach, not title) · P7 2.1K/66% · all 15 tags live (Windsor video_tags; Gemini shows only 12).
+### Trend notes
+- 9–12 Dec radar (7 runs): no URGENT; cold/fog to year-end; Poush Mela ~23 Dec; YT AI-slop + YPP Feb 2027 + re-upload demotion, Meta unlabeled-realistic-AI cut (cartoons exempt) → Problems; "বলা নিষেধ" rule-hook; keep "Bhuter Cartoon"; used: আগুন-পোহানো হাত (N12), ঘষা কাচে নাম (N14); unused: পৌষ-মেলা ফেরা, একটা হারিকেন বেশি, মেলার বন্ধ মাইকে মায়ের গলা.
+- 13–16 Dec radar (3 runs): taboo hook 5iuS2AsiUAI hit; YT 16 Jul: template-like/"distressing" videos lose ads → vary episodes (techcrunch 20 Jul); "নিশির ডাক" Shorts small (best 8.7K/6 d vByPoobL0Z4; rival 06fGPs5rLpA uses our rule + খাটের নিচে → N15/N16 wording differ); Poush Mela 23–28 Dec (outlooktraveller.com); YT "Shorts series" = YPP only; bus idea → N21; unused: পিঠের রাতে মায়ের গলায় "পিঠে নিবি?" · 17 Dec 07:45: 0:11 one-scene horror repeats (-9kZWFxDtgk, VAXxd-FDtbE); door + বাবার গলা = crowded (zezup7baZEI); Shorts thumbnails open to verified channels, no feed lift; বাঁশঝাড় idea → N26
+### Facebook
+- 11–12 Dec runs (4): N5–N8 on FB+IG ✓, 0 re-posts, 0 comments, no new problems. No run line 13–15 Dec.
+- 16 Dec runs (2): 19 reels · N9+N10 on FB+IG ✓ · 0 re-posts · 0 comments · followers 239 (+0) · N8 no reach, still open.
+### Posting time
+- 16 Dec · midday YT: N4 wpYshH9otgQ 12:44 (1st try OK; before 13:30 works if no upload since last reset)
+- 11–16 Dec: N5–N10 FB/IG + N2/N3 YT times = same as in Posted reels · N2 YT 1st try OK · N3 YT waited for 13:30 PT reset, 1st try OK
+### Boss reports
+- 16 Dec 21:20 boss · posted: yes (N9, N10 FB+IG; YT N4) · problems: 11 OPEN checker + 12 Problems lines · log 48,329 → ~48,100 bytes: push 403 + overflow at ~40 KB cap → nothing moved, only duplicates cut · L3/L4 mp3 404 · YT queue 7 (P9 HOLD) · dash v45, 178 old events deleted · OWNER: re-add repo + recreate boss task
