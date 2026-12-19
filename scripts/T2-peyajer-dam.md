@@ -15,7 +15,7 @@ Balance: মামা 4 lines (the family kitchen: fix the price, sell from gove
 | 7 | টুম্পা | [curious] | কলকাতায় দাম এখন একটু কমেছে। আবার বাড়লে তখন কী হবে? | "কলকাতায় খুচরো দাম ২০% কমেছে (৪ ডিসেম্বর)" |
 | 8 | মামা | [angry] | গরিবের পান্তা ভাতে পেঁয়াজটুকুও জুটবে না? | মামার দিক হাইলাইট, থালায় পান্তা |
 | 9 | দাদু | [calm] | যে ফলায়, তারও তো দু'বেলা ভাত জোটা চাই! | দাদুর দিক হাইলাইট, খেত |
-| 10 | টুম্পা | [excited] | তুমি কার দলে? মামা, না দাদু? | "মামা 🆚 দাদু" |
+| 10 | টুম্পা | [excited] | তুমি কার দলে — মামা না দাদু? কমেন্টে লেখো, লাইক আর ফলো করো! | "মামা বনাম দাদু · কমেন্ট করো · লাইক · ফলো" (producer 19 Dec: owner CTA rule 18 Dec 23:00) |
 
 Voices (VOICE CAST in log): মামা Jeet · দাদু Dadu (Bankura টান) · টুম্পা Bhumi G. EL ≈ 480 credits. First word ≤ 0.5 s; frame 1 = মামার angry face, the empty bag turned upside down, the board with +১১৮%. New board every 3–6 s.
 
@@ -32,7 +32,7 @@ Kept the first: the number, the anger and the demand are all in one line; the "�
 ## ক্যাপশন (FB = IG)
 পেঁয়াজের দাম এক বছরে দ্বিগুণেরও বেশি! সরকার কি দাম বেঁধে দেবে? 🧅
 নভেম্বরে পেঁয়াজের দাম গত বছরের চেয়ে ১১৮% বেশি ছিল; ডিসেম্বরে নতুন ফসল আসায় একটু কমেছে।
-তুমি কার দলে? কমেন্টে লেখো: মামা / দাদু 👇
+তুমি কার দলে — মামা না দাদু? কমেন্টে লেখো 👇 ভালো লাগলে লাইক আর ফলো করো!
 তথ্যসূত্র: পরিসংখ্যান মন্ত্রক (১৪ ডিসেম্বর ২০২৬), Deccan Herald (৪ ডিসেম্বর), ThePrint ও National Herald (মে ২০২৬), RBI গবেষণাপত্র (২০২৪)। চরিত্রগুলো কাল্পনিক, ভয়েস AI দিয়ে তৈরি।
 Music: "Wallpaper" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 #মামা_বনাম_দাদু #পেঁয়াজ #বাজারদর #বাংলাখবর #BanglaCartoon
