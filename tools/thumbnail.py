@@ -145,6 +145,30 @@ def prop(kind):
                 f'<line x1="{x + w / 2}" y1="{y}" x2="{x + w / 2}" y2="{y + h}" stroke="#2B1D14" stroke-width="9"/>'
                 f'<line x1="{x}" y1="{y + h / 2}" x2="{x + w}" y2="{y + h / 2}" stroke="#2B1D14" stroke-width="9"/>'
                 f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="#2B1D14" stroke-width="10"/>')
+    if kind == "window_hands":
+        # নিশির ডাক ৭: frosted night window, two faint hand shadows pressed on the glass (one with bangles) — no body; low hurricane lamp
+        x, y, w, h = 470, 300, 190, 270
+        s = [f'<rect x="{x - 16}" y="{y - 16}" width="{w + 32}" height="{h + 32}" rx="6" fill="#3E2A1E" stroke="#111" stroke-width="7"/>',
+             f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#7F95C4"/>',
+             f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#DDE6FF" opacity="0.25"/>']
+        def hand(hx, hy, rot, bangle):
+            g = [f'<g transform="translate({hx},{hy}) rotate({rot})" fill="#0A0D18" opacity="0.88">',
+                 '<ellipse cx="0" cy="0" rx="26" ry="32"/>']
+            for fx, fl in ((-20, 34), (-7, 44), (7, 46), (20, 38)):
+                g.append(f'<rect x="{fx - 5}" y="{-30 - fl}" width="11" height="{fl + 6}" rx="5"/>')
+            g.append('<rect x="22" y="-18" width="11" height="34" rx="5" transform="rotate(35 26 0)"/>')
+            g.append('<rect x="-16" y="26" width="32" height="44"/>')
+            g.append('</g>')
+            if bangle:
+                for k in range(2):
+                    g.append(f'<g transform="translate({hx},{hy}) rotate({rot})"><rect x="-19" y="{40 + k * 11}" width="38" height="7" rx="3" fill="#C9A227" opacity="0.8"/></g>')
+            return "".join(g)
+        s.append(hand(x + 52, y + 120, -8, True))
+        s.append(hand(x + 140, y + 150, 10, False))
+        s.append(f'<line x1="{x + w / 2}" y1="{y}" x2="{x + w / 2}" y2="{y + h}" stroke="#2B1D14" stroke-width="9"/>'
+                 f'<line x1="{x}" y1="{y + h / 2}" x2="{x + w}" y2="{y + h / 2}" stroke="#2B1D14" stroke-width="9"/>'
+                 f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="#2B1D14" stroke-width="10"/>')
+        return "".join(s)
     if kind == "door_chain":
         # নিশির ডাক ২: closed wooden door with a hanging chain, cold light under it, three knock marks (no figure)
         x, y, w, h = 470, 300, 190, 330

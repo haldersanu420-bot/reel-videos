@@ -1,0 +1,13 @@
+{
+ "layout": "bold", "safe": "shorts", "ghost": true,
+ "lines": ["সাড়া দিল?!"],
+ "colors": {"সাড়া": "#FF2A2A"},
+ "size": 78,
+ "scene": "night", "tint": "#050A1E", "tint_op": 0.62,
+ "prop": "window_hands", "prop_at": [745, 360], "prop_scale": 0.78,
+ "chars": [
+  {"type": "son", "mood": "shock", "arm": "down", "x": 585, "scale": 0.95, "face": "right", "head_y": 330}
+ ],
+ "dark": 0.74, "glow": [560, 640], "glow_r": 400, "glow_color": "#FFB347", "side_shade": 0.3,
+ "tag": "নিশির ডাক • পর্ব ৭"
+}
