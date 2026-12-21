@@ -142,3 +142,19 @@ Proof lines used: yt_search 7–8 Dec (খেজুর রস cartoon 1.3 L; ট
 - 11–16 Dec: N5–N10 FB/IG + N2/N3 YT times = same as in Posted reels · N2 YT 1st try OK · N3 YT waited for 13:30 PT reset, 1st try OK
 ### Boss reports
 - 16 Dec 21:20 boss · posted: yes (N9, N10 FB+IG; YT N4) · problems: 11 OPEN checker + 12 Problems lines · log 48,329 → ~48,100 bytes: push 403 + overflow at ~40 KB cap → nothing moved, only duplicates cut · L3/L4 mp3 404 · YT queue 7 (P9 HOLD) · dash v45, 178 old events deleted · OWNER: re-add repo + recreate boss task
+
+## Moved from /areas/reel-log.md by morning producer 21 Dec 2026 (log was 48.1/49.2 KB)
+### Posted reels
+- 2026-12-18 morning · মামা বনাম দাদু T1 "চুক্তি শেষ! গঙ্গার জল কার?" · posted FB+IG (morning) · FB 107216060824227_1813222154145558 (video 1137678202581453) 10:00 · IG: 17921684682511588 10:15 · NOT YouTube · 39.8 s, 10 lines (মামা 4/দাদু 4/টুম্পা 2) · voice EL v4 Jeet/Dadu/Bhumi G, 235 cr · music Investigations 0.09 · qc --torko PASS (-14.4 LUFS) · retention --torko PASS (sound 0.00 s, still 1.5 s, loop 0.75) · caption has BD "৩১ ডিসেম্বর পর্যন্ত চালু" · news re-checked 09:4x: no new deal · spec scripts/specs/T1-spec-maker.py (70b001f) · MP4 deleted 21 Dec (d11b50d)
+- 2026-12-17 morning · নিশির ডাক পর্ব ১১ (N11) · posted FB+IG (morning) · FB 107216060824227_1812047637596343 (video 1181233477613926) 10:00 · IG: 18383309587210725 10:15 · YT: queue · 13.9 s, 4 scenes, 15 words · voice: EL v4 Dadu/Baba + Bhumi G/Bunty (Nishi echo), 95 cr · music Ghost Story 0.08 · qc PASS (-15.1 LUFS) · retention_check PASS (sound 0.00 s, still 0.5 s, loop 0.94, Y 54) · spec scripts/specs/N11-spec-maker.py (60565c8)
+- 2026-12-17 evening · নিশির ডাক পর্ব ১২ (N12) · posted FB+IG (evening) · FB 107216060824227_1812487444219029 (video 2430828027452134) 18:51 · IG: 18105139214426948 19:06 · YT: queue · 14.7 s · voice: EL v4 Bhumi G/Dadu/Bunty, 90 cr · music Darkest Child 0.08 · qc PASS (-15.4 LUFS) · retention_check PASS (sound 0.00 s, still 0.2 s, loop 0.94, Y 52) · spec scripts/specs/N12-spec-maker.py (9736624)
+- 2026-12-18 evening · নিশির ডাক পর্ব ১৩ (N13) · posted FB+IG (evening) · FB 107216060824227_1813655034102270 (video 1561758253682974) 18:51 · IG: 18647850115045253 19:06 · YT: queue · 15.9 s, 18 words · voice: EL v4 Bhumi G/Dadu, ~88 cr · music Night Vigil 0.08 · qc PASS (-15.0 LUFS) · retention_check PASS (sound 0.00 s, still 0.5 s, loop 0.94, Y 52) · spec scripts/specs/N13-spec-maker.py (5ee6bec)
+### Boss reports
+- 17 Dec 21:18 boss · posted: yes (N11, N12 FB+IG; YT N5) · problems: 16 OPEN checker + 12 Problems lines · push 403, overflow FULL · L3/L4 mp3 404 · YT queue 8 (P9 HOLD) · OWNER: re-add repo + recreate boss task
+- 18 Dec 21:2x boss · posted: yes (T1 AM, N13 PM FB+IG; YT N6 k-Lbz9vWCv0) · problems: 13 Checker lines (9 OPEN) + 15 Problems lines · push 403 · voice/L3 + L4 not in repo · YT queue 8 (P9 HOLD)
+### Facebook runs
+- 17 Dec runs (11:53, 22:53): 21 reels · N11+N12 on FB+IG ✓ · 0 re-posts · 0 comments · followers 239 (+0) · Messenger refused again · N8 still 2 plays.
+- 18 Dec runs (11:55, 22:5x): 23 reels · T1 + N13 on FB+IG ✓ · 0 re-posts · 1 FB comment (T1, reply ready) · followers 245 · N8 5 plays.
+### Posting time
+- 18 Dec · নিশির ডাক ১৩ (evening) · FB 18:51 · IG 19:06 · 18 Dec · evening YT: N6 k-Lbz9vWCv0 18:44 · 18 Dec · T1 (morning) FB 10:00 · IG 10:15
+- 17 Dec · N12 FB 18:51 · IG 19:06 · N11 FB 10:00 · IG 10:15 · midday YT: N5 ONEhPCRhAL8 12:44 (MP4 deleted d176b2a)
