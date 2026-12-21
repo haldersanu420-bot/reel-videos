@@ -6,7 +6,7 @@ Balance: মামা 4 lines (hikes again and again, middle class hurt), দা
 
 | # | চরিত্র | আবেগ | লাইন | বোর্ড (ওপরে) |
 |---|---|---|---|---|
-| 1 | মামা | [angry] | পয়লা জানুয়ারি থেকে গাড়ির দাম তিরিশ হাজার পর্যন্ত বাড়ছে! এ কেমন কথা? | বড় "১ জানুয়ারি · +₹৩০,০০০ পর্যন্ত" · ছোট "হুন্ডাই, মারুতি" |
+| 1 | মামা | [angry] | হুন্ডাই-মারুতির গাড়ি পয়লা জানুয়ারি থেকে তিরিশ হাজার পর্যন্ত দামি! এ কেমন কথা? | বড় "১ জানুয়ারি · +₹৩০,০০০ পর্যন্ত" · ছোট "হুন্ডাই, মারুতি" |
 | 2 | দাদু | [calm] | লোহা আর কাঁচামালের দাম বাড়ছে কেনে। কোম্পানি একা কত সইবেক? | কাঁচামাল আইকন ↑ |
 | 3 | মামা | [angry] | হুন্ডাই তো ডিসেম্বরেই একবার দাম বাড়াল! মাসে মাসে বাড়বে নাকি? | ক্যালেন্ডার: "ডিসেম্বর +₹৮,০০০ · জানুয়ারি +₹৩০,০০০" |
 | 4 | দাদু | [calm] | উয়ারা বলছে, খরচের অনেকটা নিজেরাই সয়েছে। বাকিটুকু ক্রেতার ঘাড়ে। | "কোম্পানির কথা: খরচের কিছুটা নিজেরা সয়েছি" |
@@ -34,7 +34,7 @@ Kept the first: date + rupee figure + anger in one line, clear with sound off. N
 হুন্ডাই আর মারুতি কিছু মডেলে সর্বোচ্চ ₹৩০,০০০ পর্যন্ত, মাহিন্দ্রা সর্বোচ্চ ৩.৫% (গড় ~১.৫%) দাম বাড়াচ্ছে; কোম্পানিগুলো কাঁচামালের খরচ বাড়ার কথা বলছে।
 তুমি কার দলে — মামা না দাদু? কমেন্টে লেখো 👇 ভালো লাগলে লাইক আর ফলো করো!
 তথ্যসূত্র: Autocar India (১৪ ডিসেম্বর ২০২৬), Business Today (৭ ও ১৫ ডিসেম্বর), CARS24 (১৬ ডিসেম্বর)। এটা শুধু তর্ক, কেনাকাটার পরামর্শ নয়। চরিত্রগুলো কাল্পনিক, ভয়েস AI দিয়ে তৈরি।
-Music: "<track>" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
+Music: "Amazing Plan" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
 #মামা_বনাম_দাদু #গাড়ির_দাম #নতুনবছর #বাংলাখবর #BanglaCartoon
 
 ## তথ্য (১৯ ডিসেম্বর দেখা) — পোস্টের আগে আবার একবার দেখো
@@ -45,3 +45,6 @@ Music: "<track>" by Kevin MacLeod (incompetech.com) — Licensed under Creative 
 - **মাহিন্দ্রা: সর্বোচ্চ ৩.৫%, গড় ~১.৫%, ১ জানুয়ারি থেকে; ₹২০ লাখে ৩.৫% = ₹৭০,০০০, ১.৫% = ₹৩০,০০০:** businesstoday ৭ ডিসে · cars24 ১৬ ডিসে।
 - মারুতি/হুন্ডাই কোন মডেলে কত, ঘোষণা হয়নি → "পর্যন্ত" আর "কিছু মডেলে" কথা দুটো বাদ দেবে না।
 - লাইন ৯ (কারখানার কাজ) = দাদুর মত, কোনো সংখ্যা নেই → তথ্যের দাবি নয়।
+
+## Producer 21 Dec 09:5x
+- Line 1 changed per checker (20 Dec OPEN): names Hyundai-Maruti so ₹30K max doesn't clash with Mahindra ₹70K line 7. News re-checked 21 Dec (cars24, autocarindia, smartprix): unchanged. Music = Amazing Plan.
