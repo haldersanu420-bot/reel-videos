@@ -9,6 +9,7 @@ mix.json: {
  "sections": [{"at": 0, "src": 8.0, "under": 10}, ...]   video second -> second in the music file (use the music's bar lines);
         "under" = how many dB the music sits below the voice in the speech band (10 = lively, 13 = calm);
         "stop": 0.25 = silence just before this section, so the next hit lands hard; "fade": seconds of fade-in
+ "music_db": -8,   whole music bed up/down (default -8 = soft, owner's taste; don't go above)
  "sfx": [{"f": "impact.mp3" | "pop_real", "at": 7.92, "db": -8, "align": "peak"|"start"|"end", "len": 1.0, "rate": 1.0}, ...]
         peak = its loudest moment lands on "at"; db = its peak level next to the voice peak
 }  Relative files are looked up next to mix.json, bare names in music/sfx/."""
@@ -55,7 +56,9 @@ def main(mixf, specf, vin, vout):
         fi = int(max(.004, sec.get("fade", 0)) * SR); fo = int(.03 * SR)
         seg[:fi] *= np.linspace(0, 1, fi)[:, None]; seg[-fo:] *= np.linspace(1, 0, fo)[:, None]
         bed[x0:x0 + L] += seg
-    mb = filt(bed, 300, 3500); bed = (bed - mb) * (1.25 - .25 * duck) + mb * (1.7 - .7 * duck)   # music swells between words
+    mb = filt(bed, 300, 3500); bed = (bed - mb) * (1.1 - .1 * duck) + mb * (1.3 - .3 * duck)   # music swells between words
+    bed *= db(mix.get("music_db", -8))                    # owner 23 Dec 23:56: louder than this feels too loud
+    print(f"  music bed vs voice, all frequencies: {20*np.log10(rms(bed)/rms(voice)):.1f} dB")
     fx = np.zeros((n + SR * 4, 2), np.float32); vp = np.percentile(a, 99.9)
     for c in mix["sfx"]:
         f = os.path.join(base, c["f"]) if c["f"].endswith((".mp3", ".wav", ".ogg")) else os.path.join(ROOT, "music", "sfx", c["f"] + ".ogg")
@@ -71,7 +74,7 @@ def main(mixf, specf, vin, vout):
     out[-int(.02 * SR):] *= np.linspace(1, 0, int(.02 * SR))[:, None]
     for sx in sents:                                     # report: is every line clearly above the music + effects?
         q = slice(int(sx["s"] * SR), int(sx["e"] * SR)); o = filt((bed + fx[:n])[q], 300, 3500)
-        r = 20 * np.log10(rms(vb[q]) / rms(o)); print(f"  {sx['s']:5.1f}s voice over music+sfx {r:4.1f} dB" + ("  <-- LOW, raise 'under' or cut sfx" if r < 6 else ""))
+        r = 20 * np.log10(rms(vb[q]) / rms(o)); print(f"  {sx['s']:5.1f}s voice over music+sfx {r:4.1f} dB" + ("  <-- LOW, raise 'under' or cut sfx" if r < 12 else ""))
     raw = vout + ".f32"; out.astype(np.float32).tofile(raw)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vin, "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", raw, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
                     "-af", f"acompressor=threshold=0.35:ratio=2:attack=8:release=120:makeup=1,loudnorm=I=-14:TP=-1.5:LRA=11,aresample={SR}", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", vout], check=True)

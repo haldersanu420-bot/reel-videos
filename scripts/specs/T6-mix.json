@@ -61,196 +61,197 @@
   {
    "f": "impact.mp3",
    "at": 0.05,
-   "db": -5
+   "db": -7
   },
   {
    "f": "swipe.mp3",
    "at": 1.43,
-   "db": -9
+   "db": -11
   },
   {
    "f": "counter.mp3",
    "at": 1.6,
-   "db": -12,
+   "db": -14,
    "align": "start",
    "len": 1.5
   },
   {
    "f": "impact.mp3",
    "at": 3.08,
-   "db": -10,
+   "db": -12,
    "len": 0.7
   },
   {
    "f": "swipe.mp3",
    "at": 3.98,
-   "db": -9
+   "db": -11
   },
   {
    "f": "swipe.mp3",
    "at": 5.56,
-   "db": -10,
+   "db": -12,
    "rate": 0.85
   },
   {
    "f": "riser.mp3",
    "at": 7.9,
-   "db": -10,
+   "db": -12,
    "align": "peak",
    "len": 1.0
   },
   {
    "f": "impact.mp3",
    "at": 7.93,
-   "db": -6
+   "db": -8
   },
   {
    "f": "ding.mp3",
    "at": 8.62,
-   "db": -13
+   "db": -15
   },
   {
    "f": "impact.mp3",
    "at": 12.12,
-   "db": -5,
+   "db": -7,
    "rate": 0.8
   },
   {
    "f": "clock_creepy",
    "at": 12.4,
-   "db": -17,
+   "db": -19,
    "align": "start",
    "len": 2.7
   },
   {
    "f": "stamp.mp3",
    "at": 12.72,
-   "db": -10,
+   "db": -12,
    "rate": 0.8
   },
   {
    "f": "riser.mp3",
    "at": 15.42,
-   "db": -9,
+   "db": -11,
    "align": "peak",
    "len": 1.0
   },
   {
    "f": "impact.mp3",
    "at": 15.47,
-   "db": -6
+   "db": -8
   },
   {
    "f": "ding.mp3",
    "at": 15.88,
-   "db": -14
+   "db": -16
   },
   {
    "f": "ding.mp3",
    "at": 16.43,
-   "db": -14,
+   "db": -16,
    "rate": 1.12
   },
   {
    "f": "ding.mp3",
    "at": 16.98,
-   "db": -13,
+   "db": -15,
    "rate": 1.26
   },
   {
    "f": "swipe.mp3",
    "at": 20.2,
-   "db": -9
+   "db": -11
   },
   {
    "f": "swipe.mp3",
    "at": 21.62,
-   "db": -10,
+   "db": -12,
    "rate": 1.15
   },
   {
    "f": "swipe.mp3",
    "at": 23.96,
-   "db": -10
+   "db": -12
   },
   {
    "f": "stamp.mp3",
    "at": 24.76,
-   "db": -3
+   "db": -5
   },
   {
    "f": "impact.mp3",
    "at": 24.78,
-   "db": -9,
+   "db": -11,
    "len": 0.8
   },
   {
    "f": "riser.mp3",
    "at": 26.58,
-   "db": -9,
+   "db": -11,
    "align": "peak",
    "len": 1.0
   },
   {
    "f": "impact.mp3",
    "at": 26.63,
-   "db": -6
+   "db": -8
   },
   {
    "f": "ding.mp3",
    "at": 27.05,
-   "db": -13
+   "db": -15
   },
   {
    "f": "ding.mp3",
    "at": 27.8,
-   "db": -12,
+   "db": -14,
    "rate": 1.2
   },
   {
    "f": "crowd.mp3",
    "at": 29.45,
-   "db": -17,
+   "db": -19,
    "align": "start"
   },
   {
    "f": "swipe.mp3",
    "at": 31.1,
-   "db": -9
+   "db": -11
   },
   {
    "f": "impact.mp3",
    "at": 31.25,
-   "db": -8,
+   "db": -10,
    "len": 0.8
   },
   {
    "f": "swipe.mp3",
    "at": 33.86,
-   "db": -10
+   "db": -12
   },
   {
    "f": "pop_real",
    "at": 34.21,
-   "db": -9
+   "db": -11
   },
   {
    "f": "pop_real",
    "at": 34.76,
-   "db": -9,
+   "db": -11,
    "rate": 1.12
   },
   {
    "f": "pop_real",
    "at": 35.31,
-   "db": -8,
+   "db": -10,
    "rate": 1.26
   },
   {
    "f": "impact.mp3",
    "at": 36.55,
-   "db": -8,
+   "db": -10,
    "len": 0.3
   }
- ]
+ ],
+ "music_db": -8
 }
