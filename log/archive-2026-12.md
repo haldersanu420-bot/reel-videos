@@ -158,3 +158,7 @@ Proof lines used: yt_search 7–8 Dec (খেজুর রস cartoon 1.3 L; ট
 ### Posting time
 - 18 Dec · নিশির ডাক ১৩ (evening) · FB 18:51 · IG 19:06 · 18 Dec · evening YT: N6 k-Lbz9vWCv0 18:44 · 18 Dec · T1 (morning) FB 10:00 · IG 10:15
 - 17 Dec · N12 FB 18:51 · IG 19:06 · N11 FB 10:00 · IG 10:15 · midday YT: N5 ONEhPCRhAL8 12:44 (MP4 deleted d176b2a)
+
+### moved by morning producer 23 Dec 2026 (from /areas/reel-log.md)
+- 2026-12-19 morning · মামা বনাম দাদু T2 "পেঁয়াজের দাম দ্বিগুণ!" · posted FB+IG (morning) · FB 107216060824227_1814427334025040 (video 1547654354131622) 10:00 · IG: 18039777200911403 10:15 · NOT YouTube · 46.3 s, 10 lines (মামা 4/দাদু 4/টুম্পা 2) · full CTA line 10 + caption (owner 18 Dec) · voice EL v4 Jeet/Dadu/Bhumi G, ~284 cr · music Wallpaper 0.08 · qc --torko PASS (-14.1 LUFS) · retention --torko PASS (sound 0.00 s, still 1.5 s, loop 0.76) · news re-checked 09:4x (onion easing, no new figure) · spec scripts/specs/T2-spec-maker.py (81f53c0) · MP4 deleted 23 Dec
+- 19 Dec · মামা বনাম দাদু T2 (morning) · FB 10:00 · IG 10:15 · YT: never (torko)
