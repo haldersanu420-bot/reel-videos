@@ -3,7 +3,7 @@
 Run on the FINAL watermarked MP4, after tools/qc.py, before Facebook/Instagram/YouTube:
 
   python3 tools/retention_check.py videos/<file>.mp4            # ghost, 7–20 s
-  python3 tools/retention_check.py videos/<file>.mp4 --torko    # morning debate, 30–75 s
+  python3 tools/retention_check.py videos/<file>.mp4 --torko    # morning debate, 25–45 s
 
 FAIL (exit 1) = fix and render again; never post a FAIL. WARN = fix if you can, else one line in the log.
 Checks (all free, ffmpeg only):
@@ -51,7 +51,7 @@ def main(f, torko=False):
     fails, warns, info = [], [], []
     dur = duration(f)
     info.append(f"length {dur:.1f} s")
-    lo, hi = (30.0, 75.0) if torko else (7.0, 20.5)   # --torko = morning debate reel (rules/torko-series.md)
+    lo, hi = (25.0, 45.0) if torko else (7.0, 20.5)   # --torko = morning debate reel (rules/torko-series.md)
     if not lo <= dur <= hi:
         fails.append(f"length {dur:.1f} s — must be {lo:.0f}–{hi:.0f} s (cut words/scenes, never speed up the voice)")
 
@@ -95,6 +95,16 @@ def main(f, torko=False):
         fails.append(f"picture nearly still for {longest:.1f} s — add a push-in, flicker, cut or movement every ≤ 2.5 s")
     elif longest > 2.5:
         warns.append(f"picture nearly still for {longest:.1f} s (aim ≤ 2.5 s)")
+
+    if torko:   # editing v2 (owner 23 Dec 2026): a new shot (cut / full-screen graphic) every few seconds, not one long two-shot
+        cuts = [0.0]
+        for i in range(1, len(fr)):
+            if sum(abs(a - b) for a, b in zip(fr[i], fr[i - 1])) / len(fr[i]) > 16 and i / 4.0 - cuts[-1] >= 0.75:
+                cuts.append(i / 4.0)
+        shot = max(b - a for a, b in zip(cuts, cuts[1:] + [dur]))
+        info.append(f"shots {len(cuts)} ({dur / len(cuts):.1f} s each), longest shot {shot:.1f} s")
+        if dur / len(cuts) > 4.0 or shot > 6.0:
+            fails.append(f"too few cuts: {len(cuts)} shots, longest {shot:.1f} s — need a new shot every ≤ 4 s on average, none > 6 s (rules/torko-series.md §4a)")
 
     out = run(["ffmpeg", "-hide_banner", "-i", f, "-ss", str(max(dur - 0.1, 0)), "-i", f,
                "-filter_complex", "[0:v]trim=end_frame=1,setpts=PTS-STARTPTS[a];[1:v]trim=end_frame=1,setpts=PTS-STARTPTS[b];[a][b]ssim",

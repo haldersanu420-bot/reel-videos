@@ -162,3 +162,12 @@ Proof lines used: yt_search 7–8 Dec (খেজুর রস cartoon 1.3 L; ট
 ### moved by morning producer 23 Dec 2026 (from /areas/reel-log.md)
 - 2026-12-19 morning · মামা বনাম দাদু T2 "পেঁয়াজের দাম দ্বিগুণ!" · posted FB+IG (morning) · FB 107216060824227_1814427334025040 (video 1547654354131622) 10:00 · IG: 18039777200911403 10:15 · NOT YouTube · 46.3 s, 10 lines (মামা 4/দাদু 4/টুম্পা 2) · full CTA line 10 + caption (owner 18 Dec) · voice EL v4 Jeet/Dadu/Bhumi G, ~284 cr · music Wallpaper 0.08 · qc --torko PASS (-14.1 LUFS) · retention --torko PASS (sound 0.00 s, still 1.5 s, loop 0.76) · news re-checked 09:4x (onion easing, no new figure) · spec scripts/specs/T2-spec-maker.py (81f53c0) · MP4 deleted 23 Dec
 - 19 Dec · মামা বনাম দাদু T2 (morning) · FB 10:00 · IG 10:15 · YT: never (torko)
+
+## Log cleanup 23 Dec 2026 (owner chat: "লগ ফাইলটা ফাঁকা করো, ফালতু জিনিস ডিলিট করো")
+Dropped from /areas/reel-log.md, short summary of what was not yet here (full scripts are in scripts/):
+- Boss 19–23 Dec: posted T2, T3, T4, T5 (22 Dec nothing), YT N7 19 Dec, N8 23 Dec; repo push 403 every night since 6 Dec.
+- T3: FB 107216060824227_1815573610577079, IG 18186600505430348, 54.0 s · T4: FB 107216060824227_1816702757130831, IG 18122131436469636, 53.8 s · T5: FB 107216060824227_1819400570194383, IG 17922490104514428, 54.4 s.
+- Old topics final (1–8 Dec, views/avg %): lokkotha P4 2.4K/57%, P7 1.8K · scam 1.7K/48% · food 1.3K/42% · geopolitics 1.2K/33% · psychology 1.2K/36% · heritage 561/44% · finance 179/42%.
+- Thumbnails N2–N8: jpgs in thumbnails/ (N8 set by vidIQ; the rest left to owner).
+- YT rule (Cartoon Brew 17 Aug 2026; from Feb 2027): YPP entry 8K watch h/yr or 20M Shorts views/90 d. Meta 2–3 Dec 2026: unlabeled photo-real AI loses reach, cartoons exempt.
+- Parked: L3, L4 (scripts ready), L5 picnic idea; N14–N29 scripts ready; ghost ideas: পৌষ-মেলা ফেরা, একটা হারিকেন বেশি, পিঠের রাতে "পিঠে নিবি?", কুয়াশায় বাবার সাইকেলের ঘণ্টি, মেলার পুতুল জানলায় ফেরে, সবচেয়ে লম্বা রাত.

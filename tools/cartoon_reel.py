@@ -484,8 +484,103 @@ def sleeper(c, st, t, x, sc):
             + zz + "</g>")
 
 # ------------------------------------------------------------------ backgrounds
-def bg(kind, dim=0.0):
+BN = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+
+def burst(c1, c2, t, cx=540, cy=860):
+    """Turning sun-ray background (motion-graphic shots and close-ups): bg "burst:#c1:#c2"."""
+    s = [f'<rect width="{W}" height="{H}" fill="{c1}"/>']
+    for i in range(12):
+        a = math.radians(i * 30 + t * 14)
+        b = a + math.radians(15)
+        s.append(f'<path d="M{cx},{cy} L{cx+1900*math.cos(a):.0f},{cy+1900*math.sin(a):.0f} L{cx+1900*math.cos(b):.0f},{cy+1900*math.sin(b):.0f} Z" fill="{c2}"/>')
+    return "".join(s)
+
+def mg_svg(p, t, at):
+    """FULL-SCREEN animated motion graphic = a cutaway that covers the characters while the voice goes on
+    (owner 23 Dec 2026: rules/torko-series.md "এডিটিং v2"). Prop: {"type": "mg", "k": ..., "at": word|line:n, "until": word,
+    "bg": ["#c1", "#c2"], "title": "..."} plus
+      count  {"from", "to", "suffix", "sub", "icon": svg, "bar": true}   big number rolls, bar shrinks/grows
+      flow   {"left", "right", "icons": [svg...], "big": "৯০%", "sub"}     goods fly along an arrow from left to right
+      list   {"items": [["text", true|false], ...], "step": 0.5}          rows slide in one by one with a tick / cross
+      zero   {"icons": [svg, svg], "stamp": "শুল্ক ০%"}                     icons bounce in, stamp slams down
+      cta    {"items": ["কমেন্ট", "লাইক", "ফলো"]}                             buttons pop and get pressed one after another"""
+    q = t - at
+    c1, c2 = p.get("bg", ["#1E3A8A", "#2749A8"])
+    o = [burst(c1, c2, t)]
+    T = lambda x, y, s_, z, f="#fff", sw=18: txt(x, y, s_, z, f, OL if sw else None, sw)
+    if p.get("title"):
+        o.append(pop(540, 400, back(q / 0.3), T(540, 420, p["title"], p.get("title_size", 92))))
+    k = p["k"]
+    if k == "count":
+        u = ease_io(clamp((q - 0.15) / p.get("dur", 1.1)))
+        v = p["from"] + (p["to"] - p["from"]) * u
+        col = p.get("color", "#FFD23F")
+        if p.get("icon"):
+            o.append(f'<g transform="translate({540 + (1 - ease_out(q / 0.45)) * 900:.0f},{640 + 8 * math.sin(t * 16):.0f}) scale(1.5)">{p["icon"]}</g>')
+        o.append(pop(540, 980, back(q / 0.25) * (1 + 0.16 * max(0, 1 - abs(q - 0.15 - p.get("dur", 1.1)) / 0.18)),
+                     T(540, 1060, str(int(round(v))).translate(BN) + p.get("suffix", "%"), 330, col, 34)))
+        if p.get("bar", True):
+            m = max(p["from"], p["to"])
+            o.append(f'<rect x="130" y="1150" width="820" height="64" rx="32" fill="#000" opacity=".35"/>'
+                     f'<rect x="130" y="1150" width="{max(64, 820 * v / m):.0f}" height="64" rx="32" fill="{col}" stroke="{OL}" stroke-width="7"/>')
+        if p.get("sub"):
+            o.append(T(540, 1300, p["sub"], 62, "#fff", 14))
+    elif k == "flow":
+        for x, lab, c in ((210, p["left"], "#FF9933"), (870, p["right"], "#3B8FD9")):
+            o.append(pop(x, 720, back((q - (0.25 if x > 540 else 0)) / 0.3),
+                         f'<circle cx="{x}" cy="720" r="150" fill="{c}" stroke="{OL}" stroke-width="10"/>' + T(x, 742, lab, 62, "#fff", 12)))
+        o.append(f'<path d="M370,720 L700,720" stroke="#fff" stroke-width="16" stroke-dasharray="36 26" stroke-dashoffset="{-t * 190:.0f}"/>')
+        ic = p.get("icons", [])
+        for i in range(5):
+            u = (q * 0.75 - i * 0.24)
+            if ic and u > 0:
+                u %= 1.25
+                if u < 1:
+                    o.append(f'<g transform="translate({250 + 580 * u:.0f},{690 - 130 * math.sin(math.pi * u):.0f}) rotate({-14 + 28 * u:.0f}) scale(.85)">{ic[i % len(ic)]}</g>')
+        if p.get("big"):
+            o.append(pop(540, 1060, back((q - 0.5) / 0.3), T(540, 1130, p["big"], 270, "#FFD23F", 30)))
+        if p.get("sub"):
+            o.append(pop(540, 1240, back((q - 0.8) / 0.3), T(540, 1270, p["sub"], 74, "#fff", 16)))
+    elif k == "list":
+        st = float(p.get("step", 0.5))
+        n = len(p["items"]); y0 = 860 - (n - 1) * 95
+        for i, (lab, ok) in enumerate(p["items"]):
+            u = back((q - 0.1 - i * st) / 0.3)
+            if u <= 0:
+                continue
+            y = y0 + i * 190
+            o.append(f'<g transform="translate({(1 - min(u, 1)) * (-900 if i % 2 else 900):.0f},0)"><rect x="120" y="{y-78}" width="840" height="156" rx="40" fill="#FFF8E7" stroke="{OL}" stroke-width="9"/>'
+                     + txt(480, y + 32, lab, 90, OL, None) + "</g>")
+            m = back((q - 0.32 - i * st) / 0.22)
+            if m > 0:
+                mark = "M-34,2 L-10,28 L38,-30" if ok else "M-30,-30 L30,30 M30,-30 L-30,30"
+                o.append(f'<g transform="translate(860,{y}) scale({m:.2f})"><circle r="60" fill="{"#2E9E44" if ok else "#E53935"}" stroke="{OL}" stroke-width="8"/>'
+                         f'<path d="{mark}" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/></g>')
+    elif k == "zero":
+        ic = p.get("icons", [])
+        for i, g in enumerate(ic):
+            u = ease_out((q - i * 0.12) / 0.4)
+            x = 540 + (i - (len(ic) - 1) / 2) * 420
+            o.append(f'<g transform="translate({x:.0f},{-200 + 920 * u + 14 * math.sin(t * 6 + i * 2):.0f}) rotate({6 * math.sin(t * 5 + i):.1f}) scale(2.3)">{g}</g>')
+        m = q - p.get("stamp_at", 0.6)
+        if m > 0:
+            z = 1 + 1.6 * (1 - ease_out(m / 0.16))
+            o.append(f'<g transform="translate(540,1130) rotate(-7) scale({z:.2f})"><rect x="-370" y="-125" width="740" height="250" rx="36" fill="#E53935" stroke="#fff" stroke-width="14"/>'
+                     + txt(0, 52, p["stamp"], 150, "#fff", None) + "</g>")
+    elif k == "cta":
+        for i, (lab, c) in enumerate(zip(p["items"], ("#3B8FD9", "#E53935", "#2E9E44"))):
+            y = 640 + i * 250
+            u = back((q - i * p.get("step", 0.45)) / 0.28)
+            pr = q - i * p.get("step", 0.45) - 0.35
+            z = u * (1 - 0.12 * max(0, 1 - abs(pr) / 0.1)) * (1 + 0.03 * math.sin(t * 8 + i))
+            o.append(pop(540, y, z, f'<rect x="190" y="{y-95}" width="700" height="190" rx="95" fill="{c}" stroke="#fff" stroke-width="12"/>' + txt(540, y + 38, lab, 112, "#fff", None)))
+    return "".join(o)
+
+def bg(kind, dim=0.0, t=0.0):
     s = []
+    if kind.startswith("burst:"):
+        _, c1, c2 = kind.split(":")
+        return burst(c1, c2, t)
     if kind in ("room", "night"):
         wall1, wall2 = ("#FFD9A0", "#FFCC85") if kind == "room" else ("#2C2F5B", "#262A52")
         s.append(f'<rect width="{W}" height="{H}" fill="{wall1}"/>')
@@ -658,6 +753,8 @@ def prop_svg(p, t, at, tap):
         out.append(pop(x, y, k, inner))
     elif kind == "svg":
         out.append(pop(p.get("cx", 540), p.get("cy", 900), k, p["svg"]))
+    elif kind == "mg":
+        out.append(mg_svg(p, t, at))
     elif kind == "wave":      # moving audio waveform (phone recording): {"x","y","w","h","n","color","voice": who makes it spike}
         n, w0 = int(p.get("n", 21)), p.get("w", 300); lv = p.get("_lvl", 0.0); step = w0 / n
         for i in range(n):
@@ -930,6 +1027,8 @@ class Show:
                     ev.append((at, "ring"))
                 elif k == "hearts":
                     ev.append((at, "sparkle"))
+                elif k == "mg":
+                    ev.append((max(0, at - 0.05), p.get("sfx", "whoosh_real"), 2))
                 else:
                     ev.append((at, "pop"))
                 if p.get("tap") is not None:
@@ -1011,7 +1110,7 @@ class Show:
                         if ch.get("mood") and state[cid].get("mood") != ch["mood"] and ch["mood"] == "shock":
                             state[cid]["_hop_t"] = s["s"]
                         state[cid].update(ch)
-        world = [bg(sc.get("bg", "room"), sc.get("dim", 0))]
+        world = [bg(sc.get("bg", "room"), sc.get("dim", 0), t)]
         # props marked "behind": true (wall shadows…) go between background and characters; optional
         # "sway": degrees (rocks round "pivot" [x, y]) and "slide": [dx, dy, seconds] (glides in from that offset)
         for p in (q for q in sc.get("props", []) if q.get("behind")):
@@ -1066,7 +1165,8 @@ class Show:
                 x = pos[c["id"]][0]
                 if not state[c["id"]].get("enter") or lt > 0.6:
                     world.append(name_tag(x, FLOOR + 110, lab))
-        # props
+        # props ("mg" = full-screen cutaway, drawn over everything except the captions, not moved by the camera)
+        full = []
         for p in (q for q in sc.get("props", []) if not q.get("behind")):
             at = self.word_time(si, p.get("at", 0.15), s0 + 0.15)
             until = self.word_time(si, p["until"], None) if p.get("until") is not None else None
@@ -1074,7 +1174,7 @@ class Show:
                 tap = self.word_time(si, p["tap"], None) if p.get("tap") is not None else None
                 if p["type"] == "wave":
                     p = {**p, "_lvl": self.level(t) if sp is not None and sp["who"] == p.get("voice") else 0.0}
-                world.append(prop_svg(p, t, at, tap))
+                (full if p["type"] == "mg" else world).append(prop_svg(p, t, at, tap))
         # bubble for current spoken line (placed after the camera is known, in screen space)
         bub = None
         for s_ in self.sents:
@@ -1092,6 +1192,8 @@ class Show:
         # camera push-in
         z0, z1 = sc.get("zoom", [1.0, 1.06]) if isinstance(sc.get("zoom"), list) else (1.0, sc.get("zoom", 1.06))
         z = z0 + (z1 - z0) * ease_io(lt / max(0.1, s1 - s0))
+        if sc.get("punch"):                     # hard punch-in on the cut: "punch": 0.15
+            z += float(sc["punch"]) * (1 - ease_out(lt / 0.28))
         sh = self.shake(t)
         z += sh * 0.003
         dx, dy = sh * math.sin(t * 93), sh * math.cos(t * 71)
@@ -1117,13 +1219,17 @@ class Show:
             world.append(f'<g transform="{inv}">' + bubble_draw(x, y, w, h, lines, bub[1].get("red", ""),
                                                                back((t - bub[2]) / 0.3), tip, side) + '</g>')
         hk = back(t / 0.35) if t < 0.35 else 1.0
+        show_hd = t < float(self.spec.get("headline_until", 1e9)) and not full
+        full = "".join(full)
         prog = clamp(t / self.total)
         body = [f'<g transform="translate({540+dx:.1f},{fy+dy:.1f}) scale({z:.4f}) translate(-540,{-fy})">' + "".join(world) + "</g>",
                 horror_grade(self.spec, sc, t),
-                pop(540, 260, hk, header(self.spec)), caption(self.sents, t),
+                full,
+                pop(540, 260, hk, header(self.spec)) if show_hd else "",
+                caption(self.sents, t, ytop=self.spec.get("caption_y", 1565)),
                 f'<rect x="0" y="{H-16}" width="{W}" height="16" fill="#000" opacity="0.35"/>'
                 f'<rect x="0" y="{H-16}" width="{W*prog:.1f}" height="16" fill="#FFD23F"/>']
-        if si > 0 and lt < 0.22 and not self.spec.get("grade"):   # no white flash in horror reels (checker 16 Dec)
+        if si > 0 and lt < 0.22 and not self.spec.get("grade") and self.spec.get("flash", True):   # no white flash in horror reels (checker 16 Dec)
             body.append(f'<rect width="{W}" height="{H}" fill="#FFF" opacity="{1 - lt/0.22:.2f}"/>')
         if self.spec.get("aspect") == "16:9":
             return self.landscape(sc, world, z, dx, dy, fy, t, si, lt, prog)
@@ -1222,10 +1328,12 @@ def main():
     if music:
         mp = music if os.path.isabs(music) else (os.path.join(ROOT, music) if os.path.exists(os.path.join(ROOT, music)) else os.path.join(base, music))
         vol = spec.get("music_volume", 0.10) * 1.4   # soft bed, ducked well under the voice
+        # "music_duck": "light" (torko v2) keeps the beat audible under the voice; default = old deep duck (music almost gone while anyone talks)
+        duck = "threshold=0.05:ratio=3:attack=15:release=220" if spec.get("music_duck") == "light" else "threshold=0.012:ratio=12:attack=10:release=600"
         cmd += ["-stream_loop", "-1", "-i", mp, "-filter_complex",
                 "[1:a]aresample=44100,aformat=channel_layouts=stereo,asplit=3[v][vsc][vsc2];"
                 f"[3:a]aresample=44100,aformat=channel_layouts=stereo,volume={vol:.3f},atrim=0:{total:.2f},afade=t=out:st={max(0, total-1.2):.2f}:d=1.2[m0];"
-                "[m0][vsc]sidechaincompress=threshold=0.012:ratio=12:attack=10:release=600[m];"
+                f"[m0][vsc]sidechaincompress={duck}[m];"
                 "[2:a]aresample=44100,aformat=channel_layouts=stereo[fx0];"
                 "[fx0][vsc2]sidechaincompress=threshold=0.02:ratio=4:attack=5:release=300[fx];"
                 "[v][m][fx]amix=inputs=3:normalize=0,alimiter=limit=0.95,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[a]",

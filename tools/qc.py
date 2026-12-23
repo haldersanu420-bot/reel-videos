@@ -3,7 +3,7 @@
 
 Run it on the FINAL watermarked MP4, right before push/upload, after the 3-frame visual check:
   python3 tools/qc.py videos/<YYYY-MM-DD>-<slug>.mp4            # Shorts (9:16) — checks 7–20 s (9 Dec)
-  python3 tools/qc.py videos/<file>.mp4 --torko                  # morning debate reel — checks 30–75 s
+  python3 tools/qc.py videos/<file>.mp4 --torko                  # morning debate reel — checks 25–45 s
   python3 tools/qc.py videos/<file>.mp4 --long                   # LONG (16:9) — checks 2:30–4:30
 
 It checks what a person easily misses:
@@ -16,7 +16,7 @@ A WARN is a judgement call: look at it, write one line in the log if you post an
 import json, re, subprocess, sys
 
 SHORT = dict(size=(1080, 1920), dur=(7.0, 20.0))   # 9 Dec 2026: ghost-series Shorts 8–20 s (rules/bhoot-series.md §3)
-TORKO = dict(size=(1080, 1920), dur=(30.0, 75.0))  # 17 Dec 2026: morning debate reels (rules/torko-series.md)
+TORKO = dict(size=(1080, 1920), dur=(25.0, 45.0))  # 17 Dec 2026: morning debate reels (rules/torko-series.md)
 LONG = dict(size=(1920, 1080), dur=(150.0, 270.0))
 
 

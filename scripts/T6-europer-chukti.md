@@ -1,4 +1,8 @@
 # T6 — "ইউরোপের সঙ্গে বড় চুক্তি! জিতল কে?" — FINAL SCRIPT — READY (20 Dec 2026, script doctor) — **Thu 24 Dec** MORNING (FB ~10:00) · polished 23 Dec 11:2x (line 8 + board 7/8 = CBAM fact, peg re-checked)
+
+> **v2 (২৩ ডিসেম্বর রাত, মালিকের চ্যাট) — এটাই পোস্ট হবে:** `videos/2026-12-24-torko-6.mp4`, ৩৬.৮ সে., ১৪টা শট, ৭ লাইন (নিচের লাইন ১, ২, ৩, ৪, ৫+৬ মিলিয়ে, ৯ ছোট করে, ১০; কার্বন-করের ৭–৮ বাদ)। মামা ৩ · দাদু ২ · টুম্পা ২। ভয়েস EL v4 (২৩৩ ক্রেডিট)। spec: `scripts/specs/T6-spec-maker.py`। qc + retention --torko PASS। মিউজিক: "Scheming Weasel (faster version)"। ক্যাপশন নিচেরটাই, শুধু মিউজিকের নাম এটা।
+> লাইন ৫: "আর আমাদের জামাকাপড়, জুতো? ইউরোপে শুল্ক একেবারে শূন্য!" · লাইন ৬: "চাষি বাঁচল, কারিগর জিতল — তাহলে তো ভারতেরই লাভ বেশি!"
+
 Rules: `rules/torko-series.md` + owner log lines 18 Dec 20:20 / 23:00 / 23:03 (India-vs-other topic → **India's side leads and wins**, never make India look bad; full CTA in video + caption). Target 45–55 s, ~117 spoken words, 10 lines, none over 14 words. Headline: ["ইউরোপের সঙ্গে চুক্তি!", "জিতল কে?"]. Badge "#মামা_বনাম_দাদু".
 **Topic = script doctor 20 Dec** (strategist + radar off since 19 Dec; checker asked who picks T6). 850-আসন peg is now 11+ days old → dropped. Fresh peg: India–EU free trade agreement **signed Tue/Wed 16 Dec 2026 in Brussels** = 7 days old on Wed 23 (torko §2 ≤ 7 d ✓). Not T3–T5 again (bill, car prices, interest): this is trade/jobs/farmers. Cars appear only as the EU side's gain, not T4's "দাম বাড়ল".
 Set: হাটের ধারে কাপড়-জুতোর দোকান (bg `village`, morning), দোকানে ঝোলানো জামা, এক জোড়া চামড়ার জুতো, দুধের ক্যান — different from T3/T5 (veranda) and T4 (road). Music: a calm info track 0.08, not T3/T4/T5's.
