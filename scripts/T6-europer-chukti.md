@@ -1,6 +1,6 @@
 # T6 — "ইউরোপের সঙ্গে বড় চুক্তি! জিতল কে?" — FINAL SCRIPT — READY (20 Dec 2026, script doctor) — **Thu 24 Dec** MORNING (FB ~10:00) · polished 23 Dec 11:2x (line 8 + board 7/8 = CBAM fact, peg re-checked)
 
-> **v2 (২৩ ডিসেম্বর রাত, মালিকের চ্যাট) — এটাই পোস্ট হবে:** `videos/2026-12-24-torko-6.mp4`, ৩৬.৮ সে., ১৪টা শট, ৭ লাইন (নিচের লাইন ১, ২, ৩, ৪, ৫+৬ মিলিয়ে, ৯ ছোট করে, ১০; কার্বন-করের ৭–৮ বাদ)। মামা ৩ · দাদু ২ · টুম্পা ২। ভয়েস EL v4 (২৩৩ ক্রেডিট)। spec: `scripts/specs/T6-spec-maker.py`। qc + retention --torko PASS। মিউজিক: "Scheming Weasel (faster version)"। ক্যাপশন নিচেরটাই, শুধু মিউজিকের নাম এটা।
+> **v2 (২৩ ডিসেম্বর রাত, মালিকের চ্যাট) — এটাই পোস্ট হবে:** `videos/2026-12-24-torko-6.mp4`, ৩৬.৮ সে., ১৪টা শট, ৭ লাইন (নিচের লাইন ১, ২, ৩, ৪, ৫+৬ মিলিয়ে, ৯ ছোট করে, ১০; কার্বন-করের ৭–৮ বাদ)। মামা ৩ · দাদু ২ · টুম্পা ২। ভয়েস EL v4 (২৩৩ ক্রেডিট)। spec: `scripts/specs/T6-spec-maker.py`। qc + retention --torko PASS। মিউজিক + এফেক্ট: নতুন, ElevenLabs (২৪ ডিসে রাত, `scripts/specs/T6-mix.json`)। ক্যাপশন নিচেরটা হুবহু।
 > লাইন ৫: "আর আমাদের জামাকাপড়, জুতো? ইউরোপে শুল্ক একেবারে শূন্য!" · লাইন ৬: "চাষি বাঁচল, কারিগর জিতল — তাহলে তো ভারতেরই লাভ বেশি!"
 
 Rules: `rules/torko-series.md` + owner log lines 18 Dec 20:20 / 23:00 / 23:03 (India-vs-other topic → **India's side leads and wins**, never make India look bad; full CTA in video + caption). Target 45–55 s, ~117 spoken words, 10 lines, none over 14 words. Headline: ["ইউরোপের সঙ্গে চুক্তি!", "জিতল কে?"]. Badge "#মামা_বনাম_দাদু".
@@ -39,8 +39,7 @@ Kept #1 (both scorers' top): biggest number + a side taken in line 1 (torko §2)
 ইউরোপের সঙ্গে বড় চুক্তি! জিতল কে? 🇮🇳🤝🇪🇺
 ১৬ ডিসেম্বর ব্রাসেলসে ভারত আর ইউরোপীয় ইউনিয়নের মুক্ত বাণিজ্য চুক্তি সই হলো। ভারতের ৯০.৭% রপ্তানি বিনা শুল্কে ইউরোপে যাবে, দুধ আর অনেক কৃষিপণ্য চুক্তির বাইরে। কার্বন-করে ইউরোপ অন্য দেশকে যে ছাড় দেবে, ভারতও তা পাবে। চালু হবে অনুমোদনের পরে, ২০২৭-এ।
 তুমি কার দলে — মামা না দাদু? কমেন্টে লেখো 👇 ভালো লাগলে লাইক আর ফলো করো!
-তথ্যসূত্র: EU Reporter (১৭ ডিসেম্বর ২০২৬), Reuters/Khaleej Times (১৬ ডিসেম্বর), Business Today (১৬ ডিসেম্বর), Gulf Today/WAM (১৮ ডিসেম্বর), IANS/ENewsTime (১৭ ডিসেম্বর), The Reader, Particle News, EY India (১৬ ডিসেম্বর), Univest, Autocar India। চরিত্রগুলো কাল্পনিক, ভয়েস AI দিয়ে তৈরি।
-Music: "<track>" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
+তথ্যসূত্র: EU Reporter (১৭ ডিসেম্বর ২০২৬), Reuters/Khaleej Times (১৬ ডিসেম্বর), Business Today (১৬ ডিসেম্বর), Gulf Today/WAM (১৮ ডিসেম্বর), IANS/ENewsTime (১৭ ডিসেম্বর), The Reader, Particle News, EY India (১৬ ডিসেম্বর), Univest, Autocar India। চরিত্রগুলো কাল্পনিক, ভয়েস ও মিউজিক AI দিয়ে তৈরি।
 #মামা_বনাম_দাদু #ভারত_ইউরোপ_চুক্তি #বাংলাখবর #India #BanglaCartoon
 
 ## তথ্য (২০ ডিসেম্বর দেখা) — পোস্টের আগে আবার একবার দেখো
