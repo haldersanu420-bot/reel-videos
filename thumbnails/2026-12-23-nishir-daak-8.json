@@ -1,0 +1,41 @@
+{
+ "layout": "bold",
+ "safe": "shorts",
+ "ghost": true,
+ "lines": [
+  "পায়ে শিশির কেনে?"
+ ],
+ "colors": {
+  "শিশির": "#FF2A2A"
+ },
+ "size": 70,
+ "scene": "room",
+ "tint": "#06102A",
+ "tint_op": 0.6,
+ "prop": "door_bar_feet",
+ "prop_at": [
+  470,
+  450
+ ],
+ "prop_scale": 1.1,
+ "chars": [
+  {
+   "type": "grandpa",
+   "mood": "shock",
+   "arm": "down",
+   "x": 548,
+   "scale": 0.82,
+   "face": "right",
+   "head_y": 340
+  }
+ ],
+ "dark": 0.72,
+ "glow": [
+  720,
+  500
+ ],
+ "glow_r": 420,
+ "glow_color": "#9DB4FF",
+ "side_shade": 0.3,
+ "tag": "নিশির ডাক • পর্ব ৮"
+}

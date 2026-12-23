@@ -263,6 +263,29 @@ def prop(kind):
                  f'<rect x="{lx - 30}" y="{ly - 72}" width="60" height="16" rx="5" fill="#B71C1C" stroke="#111" stroke-width="5"/>'
                  f'<path d="M{lx - 30},{ly - 72} q30,-50 60,0" fill="none" stroke="#111" stroke-width="5"/>')
         return "".join(s)
+    if kind == "door_bar_feet":
+        # নিশির ডাক ৮: door barred from inside (wooden খিল across, left) + bed edge with bare feet, dew drops and grass blades (right)
+        x, y, w, h = 300, 250, 170, 330
+        s = [f'<rect x="{x - 18}" y="{y - 18}" width="{w + 36}" height="{h + 18}" fill="#2B1D14" stroke="#111" stroke-width="7"/>',
+             f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#5D4037" stroke="#1A1A1A" stroke-width="6"/>',
+             f'<line x1="{x + w / 2}" y1="{y + 6}" x2="{x + w / 2}" y2="{y + h - 6}" stroke="#2E1F15" stroke-width="6"/>',
+             f'<rect x="{x - 40}" y="{y + 150}" width="{w + 80}" height="26" rx="5" fill="#A1887F" stroke="#111" stroke-width="6"/>',
+             f'<rect x="{x - 52}" y="{y + 140}" width="22" height="46" fill="#3E2A1E" stroke="#111" stroke-width="5"/>',
+             f'<rect x="{x + w + 30}" y="{y + 140}" width="22" height="46" fill="#3E2A1E" stroke="#111" stroke-width="5"/>']
+        bx, by = 560, 520   # bed edge + quilt + two bare feet sticking out
+        s.append(f'<rect x="{bx - 40}" y="{by + 40}" width="420" height="60" fill="#6D4C41" stroke="#111" stroke-width="6"/>'
+                 f'<path d="M{bx - 40},{by + 42} Q{bx + 60},{by - 30} {bx + 170},{by + 10} L{bx + 170},{by + 46} L{bx - 40},{by + 46} Z" fill="#3949AB" stroke="#111" stroke-width="6"/>')
+        for i, (fx, fy) in enumerate(((bx + 215, by + 4), (bx + 300, by + 14))):
+            s.append(f'<path d="M{fx - 45},{fy + 30} Q{fx - 40},{fy - 10} {fx},{fy - 22} Q{fx + 40},{fy - 30} {fx + 48},{fy + 6} Q{fx + 50},{fy + 34} {fx},{fy + 36} Z" fill="#E0AC7E" stroke="#111" stroke-width="5"/>')
+            for t in range(5):   # toes
+                s.append(f'<circle cx="{fx + 44}" cy="{fy - 18 + t * 10}" r="{7 - t * 0.6:.1f}" fill="#E0AC7E" stroke="#111" stroke-width="3.5"/>')
+            for gx_, gy_, rot in ((fx - 20, fy + 10, -30), (fx + 12, fy - 6, 20), (fx + 28, fy + 22, -10)):   # grass blades
+                s.append(f'<path d="M{gx_},{gy_} q6,-22 2,-40 q8,18 4,40 Z" fill="#66BB6A" stroke="#1B5E20" stroke-width="2.5" transform="rotate({rot},{gx_},{gy_})"/>')
+            for dx_, dy_ in ((-28, -4), (-6, 20), (20, -14), (36, 18), (-14, 32)):   # dew drops (glistening)
+                s.append(f'<ellipse cx="{fx + dx_}" cy="{fy + dy_}" rx="5" ry="7" fill="#E1F5FE" stroke="#4FC3F7" stroke-width="2"/>'
+                         f'<circle cx="{fx + dx_ - 1.5}" cy="{fy + dy_ - 2.5}" r="1.8" fill="#FFF"/>')
+        s.append(f'<ellipse cx="{bx + 320}" cy="{by + 130}" rx="9" ry="12" fill="#B3E5FC" opacity="0.85"/>')   # drip on the floor
+        return "".join(s)
     if kind == "banyan_loop":
         # banyan tree on a foggy night field, a dashed white loop of walking around it (কানাভুলো) — centred near (560,475)
         x, y = 560, 475
