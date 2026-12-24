@@ -263,6 +263,25 @@ def prop(kind):
                  f'<rect x="{lx - 30}" y="{ly - 72}" width="60" height="16" rx="5" fill="#B71C1C" stroke="#111" stroke-width="5"/>'
                  f'<path d="M{lx - 30},{ly - 72} q30,-50 60,0" fill="none" stroke="#111" stroke-width="5"/>')
         return "".join(s)
+    if kind == "lamp_four_shadows":
+        # নিশির ডাক ৯: hurricane lamp on the floor, warm wall glow; 3 seated shadows + a 4th tall standing shadow whose hand rests on the 3rd (only shadows, no body)
+        x, y = 560, 475
+        s = [f'<ellipse cx="{x}" cy="{y + 20}" rx="300" ry="230" fill="#FFB347" opacity="0.22"/>']
+        for sx in (x - 150, x - 50, x + 50):   # three seated head+shoulder shadows
+            s.append(f'<ellipse cx="{sx}" cy="{y + 20}" rx="34" ry="42" fill="#0A0604" opacity="0.92"/>'
+                     f'<path d="M{sx - 62},{y + 170} Q{sx - 58},{y + 70} {sx},{y + 62} Q{sx + 58},{y + 70} {sx + 62},{y + 170} Z" fill="#0A0604" opacity="0.92"/>')
+        tx = x + 160   # the 4th: tall, standing, arm down onto the 3rd shadow's shoulder
+        s.append(f'<ellipse cx="{tx}" cy="{y - 205}" rx="40" ry="50" fill="#050302"/>'
+                 f'<path d="M{tx - 22},{y - 160} L{tx + 22},{y - 160} Q{tx + 78},{y - 140} {tx + 74},{y - 60} L{tx + 66},{y + 170} L{tx - 60},{y + 170} L{tx - 70},{y - 60} Q{tx - 76},{y - 140} {tx - 22},{y - 160} Z" fill="#050302"/>'
+                 f'<path d="M{tx - 62},{y - 110} Q{tx - 120},{y - 20} {x + 70},{y + 72} L{x + 52},{y + 88} Q{tx - 140},{y - 10} {tx - 72},{y - 70} Z" fill="#050302"/>')
+        lx, ly = x, y + 230   # hurricane lamp on the floor
+        s.append(f'<ellipse cx="{lx}" cy="{ly - 40}" rx="130" ry="120" fill="#FFB347" opacity="0.35"/>'
+                 f'<rect x="{lx - 40}" y="{ly + 40}" width="80" height="22" rx="6" fill="#B71C1C" stroke="#111" stroke-width="5"/>'
+                 f'<ellipse cx="{lx}" cy="{ly - 5}" rx="38" ry="52" fill="#FFE0A0" stroke="#111" stroke-width="5" opacity="0.95"/>'
+                 f'<path d="M{lx},{ly - 30} q-12,22 0,40 q12,-18 0,-40 Z" fill="#FF8F00"/>'
+                 f'<rect x="{lx - 30}" y="{ly - 72}" width="60" height="16" rx="5" fill="#B71C1C" stroke="#111" stroke-width="5"/>'
+                 f'<path d="M{lx - 30},{ly - 72} q30,-50 60,0" fill="none" stroke="#111" stroke-width="5"/>')
+        return "".join(s)
     if kind == "door_bar_feet":
         # নিশির ডাক ৮: door barred from inside (wooden খিল across, left) + bed edge with bare feet, dew drops and grass blades (right)
         x, y, w, h = 300, 250, 170, 330

@@ -1,0 +1,41 @@
+{
+ "layout": "bold",
+ "safe": "shorts",
+ "ghost": true,
+ "lines": [
+  "ছায়া ৪টে কেন?"
+ ],
+ "colors": {
+  "৪টে": "#FF2A2A"
+ },
+ "size": 74,
+ "scene": "room",
+ "tint": "#0A0614",
+ "tint_op": 0.6,
+ "prop": "lamp_four_shadows",
+ "prop_at": [
+  688,
+  420
+ ],
+ "prop_scale": 0.66,
+ "chars": [
+  {
+   "type": "daughter",
+   "mood": "shock",
+   "arm": "down",
+   "x": 488,
+   "scale": 0.68,
+   "face": "right",
+   "head_y": 400
+  }
+ ],
+ "dark": 0.72,
+ "glow": [
+  688,
+  560
+ ],
+ "glow_r": 430,
+ "glow_color": "#FFB347",
+ "side_shade": 0.3,
+ "tag": "নিশির ডাক • পর্ব ৯"
+}
