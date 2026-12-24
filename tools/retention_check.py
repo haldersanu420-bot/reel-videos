@@ -4,6 +4,7 @@ Run on the FINAL watermarked MP4, after tools/qc.py, before Facebook/Instagram/Y
 
   python3 tools/retention_check.py videos/<file>.mp4            # ghost, 7–20 s
   python3 tools/retention_check.py videos/<file>.mp4 --torko    # morning debate, 25–45 s
+  python3 tools/retention_check.py videos/<file>.mp4 --hashi    # 7-day comedy, 12–32 s
 
 FAIL (exit 1) = fix and render again; never post a FAIL. WARN = fix if you can, else one line in the log.
 Checks (all free, ffmpeg only):
@@ -47,11 +48,11 @@ def frame_luma(f, t):
     return float(m.group(1)) if m else -1
 
 
-def main(f, torko=False):
+def main(f, torko=False, hashi=False):
     fails, warns, info = [], [], []
     dur = duration(f)
     info.append(f"length {dur:.1f} s")
-    lo, hi = (25.0, 45.0) if torko else (7.0, 20.5)   # --torko = morning debate reel (rules/torko-series.md)
+    lo, hi = (12.0, 32.0) if hashi else (25.0, 45.0) if torko else (7.0, 20.5)   # --torko = morning debate reel (rules/torko-series.md)
     if not lo <= dur <= hi:
         fails.append(f"length {dur:.1f} s — must be {lo:.0f}–{hi:.0f} s (cut words/scenes, never speed up the voice)")
 
@@ -96,7 +97,7 @@ def main(f, torko=False):
     elif longest > 2.5:
         warns.append(f"picture nearly still for {longest:.1f} s (aim ≤ 2.5 s)")
 
-    if torko:   # editing v2 (owner 23 Dec 2026): a new shot (cut / full-screen graphic) every few seconds, not one long two-shot
+    if torko or hashi:   # editing v2 (owner 23 Dec 2026): a new shot (cut / full-screen graphic) every few seconds, not one long two-shot
         cuts = [0.0]
         for i in range(1, len(fr)):
             if sum(abs(a - b) for a, b in zip(fr[i], fr[i - 1])) / len(fr[i]) > 16 and i / 4.0 - cuts[-1] >= 0.75:
@@ -132,4 +133,4 @@ if __name__ == "__main__":
     if len(files) != 1:
         print(__doc__)
         sys.exit(2)
-    sys.exit(main(files[0], "--torko" in sys.argv))
+    sys.exit(main(files[0], "--torko" in sys.argv, "--hashi" in sys.argv))

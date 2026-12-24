@@ -261,7 +261,7 @@ TYPES = {
 
 def style_of(c):
     st = dict(TYPES.get(c.get("type", "man"), TYPES["man"]))
-    st.update({k: v for k, v in c.items() if k in ("skin", "hair", "glasses", "moustache", "top_c", "bottom_c", "border_c", "bindi")})
+    st.update({k: v for k, v in c.items() if k in ("skin", "hair", "glasses", "moustache", "top", "top_c", "bottom", "bottom_c", "border_c", "bindi", "wear")})
     return st
 
 def hair_back(st):
@@ -315,6 +315,13 @@ def mouth(o, mood, w=46):
         return f'<path d="M{-w/2},6 Q0,-4 {w/2},6" fill="none" stroke="{OL}" stroke-width="8" stroke-linecap="round"/>'
     return f'<path d="M{-w/2},2 L{w/2},2" stroke="{OL}" stroke-width="7" stroke-linecap="round"/>'
 
+def cap_svg(c="#8E2430", c2="#F2C14E"):
+    """Bengali winter monkey cap: covers head, ears and chin, face stays open."""
+    return (f'<path fill-rule="evenodd" d="M-126,20 Q-136,-132 0,-134 Q136,-132 126,20 Q122,128 0,138 Q-122,128 -126,20 Z '
+            f'M-84,14 Q-84,-66 0,-68 Q84,-66 84,14 Q80,96 0,98 Q-80,96 -84,14 Z" fill="{c}" stroke="{OL}" stroke-width="{SW}"/>'
+            f'<path d="M-114,-58 Q0,-116 114,-58" fill="none" stroke="{c2}" stroke-width="16"/>'
+            f'<circle cx="0" cy="-142" r="30" fill="{c2}" stroke="{OL}" stroke-width="7"/>')
+
 def head(st, mood="smile", talk=0.0, look=(0, 0), blink=False, sleep=False, t=0.0):
     """Head centred at (0,0), radius 105."""
     skin = st["skin"]
@@ -362,6 +369,8 @@ def head(st, mood="smile", talk=0.0, look=(0, 0), blink=False, sleep=False, t=0.
         yy = 20 + (t * 60) % 60
         g.append(f'<path d="M-40,{yy-14:.1f} Q-30,{yy+4:.1f} -40,{yy+10:.1f} Q-50,{yy+4:.1f} -40,{yy-14:.1f} Z" fill="#7FD3F7" stroke="#2B2B2B" stroke-width="3"/>')
     g.append("</g>")
+    if "cap" in (st.get("wear") or []):
+        g.append(cap_svg())
     return "".join(g)
 
 def arm(x0, y0, ang, color, skin, length=230):
@@ -448,8 +457,16 @@ def body_parts(st, pose, armmode, t, run, hold_phone_glow):
             left, right = 60 + math.sin(t * 4) * 12, -15
         else:
             left, right = 15 + sw * 0.6, -15 - sw * 0.6
+        if isinstance(armmode, (list, tuple)):      # exact angles: [viewer-left arm, viewer-right arm]
+            left, right = armmode[0] + math.sin(t * 5) * 3, armmode[1]
         torso.insert(0, arm(sx, sy, right, armc, skin))
         front.append(arm(-sx, sy, left, armc, skin))
+        if st.get("hold"):                          # anything in the hand: svg drawn upright around (0,0)
+            a = math.radians(left)
+            front.append(f'<g transform="translate({-sx - 222 * math.sin(a):.1f},{sy + 222 * math.cos(a):.1f})">{st["hold"]}</g>')
+    if "muffler" in (st.get("wear") or []):
+        front.append(f'<path d="M-92,{-612+dy} Q0,{-560+dy} 92,{-612+dy} L88,{-560+dy} Q0,{-506+dy} -88,{-560+dy} Z" fill="#E08E2B" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+                     f'<path d="M20,{-548+dy} L76,{-556+dy} L92,{-400+dy} L38,{-392+dy} Z" fill="#E08E2B" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>')
     return behind, legs, torso, front
 
 def person(c, st, t, x, sc, pose, mood, armmode, talk, look, face, run, hop, glow, tilt):
@@ -511,7 +528,30 @@ def mg_svg(p, t, at):
     if p.get("title"):
         o.append(pop(540, 400, back(q / 0.3), T(540, 420, p["title"], p.get("title_size", 92))))
     k = p["k"]
-    if k == "count":
+    if k == "scene":            # cutaway with its own bg + props + people: {"scene_bg", "chars": [...], "items": [props], "sepia": true}
+        o = [bg(p.get("scene_bg", "room"), 0, t)]
+        for c in p.get("chars", []):
+            o.append(person(c, style_of(c), t, c.get("x", 540), c.get("scale", .8), c.get("pose", "stand"), c.get("mood", "smile"), c.get("arm", "down"), 0, (0, 0), c.get("face", "left"), 0, 0, 0, 0))
+        o += [prop_svg(q2, t, at + q2.get("at", 0), None) for q2 in p.get("items", []) if q >= q2.get("at", 0)]
+        if p.get("sepia"): o.append(f'<rect width="{W}" height="{H}" fill="#7A4B12" opacity=".18"/>')
+        if p.get("title"): o.append(pop(540, 400, back(q / 0.3), T(540, 420, p["title"], p.get("title_size", 92))))
+    elif k == "slip":           # somebody slips on the bank and falls into the pond: {"who": cast style, "hit": s until the splash}
+        hit = p.get("hit", 1.0); u = clamp(q / hit); st_ = style_of(p["who"]); o = [bg("pond", 0, t)]
+        if q < hit:
+            x = 230 + 520 * ease_io(u); y = -130 + (-230 * math.sin(math.pi * min(1, u * 1.15)) if u > .3 else 0) + 330 * max(0, u - .55) / .45
+            o.append(f'<g transform="translate({x - 540:.0f},{y:.0f}) rotate({110 * ease_io(max(0, (u - .2) / .8)):.0f},540,900)">' + person({"id": "x"}, st_, t, 540, .9, "stand", "shock", "up", .8, (0, 0), "left", 0, 0, 0, 0) + "</g>")
+        else:
+            v = q - hit
+            for i in range(18):
+                a = math.radians(-165 + i * 8.8); r = (900 + 260 * (i % 3)) * v
+                o.append(f'<circle cx="{560 + r*math.cos(a):.0f}" cy="{1270 + r*math.sin(a) + 1500*v*v:.0f}" r="{max(8, 40 - 26*v - 5*(i%3)):.0f}" fill="#BFE6F5" stroke="{OL}" stroke-width="6"/>')
+            up = ease_out((v - .25) / .3)       # the head pops up, very wet
+            o.append(f'<g transform="translate(560,{1560 - 430*up:.0f}) scale(1.75)">' + head(st_, "sad", 0, (0, 0), False, t=t)
+                     + f'<path d="M-70,-118 Q-10,-176 78,-124 L20,-128 Z" fill="#43A047" stroke="{OL}" stroke-width="6"/><circle cx="-14" cy="-150" r="22" fill="#F06292" stroke="{OL}" stroke-width="5"/></g>')
+            o.append(f'<rect y="1270" width="{W}" height="{H-1270}" fill="#3F8FB8"/><ellipse cx="560" cy="1276" rx="{270 + 60*math.sin(t*5):.0f}" ry="34" fill="none" stroke="#BFE6F5" stroke-width="12"/>')
+            if v < 1.6 and p.get("bang", "ঝপাং!"): o.append(f'<g transform="rotate(-8,540,620)">' + pop(540, 600, back(v / .18), T(540, 640, p.get("bang", "ঝপাং!"), 230, "#FFD23F", 34)) + "</g>")
+        if p.get("title"): o.append(pop(540, 400, back(q / 0.3), T(540, 420, p["title"], p.get("title_size", 92))))
+    elif k == "count":
         u = ease_io(clamp((q - 0.15) / p.get("dur", 1.1)))
         v = p["from"] + (p["to"] - p["from"]) * u
         col = p.get("color", "#FFD23F")
@@ -603,6 +643,17 @@ def bg(kind, dim=0.0, t=0.0):
         s += [f'<line x1="0" y1="{y}" x2="{W}" y2="{y}" stroke="#000" stroke-opacity="0.12" stroke-width="5"/>' for y in range(FLOOR + 100, H, 115)]
         if kind == "night":
             s.append(f'<rect width="{W}" height="{H}" fill="#0B0E2A" opacity="0.25"/>')
+    elif kind == "bath":        # village bathroom: tiles, tap, bucket (water = prop {"type": "water"})
+        s.append(f'<rect width="{W}" height="{H}" fill="#BFE6EA"/>')
+        s += [f'<rect x="{x}" y="{y}" width="126" height="126" rx="8" fill="{"#D3F0F2" if (x//135 + y//135) % 2 else "#A9DBE1"}"/>' for x in range(0, W, 135) for y in range(0, FLOOR, 135)]
+        s.append(f'<rect y="{FLOOR-12}" width="{W}" height="{H-FLOOR+12}" fill="#7FA9B5"/><rect y="{FLOOR-12}" width="{W}" height="16" fill="{OL}" opacity=".6"/>')
+        s.append(f'<path d="M1080,800 L900,800 Q850,800 850,850 L850,884 L896,884 L896,858 Q896,846 910,846 L1080,846 Z" fill="#B0BEC5" stroke="{OL}" stroke-width="{SW}"/>'
+                 f'<rect x="930" y="760" width="26" height="44" fill="#90A4AE" stroke="{OL}" stroke-width="6"/><rect x="896" y="738" width="94" height="28" rx="14" fill="#E53935" stroke="{OL}" stroke-width="6"/>')
+    elif kind == "pond":
+        s.append(f'<rect width="{W}" height="{H}" fill="#A8DDF3"/><path d="M0,820 Q270,740 540,800 T1080,770 L1080,1240 L0,1240 Z" fill="#6DBB63" stroke="{OL}" stroke-width="6"/>'
+                 f'<path d="M0,1100 L420,1100 L520,1290 L0,1290 Z" fill="#B98350" stroke="{OL}" stroke-width="{SW}"/>'
+                 f'<rect y="1240" width="{W}" height="{H-1240}" fill="#3F8FB8"/>'
+                 + "".join(f'<path d="M{(i*230 + t*40) % 1300 - 150:.0f},{1330 + i*70} q40,-18 80,0 t80,0" fill="none" stroke="#BFE6F5" stroke-width="8" stroke-linecap="round"/>' for i in range(8)))
     elif kind in ("veranda", "village"):
         s.append(f'<rect width="{W}" height="{H}" fill="#9ED8F5"/>'
                  '<circle cx="880" cy="560" r="60" fill="#FFE04A"/>'
@@ -751,6 +802,21 @@ def prop_svg(p, t, at, tap):
         for i, l in enumerate(lines):
             inner += txt(x, y - hh / 2 + 35 + size * 1.05 + i * size * 1.25, l, size, "#E53935" if l == p.get("red") else col, None)
         out.append(pop(x, y, k, inner))
+    elif kind == "water":       # falling water: {"x", "y0", "y1", "w"} + splash drops at the bottom
+        x, y0, y1, w0 = p["x"], p["y0"], p["y1"], p.get("w", 30)
+        y1 = min(y1, y0 + (t - at) * 1800)
+        out.append(f'<path d="M{x-w0/2},{y0} L{x+w0/2},{y0} L{x+w0*.62},{y1} L{x-w0*.62},{y1} Z" fill="#6EC6F0" stroke="{OL}" stroke-width="5"/>'
+                   + "".join(f'<rect x="{x-w0*.28+i*w0*.28:.0f}" y="{y0 + ((t*900 + i*170) % max(60, y1-y0-60)):.0f}" width="6" height="52" rx="3" fill="#fff" opacity=".8"/>' for i in range(3)))
+        for i in range(8):
+            u = (t * 2.2 + i * .37) % 1; d = (i - 3.5) * 26
+            out.append(f'<circle cx="{x + d*u*1.8:.0f}" cy="{y1 - 120*math.sin(math.pi*u)*(1 - abs(i-3.5)/7):.0f}" r="{11 - 5*u:.0f}" fill="#6EC6F0" stroke="{OL}" stroke-width="4"/>')
+    elif kind == "stamp":       # rubber-stamp slam: {"text", "x", "y", "size", "color", "rot"}
+        z = 1 + 1.5 * (1 - ease_out((t - at) / 0.14)); sz = p.get("size", 90); ww = len(p["text"]) * sz * .47 + 90
+        out.append(f'<g transform="translate({p.get("x", 540)},{p.get("y", 700)}) rotate({p.get("rot", -8)}) scale({z:.2f})"><rect x="{-ww/2:.0f}" y="{-sz*.85:.0f}" width="{ww:.0f}" height="{sz*1.7:.0f}" rx="24" fill="{p.get("color", "#E53935")}" stroke="#fff" stroke-width="12"/>'
+                   + txt(0, sz * .34, p["text"], sz, "#fff", None) + "</g>")
+    elif kind == "sway":        # svg that shivers / swings: {"svg", "cx", "cy", "amp": px, "deg": degrees, "hz"}
+        w = math.sin((t - at) * p.get("hz", 7) * 2 * math.pi)
+        out.append(f'<g transform="translate({p.get("amp", 0)*w:.1f},0) rotate({p.get("deg", 0)*w:.2f},{p.get("cx", 540)},{p.get("cy", 700)})">' + pop(p.get("cx", 540), p.get("cy", 900), k, p["svg"]) + "</g>")
     elif kind == "svg":
         out.append(pop(p.get("cx", 540), p.get("cy", 900), k, p["svg"]))
     elif kind == "mg":
@@ -1137,7 +1203,8 @@ class Show:
         for c in sc.get("chars", []):
             st = state[c["id"]]
             cs = self.cast.get(c["id"], {})
-            sty = style_of(cs)
+            sty = style_of({**cs, **{k: v for k, v in st.items() if k in ("top", "top_c", "wear", "glasses")}})
+            sty["hold"] = st.get("hold")
             x, scl, pose = pos[c["id"]]
             if pose == "sleep":
                 world.append(sleeper(c, sty, t, x, scl)); continue
@@ -1147,6 +1214,8 @@ class Show:
             if sp is not None and sp["who"] in pos and sp["who"] != c["id"] and st.get("look") != "down":
                 look = (1 if pos[sp["who"]][0] > x else -1, 0)
             face = st.get("face", "left")
+            if st.get("shiver"):
+                x += st["shiver"] * math.sin(t * 46)
             hop = 0.0
             if "_hop_t" in st and 0 <= t - st["_hop_t"] < 0.35:
                 hop = math.sin((t - st["_hop_t"]) / 0.35 * math.pi) * 45
