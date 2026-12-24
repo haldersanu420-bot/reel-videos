@@ -18,7 +18,7 @@ OWNER 24 Dec 2026 14:38: for 7 days (25–31 Dec) make ONLY these 7 comedy reels
 7. নিষেধ: জাত, ধর্ম, শরীর, গরিব মানুষ, কোনো দল বা ভারতকে ছোট করা; অন্যের সংলাপ/চরিত্র কপি; বাংলাদেশি টান। খবর/তথ্য নেই, তাই তথ্যসূত্র লাগে না।
 
 ## ৩. বানানো (H1 = নমুনা)
-1. ভয়েস: VOICE CAST (খাতায়), `eleven_v4`, প্রতি লাইনে ১টা টেক, এক flow। ফলের JSON থেকে `l<n>.mp3` + `l<n>.json` (শব্দের সময়; `[ট্যাগ]` শব্দ বাদ)।
+1. ভয়েস: VOICE CAST (খাতায়), `eleven_v4`, প্রতি লাইনে ১টা টেক, এক flow। `creative_get_flow_run_status` (`_save_result_to_file: true`) → `python3 tools/el_fetch.py <ফাইল> <ফোল্ডার>` → `l<n>.mp3` + `l<n>.json` (শব্দের সময়; `[ট্যাগ]` শব্দ বাদ)।
 2. `python3 tools/tighten.py <ফোল্ডার>` — ফাঁকা কাটে (হাসির ছন্দ); মোচড়ের আগে থামতে `gaps.json`।
 3. `scripts/specs/H1-spec-maker.py` কপি → `H<n>-spec-maker.py`। রেন্ডারারে নতুন (২৪ ডিসে): bg `bath`, `pond`; চরিত্রে `wear` ["cap","muffler"], `top`/`top_c`, `hold` (হাতে SVG), `arm` [বাঁ কোণ, ডান কোণ], `shiver`; prop `water`, `stamp`, `sway`; mg `scene` (যেকোনো গ্যাগ-ছবি), `slip` (পুকুরে পড়া)। নতুন গ্যাগ লাগলে SVG এঁকে `scene`-এ দাও।
 4. মিউজিক: নতুন, ২৮–৩০ সে. (~২০০ ক্রেডিট); এফেক্ট ৩টে নতুন (~৮ করে)। `mix.json`: `"music_db": -8`, প্রতি লাইনে ≥ ১২ dB। মোচড়ের আগে মিউজিক থামে।
