@@ -1,49 +1,54 @@
-"""H1 "শীতে চান" — first reel of the 7-day comedy run (rules/hashi-series.md). Copy for H2…H7.
-Usage: python3 scripts/specs/H1-spec-maker.py <folder with l0.mp3 + l0.json (word times) …>  -> <folder>/cartoon.json"""
+"""H1 "সান্তা মামা" (Fri 25 Dec, Christmas) — rules/hashi-series.md.
+Usage: python3 scripts/specs/H1-spec-maker.py <folder with l0.mp3 + l0.json …>  -> <folder>/cartoon.json"""
 import json, os, sys
 W = os.path.abspath(sys.argv[1]) + "/"
-OL = "#2B2B2B"; S = f'stroke="{OL}" stroke-width="7" stroke-linejoin="round"'
-WHO = ["mama", "mama", "ma", "mama", "dadu", "mama", "tumpa", "tumpa"]
+OL = "#2B2B2B"; S = f'stroke="{OL}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"'
+WHO = ["mama", "bablu", "mama", "dadu", "mama", "ma", "tumpa", "mama", "bablu"]
 words = [json.load(open(W + f"l{i}.json")) for i in range(len(WHO))]
-TXT = [" ".join(w["text"] for w in ws) for ws in words]
 def line(i, **k):
-    return {"who": WHO[i], "text": TXT[i], "pace": "normal", "pause_before": 0, "pause_after": k.pop("after", 0.0),
+    return {"who": WHO[i], "text": " ".join(w["text"] for w in words[i]), "pace": "normal", "pause_before": 0, "pause_after": k.pop("after", 0.0),
             "audio": {"url": f"file://{W}l{i}.mp3", "words": words[i]}, **k}
 def who(cid, mood, arm="down", x=540, scale=.95, **k): return {"id": cid, "x": x, "scale": scale, "mood": mood, "arm": arm, **k}
 b = lambda a, c: f"burst:{a}:{c}"
-MUG = f'<g transform="rotate(-58)"><path d="M-58,-46 L58,-46 L48,64 L-48,64 Z" fill="#E53935" {S}/><ellipse cx="0" cy="-46" rx="58" ry="17" fill="#6EC6F0" {S}/><path d="M56,-24 q44,8 34,50 q-8,22 -40,16" fill="none" stroke="{OL}" stroke-width="16"/></g>'
-SOAP = f'<rect x="-88" y="-52" width="176" height="104" rx="44" fill="#F48FB1" {S}/><rect x="-54" y="-24" width="108" height="48" rx="22" fill="none" stroke="#C2185B" stroke-width="6"/><circle cx="-84" cy="-58" r="20" fill="#fff" opacity=".9" {S}/><circle cx="72" cy="-66" r="28" fill="#fff" opacity=".9" {S}/><circle cx="104" cy="-22" r="16" fill="#fff" opacity=".9" {S}/>'
-def gamcha(w=210, h=330):
-    v = "".join(f'<rect x="{x}" y="0" width="16" height="{h}" fill="#fff" opacity=".55"/>' for x in range(-w//2 + 20, w//2 - 10, 46))
-    z = "".join(f'<rect x="{-w//2}" y="{y}" width="{w}" height="16" fill="#fff" opacity=".55"/>' for y in range(24, h, 52))
-    return f'<rect x="{-w//2}" y="0" width="{w}" height="{h}" rx="10" fill="#D32F2F" {S}/>{v}{z}<rect x="{-w//2}" y="0" width="{w}" height="{h}" rx="10" fill="none" {S}/>' + "".join(f'<path d="M{x},{h} v26" stroke="{OL}" stroke-width="6"/>' for x in range(-w//2 + 8, w//2, 24))
-CAP = (f'<path d="M-122,40 Q-132,-100 0,-104 Q132,-100 122,40 Z" fill="#1E88E5" {S}/><path d="M-124,36 Q0,-6 124,36 L124,72 Q0,28 -124,72 Z" fill="#FFD23F" {S}/><circle cx="0" cy="-116" r="30" fill="#FFD23F" {S}/>')
-# the gag: a shivering towel in its own winter cap
-COLD = (f'<g transform="translate(540,640)">{gamcha(470, 640)}<g transform="translate(0,-8) scale(2.05)">{CAP}</g>'
-        + "".join(f'<circle cx="{d*85}" cy="250" r="40" fill="#fff" {S}/><circle cx="{d*85+4}" cy="258" r="16" fill="{OL}"/><path d="M{d*130},{186} L{d*50},{166}" stroke="{OL}" stroke-width="14" stroke-linecap="round"/>' for d in (-1, 1))
-        + f'<path d="M-90,390 l30,-24 l30,24 l30,-24 l30,24 l30,-24 l30,24" fill="none" stroke="{OL}" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/></g>'
-        + f'<path d="M-40,640 Q540,600 1120,640" fill="none" stroke="{OL}" stroke-width="12"/>')
-WINTER = {"top": "sweater", "top_c": "#7E57C2", "wear": ["cap", "muffler"]}
+g = lambda x, y, z, s, r=0: f'<g transform="translate({x},{y}) rotate({r}) scale({z})">{s}</g>'
+SACK = (f'<path d="M-150,-120 Q-250,40 -190,190 Q0,250 190,190 Q250,40 150,-120 Z" fill="#B5473C" {S}/><path d="M-165,-120 Q0,-70 165,-120 Q150,-190 90,-180 Q0,-150 -90,-180 Q-150,-190 -165,-120 Z" fill="#8E2F27" {S}/>'
+        f'<path d="M-158,-112 Q0,-56 158,-112" fill="none" stroke="#FFD23F" stroke-width="20"/><rect x="-60" y="10" width="120" height="110" rx="12" fill="#C9665B" {S}/><path d="M-60,40 l24,0 M-60,80 l24,0 M60,40 l-24,0 M60,80 l-24,0" stroke="#fff" stroke-width="7"/>')
+SPECS = f'<circle cx="-120" cy="0" r="92" fill="#D8F1FA" fill-opacity=".85" stroke="{OL}" stroke-width="22"/><circle cx="120" cy="0" r="92" fill="#D8F1FA" fill-opacity=".85" stroke="{OL}" stroke-width="22"/><path d="M-30,-14 Q0,-44 30,-14 M-212,-10 L-280,-60 M212,-10 L280,-60" fill="none" stroke="{OL}" stroke-width="22" stroke-linecap="round"/><path d="M-160,-40 l44,-24 M80,-40 l44,-24" stroke="#fff" stroke-width="14" stroke-linecap="round"/><path d="M-150,40 l36,-30 l18,30 l30,-26" fill="none" stroke="#78909C" stroke-width="6"/>'
+UMB = (f'<path d="M-250,20 Q-240,-210 0,-220 Q240,-210 250,20 Q190,-30 125,20 Q62,-30 0,20 Q-62,-30 -125,20 Q-190,-30 -250,20 Z" fill="#3949AB" {S}/><path d="M-125,20 Q-100,-140 0,-220 Q100,-140 125,20" fill="none" stroke="{OL}" stroke-width="7"/>'
+       f'<path d="M0,-220 L0,-256 M0,0 L0,230 Q0,290 -50,290 Q-96,290 -94,244" fill="none" stroke="{OL}" stroke-width="20" stroke-linecap="round"/><rect x="60" y="-116" width="74" height="60" rx="8" fill="#FFD23F" {S}/><path d="M72,-100 l50,0 M72,-76 l50,0" stroke="{OL}" stroke-width="5" stroke-dasharray="8 7"/>')
+KHUNTI = f'<rect x="-14" y="-40" width="28" height="210" rx="14" fill="#8A5A34" {S}/><path d="M-60,-170 L60,-170 L48,-40 L-48,-40 Z" fill="#CFD8DC" {S}/>'
+REMOTE = f'<rect x="-46" y="-130" width="92" height="260" rx="24" fill="#37474F" {S}/><circle cx="0" cy="-88" r="17" fill="#E53935"/>' + "".join(f'<circle cx="{x}" cy="{y}" r="11" fill="#fff"/>' for x in (-22, 0, 22) for y in (-36, -4, 28, 60, 92))
+CHARGER = f'<rect x="-44" y="-60" width="88" height="96" rx="16" fill="#fff" {S}/><path d="M-20,-60 l0,-34 M20,-60 l0,-34" stroke="#90A4AE" stroke-width="14"/><path d="M0,36 Q0,110 70,96 Q140,80 116,150" fill="none" stroke="{OL}" stroke-width="12"/>'
+CHAPPAL = f'<ellipse cx="0" cy="0" rx="62" ry="140" fill="#1E88E5" {S}/><path d="M0,-70 Q-60,-20 -56,50 M0,-70 Q60,-20 56,50" fill="none" stroke="#FFD23F" stroke-width="22"/>'
+MUGG = f'<path d="M-64,-70 L64,-70 L54,80 L-54,80 Z" fill="#43A047" {S}/><path d="M62,-40 q54,8 40,64 q-10,24 -46,18" fill="none" stroke="{OL}" stroke-width="16"/>'
+SANTA = {"top": "sweater", "top_c": "#D32F2F", "wear": ["santa", "beard", "coat"]}
+def gift(svg, z, at, until, title, stamp, bgc, st_at):
+    return {"type": "mg", "k": "scene", "at": at, "until": until, "scene_bg": b(*bgc), "title": title, "title_size": 104,
+            "items": [{"type": "sway", "at": 0, "amp": 0, "deg": 4, "hz": .9, "cx": 540, "cy": 860, "svg": g(540, 860, z, svg)}]
+                     + ([{"type": "stamp", "at": st_at, "text": stamp, "x": 540, "y": 1240, "size": 88}] if stamp else [])}
+JUNK = [(SPECS, .62, 250, 760, -12), (UMB, .8, 780, 720, 14), (KHUNTI, 1.15, 200, 1120, -20), (REMOTE, 1.0, 470, 1090, 10), (CHAPPAL, .95, 860, 1160, 24), (CHARGER, 1.25, 640, 1240, -8), (MUGG, 1.15, 520, 790, 6)]
 spec = {
- "headline": ["শীতে চান করার", "গোপন কায়দা!"], "headline_until": 2.3, "tags": False, "flash": False, "caption_y": 1440,
+ "headline": ["সান্তা এসেছে!", "ঝুলিতে কী আছে?!"], "headline_until": 2.4, "tags": False, "flash": False, "caption_y": 1440,
  "music": W + "music.mp3", "music_volume": 0.12, "premade_speed": 1.0, "pause_scale": 0.10, "sfx": False,
- "cast": {"mama": {"type": "uncle"}, "dadu": {"type": "grandpa"}, "tumpa": {"type": "daughter"}, "ma": {"type": "mom"}},
+ "cast": {"mama": {"type": "uncle"}, "dadu": {"type": "grandpa", "glasses": False}, "tumpa": {"type": "daughter"}, "ma": {"type": "mom"}, "bablu": {"type": "son"}},
  "scenes": [
-  {"bg": "bath", "zoom": [1.0, 1.1], "focus_y": 960, "punch": .12, "chars": [who("mama", "worry", [96, -15], 285, .96, face="right", shiver=5, hold=MUG, **WINTER)],
-   "props": [{"type": "water", "at": -1, "x": 873, "y0": 886, "y1": 1190, "w": 34, "behind": False},
-             {"type": "svg", "at": -1, "cx": 873, "cy": 1240, "svg": f'<path d="M770,1170 L976,1170 L950,1360 L796,1360 Z" fill="#1E88E5" {S}/><ellipse cx="873" cy="1170" rx="103" ry="24" fill="#6EC6F0" {S}/>'},
-             {"type": "water", "at": 0.1, "x": 668, "y0": 800, "y1": 1390, "w": 46}], "lines": [line(0)]},
-  {"bg": "bath", "zoom": [1.75, 1.95], "focus_y": 470, "punch": .2, "chars": [who("mama", "smile", [35, -15], 540, .95, look="front", **WINTER)],
-   "props": [{"type": "svg", "at": 0.0, "cx": 540, "cy": 830, "svg": f'<g transform="translate(540,850) scale(1.15)">{SOAP}</g>'},
-             {"type": "stamp", "at": "প্রমাণ", "text": "প্রমাণ নং ১", "x": 540, "y": 860, "size": 66, "rot": -9}], "lines": [line(1, after=.12)]},
-  {"bg": "room", "zoom": [1.35, 1.5], "focus_y": 640, "punch": .22, "chars": [who("ma", "angry", [78, -15], 610, .95, hold=f'<g transform="translate(0,-14) scale(.92)">{gamcha()}</g>')], "lines": [line(2, after=.1)]},
-  {"bg": "room", "zoom": [1.5, 1.6], "focus_y": 520, "punch": .15, "chars": [who("mama", "worry", "down", 540, .95, shiver=3, **WINTER)],
-   "props": [{"type": "mg", "k": "scene", "at": "গামছারও", "until": "দিদি!", "scene_bg": b("#0D5C8C", "#1373AB"), "items": [{"type": "sway", "at": 0, "amp": 9, "deg": 1.6, "hz": 9, "cx": 540, "cy": 640, "svg": COLD}]}], "lines": [line(3, after=.18)]},
-  {"bg": "veranda", "zoom": [1.8, 1.95], "focus_y": 470, "punch": .15, "chars": [who("dadu", "neutral", "explain", 540, .95)], "lines": [line(4, after=.12)]},
-  {"bg": b("#C75B12", "#DE6E1E"), "zoom": [1.62, 1.78], "focus_y": 520, "punch": .25, "chars": [who("mama", "happy", "up", 540, .95, **WINTER)], "lines": [line(5, after=.1)]},
-  {"bg": b("#6A1B9A", "#7B28AD"), "zoom": [1.6, 1.72], "focus_y": 480, "punch": .2, "chars": [who("tumpa", "happy", "point", 560, .95)],
-   "props": [{"type": "mg", "k": "slip", "at": "পা", "hit": .96, "who": {"type": "uncle"}}], "lines": [line(6, after=.75)]},
-  {"bg": "veranda", "zoom": [1.0, 1.06], "focus_y": 900, "punch": .15, "chars": [who("tumpa", "happy", "explain", 250, .78), who("mama", "sad", "down", 560, .8, look="down", shiver=4, **WINTER), who("dadu", "happy", "down", 860, .78)],
-   "props": [{"type": "mg", "k": "cta", "at": "কমেন্টে", "bg": ["#173A8C", "#1F4AAE"], "items": ["কমেন্টে নাম", "লাইক", "ফলো"], "step": .6}], "lines": [line(7)]},
+  {"bg": "xmas", "zoom": [1.04, 1.16], "focus_y": 1080, "punch": .12, "chars": [who("mama", "happy", [125, -15], 350, .92, **SANTA)],
+   "props": [{"type": "sway", "at": -1, "amp": 5, "deg": 2.5, "hz": 2.2, "cx": 735, "cy": 1300, "svg": g(735, 1130, 1.0, SACK)}], "lines": [line(0)]},
+  {"bg": b("#146B3A", "#1A8449"), "zoom": [1.7, 1.9], "focus_y": 500, "punch": .25, "chars": [who("bablu", "happy", "up", 540, .9)], "lines": [line(1)]},
+  {"bg": "xmas", "zoom": [1.6, 1.72], "focus_y": 520, "punch": .15, "chars": [who("mama", "smile", [55, -15], 540, .95, **SANTA)],
+   "props": [gift(SPECS, 1.35, "একটা", None, "দাদুর উপহার!", None, ("#C75B12", "#DE6E1E"), 0)], "lines": [line(2, after=.1)]},
+  {"bg": "xmas", "zoom": [1.8, 1.95], "focus_y": 470, "punch": .2, "chars": [who("dadu", "angry", "point", 540, .95)],
+   "props": [gift(SPECS, 1.35, "পুজোয়", None, "", "পুজো থেকে নিখোঁজ!", ("#8E1B1B", "#A82424"), .25)], "lines": [line(3, after=.1)]},
+  {"bg": "xmas", "zoom": [1.6, 1.72], "focus_y": 520, "punch": .15, "chars": [who("mama", "smile", [55, -15], 540, .95, **SANTA)],
+   "props": [gift(UMB, 1.35, "একটা", None, "দিদির উপহার!", None, ("#173A8C", "#1F4AAE"), 0)], "lines": [line(4, after=.1)]},
+  {"bg": "xmas", "zoom": [1.7, 1.85], "focus_y": 500, "punch": .25, "chars": [who("ma", "angry", "up", 540, .95)],
+   "props": [gift(UMB, 1.35, "দু'বছর", None, "", "২ বছর নিখোঁজ!", ("#8E1B1B", "#A82424"), .25)], "lines": [line(5, after=.12)]},
+  {"bg": b("#6A1B9A", "#7B28AD"), "zoom": [1.6, 1.75], "focus_y": 480, "punch": .2, "chars": [who("tumpa", "happy", "point", 560, .95)],
+   "props": [{"type": "mg", "k": "scene", "at": "সব", "until": "ফেরত", "scene_bg": b("#C75B12", "#DE6E1E"), "title": "সব আমাদের!", "title_size": 120,
+              "items": [{"type": "toss", "at": .02 + i * .1, "x": x, "y": -260, "dx": 0, "dy": y + 260, "rot": 360 + r if i % 2 else r - 360, "dur": .42, "scale": z, "svg": s} for i, (s, z, x, y, r) in enumerate(JUNK)]}], "lines": [line(6, after=.1)]},
+  {"bg": "xmas", "zoom": [1.7, 1.85], "focus_y": 520, "punch": .25, "chars": [who("mama", "worry", "explain", 540, .95, shiver=2, **{**SANTA, "wear": ["santa", "coat"]})],
+   "props": [{"type": "toss", "at": .12, "x": 540, "y": 600, "dx": 110, "dy": 900, "rot": 130, "dur": .8, "scale": .95, "svg": "BEARD"}], "lines": [line(7, after=.45)]},
+  {"bg": "xmas", "zoom": [1.0, 1.06], "focus_y": 900, "punch": .15, "chars": [who("bablu", "happy", "up", 190, .66), who("mama", "sad", "down", 440, .78, look="down", **{**SANTA, "wear": ["santa", "coat"]}), who("ma", "angry", "down", 700, .78), who("dadu", "neutral", "down", 930, .74)],
+   "props": [{"type": "mg", "k": "cta", "at": "কমেন্টে", "bg": ["#146B3A", "#1A8449"], "items": ["কমেন্টে নাম", "লাইক", "ফলো"], "step": .6}], "lines": [line(8)]},
  ]}
 json.dump(spec, open(W + "cartoon.json", "w"), ensure_ascii=False, indent=1)

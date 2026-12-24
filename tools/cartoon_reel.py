@@ -322,6 +322,12 @@ def cap_svg(c="#8E2430", c2="#F2C14E"):
             f'<path d="M-114,-58 Q0,-116 114,-58" fill="none" stroke="{c2}" stroke-width="16"/>'
             f'<circle cx="0" cy="-142" r="30" fill="{c2}" stroke="{OL}" stroke-width="7"/>')
 
+def santa_hat():
+    return (f'<path d="M-112,-44 Q-96,-196 44,-206 Q136,-196 168,-92 Q116,-140 84,-126 Q112,-92 112,-44 Z" fill="#D32F2F" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
+            f'<rect x="-130" y="-78" width="260" height="52" rx="26" fill="#FFFFFF" stroke="{OL}" stroke-width="{SW}"/><circle cx="170" cy="-84" r="32" fill="#FFFFFF" stroke="{OL}" stroke-width="{SW}"/>')
+
+BEARD = (f'<path fill-rule="evenodd" d="M-112,6 Q-128,120 -84,150 Q-72,196 -30,182 Q0,218 34,182 Q78,194 88,148 Q128,118 112,6 Q86,44 60,34 Q0,18 -60,34 Q-86,44 -112,6 Z" fill="#FFFFFF" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>')
+
 def head(st, mood="smile", talk=0.0, look=(0, 0), blink=False, sleep=False, t=0.0):
     """Head centred at (0,0), radius 105."""
     skin = st["skin"]
@@ -334,6 +340,8 @@ def head(st, mood="smile", talk=0.0, look=(0, 0), blink=False, sleep=False, t=0.
                  '<circle cx="104" cy="40" r="9" fill="#F2C14E" stroke="#2B2B2B" stroke-width="3"/>')
     g.append(f'<circle cx="0" cy="0" r="108" fill="{skin}" stroke="{OL}" stroke-width="{SW}"/>')
     g.append(hair_front(st))
+    if "beard" in (st.get("wear") or []):
+        g.append(BEARD)
     g.append(f'<g transform="translate({fx:.1f},{fy:.1f})">')
     if sleep:
         for d in (-1, 1):
@@ -371,6 +379,8 @@ def head(st, mood="smile", talk=0.0, look=(0, 0), blink=False, sleep=False, t=0.
     g.append("</g>")
     if "cap" in (st.get("wear") or []):
         g.append(cap_svg())
+    if "santa" in (st.get("wear") or []):
+        g.append(santa_hat())
     return "".join(g)
 
 def arm(x0, y0, ang, color, skin, length=230):
@@ -464,6 +474,9 @@ def body_parts(st, pose, armmode, t, run, hold_phone_glow):
         if st.get("hold"):                          # anything in the hand: svg drawn upright around (0,0)
             a = math.radians(left)
             front.append(f'<g transform="translate({-sx - 222 * math.sin(a):.1f},{sy + 222 * math.cos(a):.1f})">{st["hold"]}</g>')
+    if "coat" in (st.get("wear") or []):        # santa coat: white front strip, black belt with a gold buckle
+        front.insert(0, f'<rect x="-22" y="{-560+dy}" width="44" height="280" fill="#fff" stroke="{OL}" stroke-width="5"/><rect x="-119" y="{-372+dy}" width="238" height="42" fill="#2B2B2B"/>'
+                        f'<rect x="-34" y="{-382+dy}" width="68" height="62" rx="10" fill="#FFD23F" stroke="{OL}" stroke-width="7"/><rect x="-114" y="{-304+dy}" width="228" height="34" rx="17" fill="#fff" stroke="{OL}" stroke-width="6"/>')
     if "muffler" in (st.get("wear") or []):
         front.append(f'<path d="M-92,{-612+dy} Q0,{-560+dy} 92,{-612+dy} L88,{-560+dy} Q0,{-506+dy} -88,{-560+dy} Z" fill="#E08E2B" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>'
                      f'<path d="M20,{-548+dy} L76,{-556+dy} L92,{-400+dy} L38,{-392+dy} Z" fill="#E08E2B" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>')
@@ -649,6 +662,16 @@ def bg(kind, dim=0.0, t=0.0):
         s.append(f'<rect y="{FLOOR-12}" width="{W}" height="{H-FLOOR+12}" fill="#7FA9B5"/><rect y="{FLOOR-12}" width="{W}" height="16" fill="{OL}" opacity=".6"/>')
         s.append(f'<path d="M1080,800 L900,800 Q850,800 850,850 L850,884 L896,884 L896,858 Q896,846 910,846 L1080,846 Z" fill="#B0BEC5" stroke="{OL}" stroke-width="{SW}"/>'
                  f'<rect x="930" y="760" width="26" height="44" fill="#90A4AE" stroke="{OL}" stroke-width="6"/><rect x="896" y="738" width="94" height="28" rx="14" fill="#E53935" stroke="{OL}" stroke-width="6"/>')
+    elif kind == "xmas":        # evening room with fairy lights, paper stars and a small tree
+        s.append(bg("room", 0, t).replace("#7EC8F2", "#1B2350").replace("#7BC96F", "#24407A").replace("#FFE04A", "#FFF3B0"))
+        s.append(f'<path d="M-20,250 Q270,400 540,270 T1100,250" fill="none" stroke="{OL}" stroke-width="7"/>')
+        for i in range(12):
+            x = 40 + i * 92; y = 318 + 34 * math.sin(i * 1.17 + .4); on = (int(t * 3) + i) % 3
+            s.append(f'<ellipse cx="{x}" cy="{y:.0f}" rx="17" ry="24" fill="{("#E53935", "#FFD23F", "#43A047")[i % 3]}" stroke="{OL}" stroke-width="5" opacity="{1 if on else .45}"/>')
+        s.append(f'<rect x="952" y="1210" width="46" height="80" fill="#8A5A34" stroke="{OL}" stroke-width="6"/>'
+                 + "".join(f'<path d="M975,{y} L{975-w},{y+170} L{975+w},{y+170} Z" fill="#2E8B46" stroke="{OL}" stroke-width="{SW}" stroke-linejoin="round"/>' for y, w in ((1050, 125), (950, 100), (860, 74)))
+                 + "".join(f'<circle cx="{x}" cy="{y}" r="13" fill="{c}" stroke="{OL}" stroke-width="4"/>' for x, y, c in ((935, 1190, "#E53935"), (1015, 1170, "#FFD23F"), (975, 1090, "#3B8FD9"), (948, 1080, "#FFD23F"), (985, 980, "#E53935")))
+                 + f'<path d="M975,810 l16,34 l38,4 l-28,26 l8,38 l-34,-19 l-34,19 l8,-38 l-28,-26 l38,-4 Z" fill="#FFD23F" stroke="{OL}" stroke-width="6" stroke-linejoin="round"/>')
     elif kind == "pond":
         s.append(f'<rect width="{W}" height="{H}" fill="#A8DDF3"/><path d="M0,820 Q270,740 540,800 T1080,770 L1080,1240 L0,1240 Z" fill="#6DBB63" stroke="{OL}" stroke-width="6"/>'
                  f'<path d="M0,1100 L420,1100 L520,1290 L0,1290 Z" fill="#B98350" stroke="{OL}" stroke-width="{SW}"/>'
@@ -814,6 +837,9 @@ def prop_svg(p, t, at, tap):
         z = 1 + 1.5 * (1 - ease_out((t - at) / 0.14)); sz = p.get("size", 90); ww = len(p["text"]) * sz * .47 + 90
         out.append(f'<g transform="translate({p.get("x", 540)},{p.get("y", 700)}) rotate({p.get("rot", -8)}) scale({z:.2f})"><rect x="{-ww/2:.0f}" y="{-sz*.85:.0f}" width="{ww:.0f}" height="{sz*1.7:.0f}" rx="24" fill="{p.get("color", "#E53935")}" stroke="#fff" stroke-width="12"/>'
                    + txt(0, sz * .34, p["text"], sz, "#fff", None) + "</g>")
+    elif kind == "toss":        # svg drawn round (0,0) that falls/flies: {"svg","x","y","dx","dy","rot","dur","arc": px, "scale"}
+        u = clamp((t - at) / p.get("dur", .6)); e = u * u if not p.get("arc") else u
+        out.append(f'<g transform="translate({p["x"] + p.get("dx", 0)*u:.0f},{p["y"] + p.get("dy", 0)*e - p.get("arc", 0)*math.sin(math.pi*u):.0f}) rotate({p.get("rot", 0)*u:.0f}) scale({p.get("scale", 1)})">{BEARD if p["svg"] == "BEARD" else p["svg"]}</g>')
     elif kind == "sway":        # svg that shivers / swings: {"svg", "cx", "cy", "amp": px, "deg": degrees, "hz"}
         w = math.sin((t - at) * p.get("hz", 7) * 2 * math.pi)
         out.append(f'<g transform="translate({p.get("amp", 0)*w:.1f},0) rotate({p.get("deg", 0)*w:.2f},{p.get("cx", 540)},{p.get("cy", 700)})">' + pop(p.get("cx", 540), p.get("cy", 900), k, p["svg"]) + "</g>")
