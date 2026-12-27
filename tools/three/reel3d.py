@@ -86,5 +86,5 @@ if __name__ == "__main__":
             q = subprocess.run([sys.executable, __file__, "_one", sp, W, str(k), str(r)], stdout=open(W+"/render.log", "a"), stderr=subprocess.STDOUT).returncode
             if q not in (0, 7): sys.exit(f"shot {k} failed, see {W}/render.log")
             if q == 7: break
-        m = left(J, W); print("ALL DONE" if not m else f"{len(m)} frames left (~{len(m)*9//60} min)")
+        m = left(J, W); print("ALL DONE" if not m else f"{len(m)} frames left (~{len(m)*15//60} min)")
     elif c == "join": join(M, J, W)

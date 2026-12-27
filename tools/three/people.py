@@ -6,15 +6,61 @@ _m = {}
 def memo(k, f):
     if k not in _m: _m[k] = f()
     return _m[k]
-def skin(col, col2):
+def skin(col, col2, face=None):
+    """layered skin: blotches, pores, warm nose/cheeks/ears; face = dict(stubble=0..1, age=0..1) adds beard shadow and wrinkles"""
     def f():
-        S = NT("skin"); c = S.coord(); pc = S.mix(S.math("MULTIPLY", S.noise(6), .5), lin(col), lin(col2))
-        def near(p, r):
-            n = S.n.new("ShaderNodeVectorMath"); n.operation = "DISTANCE"; S.put(n.inputs[0], c); n.inputs[1].default_value = p
-            return S.math("POWER", S.math("SUBTRACT", 1, S.math("DIVIDE", n.outputs["Value"], r), clamp=True), 1.3)
-        bl = S.math("ADD", near((.27, -.34, -.09), .2), near((-.27, -.34, -.09), .2)); pc = S.mix(S.math("MULTIPLY", bl, .7), pc, lin("#DE5B45"))
-        return S.set(Base_Color=pc, Roughness=.46, Subsurface_Weight=.18, Subsurface_Radius=(.1, .04, .02), Subsurface_Scale=.4, Coat_Weight=.08, Normal=S.bump(S.noise(70, 4), .1, .01))
-    return memo("skin"+col, f)
+        S = NT("skin"); c = S.coord(); o = S.sep(c); pc = S.mix(S.math("MULTIPLY", S.noise(5, 4), .55), lin(col), lin(col2)); pc = S.mix(S.math("MULTIPLY", S.noise(26, 5), .30), pc, S.mix(1., pc, (.80, .62, .55, 1), "MULTIPLY"))
+        v = S.n.new("ShaderNodeTexVoronoi"); v.inputs["Scale"].default_value = 95; S.t.links.new(c, v.inputs["Vector"]); pore = S.math("SUBTRACT", 1, S.math("MULTIPLY", v.outputs[0], 1.6), clamp=True); h = S.bump(S.noise(34, 5), .10, .012, S.bump(pore, -.16, .006))
+        if face is not None:
+            def near(p, r, k=1.3):
+                n = S.n.new("ShaderNodeVectorMath"); n.operation = "DISTANCE"; S.put(n.inputs[0], c); n.inputs[1].default_value = p; return S.math("POWER", S.math("SUBTRACT", 1, S.math("DIVIDE", n.outputs["Value"], r), clamp=True), k)
+            bl = S.math("ADD", S.math("ADD", near((.26, -.36, -.08), .21), near((-.26, -.36, -.08), .21)), S.math("MULTIPLY", near((0, -.53, -.05), .13), .8)); pc = S.mix(S.math("MULTIPLY", bl, .55), pc, lin("#CF4F3C"))
+            ey = S.math("ADD", near((.165, -.43, .06), .19, .9), near((-.165, -.43, .06), .19, .9)); pc = S.mix(S.math("MULTIPLY", ey, .34), pc, S.mix(1., pc, (.52, .34, .36, 1), "MULTIPLY"))
+            if face.get("stubble"):
+                jaw = S.math("MULTIPLY", S.math("MULTIPLY", S.math("SUBTRACT", -.06, o[2]), 5, clamp=True), S.math("MULTIPLY", S.math("SUBTRACT", .12, o[1]), 6, clamp=True)); dots = S.math("GREATER_THAN", S.noise(150, 2), .53); pc = S.mix(S.math("MULTIPLY", jaw, S.math("ADD", .16, S.math("MULTIPLY", dots, .42))), pc, lin("#3A2E2C"), "MIX") if face["stubble"] > .5 else pc
+            if face.get("age"):
+                w = S.n.new("ShaderNodeTexWave"); w.bands_direction = "Z"; w.inputs["Scale"].default_value = 4.6; w.inputs["Distortion"].default_value = 2.2; w.inputs["Detail"].default_value = 2; w.inputs["Detail Scale"].default_value = 1.2; S.t.links.new(c, w.inputs[0]); fm = S.math("MULTIPLY", S.math("MULTIPLY", S.math("SUBTRACT", o[2], .24), 9, clamp=True), S.math("MULTIPLY", S.math("SUBTRACT", .47, o[2]), 9, clamp=True)); gr = S.math("MULTIPLY", S.math("POWER", w.outputs[1], 3), fm); h = S.bump(gr, -1.*face["age"], .055, h); spot = S.ramp(S.noise(13, 2), [(.66, (0, 0, 0, 1)), (.71, (1, 1, 1, 1))]); pc = S.mix(S.math("MULTIPLY", spot, .30), pc, lin("#8A5230"))
+        ro = S.math("ADD", .40, S.math("MULTIPLY", S.noise(40, 3), .22))
+        return S.set(Base_Color=pc, Roughness=ro, Subsurface_Weight=.28, Subsurface_Radius=(.10, .035, .018), Subsurface_Scale=.35, Specular_IOR_Level=.42, Normal=h)
+    return memo("skin"+col+str(face), f)
+def strandmat(col, rough=.32):
+    def f():
+        m = bpy.data.materials.new("strand"); m.use_nodes = True; t = m.node_tree; out = next(n for n in t.nodes if n.type == "OUTPUT_MATERIAL"); h = t.nodes.new("ShaderNodeBsdfHairPrincipled"); h.parametrization = "COLOR"; h.inputs["Color"].default_value = lin(col); h.inputs["Roughness"].default_value = rough
+        for k, v in (("Radial Roughness", .45), ("Random Color", .25), ("Random Roughness", .3), ("Coat", 0)):
+            if k in h.inputs: h.inputs[k].default_value = v
+        t.links.new(h.outputs[0], out.inputs[0]); return m
+    return memo("strand"+col+str(rough), f)
+def strands(name, P, r, mat, parent, loc=(0, 0, 0)):
+    """P = (n, k, 3): real hair curves, radius r at the root and thin at the tip"""
+    P = np.asarray(P, np.float32); n, k = P.shape[:2]; c = bpy.data.hair_curves.new(name); c.add_curves([k]*n); c.position_data.foreach_set("vector", P.reshape(-1)); a = c.attributes.new("radius", "FLOAT", "POINT"); a.data.foreach_set("value", np.tile(np.interp(np.linspace(0, 1, k), [0, .6, 1], [r, r*.85, r*.18]), n).astype(np.float32)); c.materials.append(mat)
+    o = bpy.data.objects.new(name, c); bpy.context.scene.collection.objects.link(o); o.parent = parent; o.location = loc; bpy.context.scene.cycles_curves.shape = "RIBBONS"; return o
+def along(path, rad, n, ln, up=.25, k=6, spread=1., curl=.0):
+    """hairs that start inside a tapered bundle (moustache, eyebrow, lock) and follow it"""
+    q = spline(path, 200); T_ = np.gradient(q, axis=0); T_ /= np.linalg.norm(T_, axis=1)[:, None]; out = []
+    for _ in range(n):
+        t0 = rng.random()**.9*.88; a = rng.uniform(0, 6.283); f = math.sqrt(rng.random()); l = ln*rng.uniform(.55, 1.1); ks = []; w = rng.normal(size=3)*.35
+        for i in range(k):
+            t = min(1, t0+l*i/(k-1)); j = int(t*199); R = np.interp(t, np.linspace(0, 1, len(rad)), rad)*f*(1+up*i/(k-1))*spread; b = np.cross(T_[j], [0, 1., .02]); b /= np.linalg.norm(b)+1e-9; d = np.cross(T_[j], b); ks.append(q[j]+R*(math.cos(a)*b+math.sin(a)*d)+w*R*.35*(i/(k-1))+T_[j]*(.02*i/(k-1) if t >= 1 else 0))
+        out.append(ks)
+    return np.array(out)
+def sculpt(f_, k, seg=200):
+    """head with sockets, brow ridge, nose, cheeks, jaw, chin, smile folds"""
+    g = k.get("girl") or k.get("kid"); age = k.get("age", 0); ns = .74 if g else 1.; G2 = lambda x, z, cx, cz, sx, sz: math.exp(-((x-cx)/sx)**2-((z-cz)/sz)**2); th = np.r_[np.linspace(.001, .9, 14)[:-1], np.linspace(.9, 2.45, 116), np.linspace(2.45, math.pi-.001, 14)[1:]]; fr = np.linspace(-math.pi/2-1.25, -math.pi/2+1.25, 150); bk = np.linspace(-math.pi/2+1.25, 1.5*math.pi-1.25, 46)[1:-1]; az = np.r_[fr, bk]; P = []
+    for t in th[::-1]:
+        row = []
+        for a in az:
+            n = np.array([math.sin(t)*math.cos(a), math.sin(t)*math.sin(a), math.cos(t)]); p = n*.5*np.array(f_); x, y, z = p
+            if y < .1:
+                fw = min(1, max(0, (.1-y)/.25)); lo = max(0, -z-.05); p[0] *= 1-(.34 if not g else .42)*lo*fw; ax = abs(x); d = 0
+                d -= .036*G2(ax, z, .165, .085, .105, .085); d += .016*G2(ax, z, .15, .245, .13, .045)*(0 if g else 1); d += (.022 if not age else .012)*G2(ax, z, .255, -.09, .09, .09); d += .030*G2(x, z, 0, -.41, .095, .06); d -= .014*G2(ax, z, .34, -.17, .08, .10)*(1.6 if age else .8)
+                u = min(1, max(0, (-.055-z)/.24)); fx = .088+.105*u**.8; d -= (.004 if g else .011+.012*age)*math.exp(-((ax-fx)/.014)**2)*math.sin(math.pi*u) if 0 < u < 1 else 0
+                d -= .012*age*math.exp(-((z+.02-.25*(ax-.165)**2*8)/.010)**2)*(1 if .07 < ax < .27 else 0); d += .010*G2(x, z, 0, -.335, .11, .02)*-1
+                p = p+n*d*fw; b = np.interp(z, [-.125, -.095, -.045, .02, .12, .22], [0, .078, .125, .074, .032, 0])*ns; p[1] -= b*math.exp(-(x/np.interp(z, [-.1, -.03, .1, .2], [.062, .058, .035, .04]))**2); p[1] -= .058*ns*G2(ax, z, .064*(.9 if g else 1), -.066, .027, .030)
+            row.append(p)
+        P.append(row)
+    return P
+def fold(C):
+    mp = C.n.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1.3, 1.3, 2.9); mp.inputs["Rotation"].default_value = (.5, .35, 0); C.t.links.new(C.coord(), mp.inputs[0]); n = C.noise(1.5, 1.5, mp.outputs[0], .4, .7); return C.math("SUBTRACT", 1, C.math("MULTIPLY", C.math("ABSOLUTE", C.math("SUBTRACT", n, .5)), 5), clamp=True)
 def cloth(col, col2=None, stripes=0, border=None, wr=.5):
     """cotton: fine weave + soft wrinkles; stripes = vertical stripes (UV u); border=(v0, colour) below v0"""
     def f():
@@ -22,9 +68,9 @@ def cloth(col, col2=None, stripes=0, border=None, wr=.5):
         if col2 and stripes: c = C.mix(C.math("LESS_THAN", C.math("FRACT", C.math("MULTIPLY", uv[0], stripes)), .14), c, lin(col2))
         if border: 
             c = C.mix(C.math("LESS_THAN", uv[1], border[0]), c, lin(border[1])); c = C.mix(C.math("LESS_THAN", C.math("ABSOLUTE", C.math("SUBTRACT", uv[1], border[0]*1.35)), border[0]*.12), c, lin(border[1]))
-        wv = C.math("MULTIPLY", C.math("SINE", C.math("MULTIPLY", uv[0], 700)), C.math("SINE", C.math("MULTIPLY", uv[1], 330)))
+        wv = C.math("MULTIPLY", C.math("SINE", C.math("MULTIPLY", uv[0], 1150)), C.math("SINE", C.math("MULTIPLY", uv[1], 540)))
         c = C.mix(C.math("MULTIPLY", C.noise(4), .22), c, C.mix(1., c, (.62, .62, .66, 1), "MULTIPLY"))
-        return C.set(Base_Color=c, Roughness=.88, Sheen_Weight=.1, Normal=C.bump(wv, .22, .006, C.bump(C.noise(3.4, 2, dist=.8), wr, .07)))
+        return C.set(Base_Color=c, Roughness=.88, Sheen_Weight=.18, Normal=C.bump(wv, .20, .005, C.bump(fold(C), wr*.42, .055, C.bump(C.noise(3.0, 2, dist=.9), wr*.9, .075))))
     return memo(f"cl{col}{col2}{stripes}{border}{wr}", f)
 def hairmat(col, hi):
     def f():
@@ -34,7 +80,7 @@ def hairmat(col, hi):
 def eyemat():
     def f():
         E = NT("eye"); o = E.sep(E.coord()); r = E.math("SQRT", E.math("ADD", E.math("POWER", o[0], 2), E.math("POWER", o[2], 2))); r = E.math("ADD", r, E.math("GREATER_THAN", o[1], 0))
-        return E.set(Base_Color=E.ramp(E.math("MULTIPLY", r, 8), [(0, (.004, .003, .002, 1)), (.21, (.004, .003, .002, 1)), (.24, lin("#4A2511")), (.40, lin("#7A4420")), (.455, lin("#24120A")), (.49, lin("#F8F4EE"))]), Roughness=.08, Coat_Weight=1., Coat_Roughness=.02)
+        return E.set(Base_Color=E.ramp(E.math("MULTIPLY", r, 8), [(0, (.004, .003, .002, 1)), (.21, (.004, .003, .002, 1)), (.225, lin("#2E150A")), (.29, lin("#7A4320")), (.37, lin("#5A2E14")), (.415, lin("#1C0D07")), (.45, lin("#EFE6DC"))]), Roughness=.05, Coat_Weight=1., Coat_Roughness=.02)
     return memo("eye", f)
 def steel(name="steel", col="#DDE0E3", rough=.24):
     def f():
@@ -73,24 +119,25 @@ def hand(parent, grip, s, SK):
         ball("palm", (.055*s, .045, 0), .095, SK, h, s=(.8, .85, 1))
         for k in range(4):
             z = .075-k*.05; tube("fin", [(.09*s, 0, z), (.05*s, -.085, z), (-.03*s, -.09, z-.004), (-.07*s, -.04, z-.006)], [.03, .031, .03, .026], SK, h, seg=16, n=18)
-        tube("thumb", [(.06*s, -.05, .1), (.0, -.09, .12), (-.045*s, -.08, .125)], [.033, .033, .027], SK, h, seg=16, n=14)
+            ball("nail", (-.071*s, -.062, z-.006), .017, M("nail", "#E9B9A4", .22, coat=.6), h, s=(.7, .45, .9), seg=14)
+        tube("thumb", [(.06*s, -.05, .1), (.0, -.09, .12), (-.045*s, -.08, .125)], [.033, .033, .027], SK, h, seg=16, n=14); ball("nail", (-.052*s, -.104, .127), .020, M("nail", "#E9B9A4", .22, coat=.6), h, s=(1.1, .4, .8), seg=14)
     else:      # open hand, fingers along local +x, thumb +z
         ball("palm", (.05, 0, 0), .1, SK, h, s=(1, .5, .85))
         for k, a in enumerate((.42, .16, -.08, -.32)):
-            d = np.array([math.cos(a), 0, math.sin(a)]); o = np.array([.05, 0, 0]); tube("fin", [o+d*.06, o+d*.14+np.array([0, -.012, 0]), o+d*(.215-.012*abs(k-1))+np.array([0, -.004, 0])], [.032, .031, .024], SK, h, seg=16, n=14)
+            d = np.array([math.cos(a), 0, math.sin(a)]); o = np.array([.05, 0, 0]); tube("fin", [o+d*.06, o+d*.14+np.array([0, -.012, 0]), o+d*(.215-.012*abs(k-1))+np.array([0, -.004, 0])], [.032, .031, .024], SK, h, seg=16, n=14); ball("nail", tuple(o+d*(.208-.012*abs(k-1))+np.array([0, -.022, 0])), .017, M("nail", "#E9B9A4", .22, coat=.6), h, s=(1.1, .42, .85), seg=14, rot=(0, -a, 0))
         tube("thumb", [(.03, -.02, .05), (.07, -.05, .12), (.10, -.05, .17)], [.034, .033, .026], SK, h, seg=16, n=14)
     return h
 SK1 = ("#C98755", "#B87043"); SK2 = ("#D99A6C", "#C98257"); SK3 = ("#E0A277", "#CF8A60")
 KINDS = {
- "mama":  dict(sk=SK1, hair="cap", mus="#17120F", brow="#17120F", top="sweater", col="#1769D2", sc=1.0),
- "dadu":  dict(sk=SK2, hair="bald", mus="#F3F0EA", brow="#E9E5DD", glasses=1, top="shirt", col="#F6F0DF", low="dhoti", shawl="#8C4A22", sc=.97),
+ "mama":  dict(sk=SK1, hair="cap", mus="#17120F", brow="#17120F", top="sweater", col="#1769D2", sc=1.0, stubble=1),
+ "dadu":  dict(sk=SK2, hair="bald", mus="#F3F0EA", brow="#E9E5DD", glasses=1, top="shirt", col="#F6F0DF", low="dhoti", shawl="#8C4A22", sc=.97, age=1),
  "tumpa": dict(sk=SK3, hair="long", brow="#1A1310", top="kurti", col="#7B3FC4", trim="#F2C04A", low="#EFE3FA", girl=1, sc=.93),
  "ma":    dict(sk=SK3, hair="bun", brow="#1A1310", top="saree", col="#C9202F", trim="#E9B33A", girl=1, bindi=1, sc=.97),
- "baba":  dict(sk=SK1, hair="short", mus="#17120F", brow="#17120F", top="shirt", col="#EE8A17", low="#3B3F63", sc=1.02),
+ "baba":  dict(sk=SK1, hair="short", mus="#17120F", brow="#17120F", top="shirt", col="#EE8A17", low="#3B3F63", sc=1.02, stubble=1),
  "bablu": dict(sk=SK3, hair="short", brow="#1A1310", top="tee", col="#1E9E6A", low="#2F4F86", sc=.76, shoe="#F1F1F1", kid=1)}
 class Person:
     def __init__(s, kind, x=0, y=0, turn=0, gripL=False, gripR=False, scale=None, wear=()):
-        k = s.k = KINDS[kind]; s.kind = kind; SK = skin(*k["sk"]); s.root = empty(kind, (x, y, 0)); s.turn = math.radians(turn); s.root.rotation_euler = (0, 0, s.turn); s.sc = k["sc"] if scale is None else scale; s.root.scale = (s.sc,)*3
+        k = s.k = KINDS[kind]; s.kind = kind; SK = skin(*k["sk"]); FS = skin(*k["sk"], face=dict(stubble=k.get("stubble", 0), age=k.get("age", 0))); s.root = empty(kind, (x, y, 0)); s.turn = math.radians(turn); s.root.rotation_euler = (0, 0, s.turn); s.sc = k["sc"] if scale is None else scale; s.root.scale = (s.sc,)*3
         s.bod = empty("bod", (0, 0, 0), s.root); s.x, s.y = x, y; b = s.bod; R = s.root; WHITE = M("teeth", "#F7F1E4", .25, coat=.5)
         prof = [(.02, .66), (.36, .66), (.43, .74), (.45, .95), (.42, 1.2), (.37, 1.42), (.26, 1.57), (.14, 1.62)]; s.rad = lambda z: float(np.interp(z, [p[1] for p in prof[1:]], [p[0] for p in prof[1:]]))
         top = k["top"]; low = k.get("low", "#4A4D57"); SH = M("shoe", k.get("shoe", "#5B2F16"), .32, bump=.15, bscale=60, coat=.3)
@@ -114,6 +161,10 @@ class Person:
             mt = memo("kn"+k["col"], lambda: knit("kn", k["col"], 42, 17, band=(.98, 1.1, "#F1E4C6"))); s.armM = memo("kn2"+k["col"], lambda: knit("kn2", k["col"], 14, 13)); cuff = memo("cuff"+k["col"], lambda: knit("cuff", "#0F4FA8", 6, 40)); lathe("body", prof, mt, b, sy=.82); ring("hem", (0, 0, .72), .405, .33, .062, cuff, b)
             O = memo("org", lambda: knit("org", "#EE8A17", 9, 44)); O2 = memo("org2", lambda: knit("org2", "#EE8A17", 10, 13)); ring("muf1", (0, -.01, 1.55), .27, .25, .1, O, b, tilt=.05, wob=.012); ring("muf2", (0, -.02, 1.66), .25, .24, .095, O, b, tilt=.03, wob=-.012)
             s.muf = empty("muf", (.13, -.3, 1.56), b); tube("tail", [(0, 0, .02), (.03, -.075, -.12), (.055, -.105, -.35), (.075, -.11, -.62)], [.105, .115, .12, .125], O2, s.muf, flat=.26)
+            Q = []
+            for _ in range(2600):
+                z = rng.uniform(.74, 1.42); a = rng.uniform(0, 6.283); r_ = s.rad(z); n_ = np.array([math.cos(a), math.sin(a)*.9, .0]); p_ = np.array([r_*math.cos(a), .82*r_*math.sin(a), z]); d_ = n_*.6+rng.normal(size=3)*.7; l_ = rng.uniform(.012, .034); Q.append([p_+d_*l_*u+rng.normal(size=3)*.003*u for u in (0, .33, .66, 1)])
+            strands("fuzz", Q, .0007, strandmat("#9CC0F0", .7), b)
             for i in range(11): tube("fr", [(-.03+i*.021, -.11, -.62), (-.03+i*.021+random.uniform(-.01, .01), -.115, -.74)], [.011, .008], M("pom", "#F2B62F", .95), s.muf, seg=8, n=6)
         else:
             mt = cloth(k["col"], border=(.2, k["trim"]) if top == "kurti" else None); s.armM = cloth(k["col"]); cuff = cloth(k.get("trim", k["col"]))
@@ -151,24 +202,25 @@ class Person:
                     P.append(row)
                 m = grid("shawl", P[::-1], sm, b, wrap=False).modifiers.new("t", "SOLIDIFY"); m.thickness = .035
         # head
-        s.head = empty("head", (0, -.02, 1.6 if top == "sweater" else 1.66), R); s.hz = s.head.location.z; hc = s.hc = empty("hc", (0, 0, .5), s.head); f_ = (.93, .9, .98) if not k.get("girl") else (.9, .88, .96); ball("face", (0, 0, 0), .5, SK, hc, s=f_, seg=64)
+        s.head = empty("head", (0, -.02, 1.6 if top == "sweater" else 1.66), R); s.hz = s.head.location.z; hc = s.hc = empty("hc", (0, 0, .5), s.head); f_ = (.93, .9, .98) if not k.get("girl") else (.9, .88, .96); grid("face", sculpt(f_, k), FS, hc); s.head.scale = (.90,)*3 if not k.get("kid") else (.95,)*3
         if k["hair"] == "cap" or "cap" in wear: s._cap(hc)
         else: s._hair(hc, k["hair"], f_, SK)
-        s.eyes, s.lids, s.brows = [], [], []; er = .122 if not (k.get("girl") or k.get("kid")) else .134
+        s.eyes, s.lids, s.brows = [], [], []; er = .112 if not (k.get("girl") or k.get("kid")) else .124
         for q in (-1, 1):
             c = (q*.165, -.338, .085); s.eyes.append(ball("eye", c, er, eyemat(), hc, seg=48))
             lid = lambda b0, b1, r: [[(r*math.cos(a), -r*math.sin(a)*math.cos(z), r*math.sin(a)*math.sin(z)) for z in np.linspace(b0, b1, 16)] for a in np.linspace(.02, math.pi-.02, 28)]
-            u = grid("lidU", lid(.68, 2.6, er*1.07), SK, hc, wrap=False, loc=c); lo = grid("lidL", lid(-2.6, -.8, er*1.06), SK, hc, wrap=False, loc=c); s.lids.append(u)
+            u = grid("lidU", lid(.60, 2.6, er*1.07), FS, hc, wrap=False, loc=c); lo = grid("lidL", lid(-2.6, -.74, er*1.06), FS, hc, wrap=False, loc=c); s.lids.append(u)
             for o in (u, lo): m = o.modifiers.new("t", "SOLIDIFY"); m.thickness = .01
             if k.get("girl"): tube("lash", [(er*1.09*math.cos(a), -er*1.09*math.sin(a)*math.cos(.68), er*1.09*math.sin(a)*math.sin(.68)) for a in np.linspace(.15, math.pi-.15, 12)], [.004, .011, .012, .004] if q > 0 else [.004, .012, .011, .004], M("lash", "#0E0A08", .5), u, seg=8, n=30); tube("wingl", [(q*er*1.0, -er*.45, er*.32), (q*er*1.28, -er*.3, er*.62)], [.011, .002], M("lash", "#0E0A08", .5), u, seg=8, n=8)
             b_ = empty("br", (q*.165, -.44, .262), hc); s.brows.append(b_); g = k.get("girl") or k.get("kid"); bp = [(-q*.10, .0, .005), (-q*.03, -.012, .028), (q*.06, .004, .026), (q*.125, .05, -.028)]
-            if g: tube("brow", bp, [.007, .013, .011, .003], M("bh", k["brow"], .45), b_, seg=12, n=24, loc=(0, -.012, 0))
-            else: hairtube("brow", bp, [.02, .028, .024, .007], b_, M("bh", k["brow"], .45), n=350)
+            if g: pass
+            pass
+            hw = k["brow"] in ("#E9E5DD",); strands("browh", along(bp, [.010, .017, .013, .003] if g else [.018, .028, .024, .006], 260 if g else 420, .30 if not hw else .45, .5), .0022, strandmat(k["brow"] if not hw else "#EDEAE4"), b_, loc=(0, -.012, 0))
             if k.get("mus"):
                 w = kind == "dadu"; pts = [(q*.005, -.5, -.125), (q*.1, -.505, -.15), (q*.2, -.46, -.19), (q*.26, -.415, -.205)] if w else [(q*.005, -.5, -.125), (q*.1, -.505, -.15), (q*.2, -.46, -.165), (q*.285, -.40, -.115), (q*.315, -.385, -.045)] if kind == "mama" else [(q*.005, -.495, -.135), (q*.09, -.495, -.15), (q*.17, -.465, -.17), (q*.215, -.44, -.185)]
-                hairtube("mus", pts, [.04, .062, .055, .014] if w else [.036, .052, .046, .026, .006] if kind == "mama" else [.03, .04, .032, .008], hc, M("mh", k["mus"], .45), n=900)
-            ball("wing", (q*.058, -.475, -.055), .036 if g else .045, SK, hc)
-        g = k.get("girl") or k.get("kid"); ball("nose", (0, -.492, -.035), .058 if g else .083, SK, hc, s=(1, .95, .92))
+                rd = [.036, .054, .046, .010] if w else [.030, .046, .040, .022, .004] if kind == "mama" else [.026, .036, .028, .006]; tube("musb", pts, [x_*.62 for x_ in rd], M("mh", k["mus"], .7), hc, seg=14); strands("mush", along(pts, rd, 1500, .34, .30, 7), .0026, strandmat(k["mus"]), hc)
+            if not k.get("mus"): ball("nostril", (q*.030*(.8 if g else 1), -.532 if not g else -.508, -.094), .011, M("nst", "#2A100C", .8), hc, s=(1.1, 1, .6), seg=12)
+        g = k.get("girl") or k.get("kid")
         if k.get("bindi"): ball("bindi", (0, -.452, .215), .03, M("bindi", "#D3121F", .35), hc, s=(1, .3, 1), seg=20)
         if k.get("girl"):
             for q in (-1, 1): ball("ear2", (q*.475, -.05, -.17), .035, M("gold", "#F2C04A", .3, 1), hc, seg=20)
@@ -198,33 +250,41 @@ class Person:
         grid("rim", rp, RIM, hc); fuzz("pom", (0, 0, .66), .14, M("pom", "#F2B62F", .95), hc, n=5000)
     def _hair(s, hc, kind, f, SK):
         for q in (-1, 1): ball("ear", (q*.47, .02, .0), .105, SK, hc, s=(.55, .8, 1.1)); ball("earin", (q*.505, -.01, .0), .06, skin("#B9694A", "#A85A3E"), hc, s=(.5, .7, 1.1))
+        F = np.array(f)*.5; surf = lambda t, a, r=1.: np.array([F[0]*r*math.sin(t)*math.cos(a), F[1]*r*math.sin(t)*math.sin(a)+.01, F[2]*r*math.cos(t)])
         if kind == "bald":
-            H = hairmat("#CFCBC4", "#FFFFFF")
-            for q in (-1, 1):
-                for (y, z, r) in ((-.12, .2, .1), (-.02, .26, .12), (.12, .24, .14), (.24, .1, .15), (.3, -.06, .14)): ball("tuft", (q*math.sqrt(max(.02, .235-y*y-z*z*.9)), y, z), r, H, hc, s=(.55, 1, 1.05)); fuzz("tf", (q*math.sqrt(max(.02, .235-y*y-z*z*.9)), y, z), r*1.05, H, hc, n=420, ln=.4, w=.007)
-            ball("bk", (0, .2, .0), .4, H, hc, s=(1.05, .85, .8)); return
-        H = hairmat("#120D0B", "#4A352A"); part = kind in ("long", "bun"); P = []
-        for i, v in enumerate(np.linspace(0, 1, 44)):
-            row = []
-            for a in np.linspace(0, 2*math.pi, 128, endpoint=False):
-                fr = -math.sin(a); side = abs(math.cos(a))
-                lim = np.interp(fr, [-1, -.2, .25, .6, .85, 1], [2.15, 2.0, 1.55, 1.12, .9, .84]) if not part else np.interp(fr, [-1, -.2, .3, .65, .9, 1], [2.2, 2.05, 1.62, 1.18, .82, .62])
-                if kind == "short": lim += .07*math.sin(a*9)*max(0, fr)
-                t = .001+v*lim; r = .5*(1.13 if not part else 1.10)+(.02*math.sin(a*11+3*v) if kind == "short" else .006*math.sin(a*23)); r = r if v < .93 else .5*.98+(r-.49)*math.sqrt(max(0, 1-((v-.93)/.07)**2))
-                p = np.array([r*f[0]*math.sin(t)*math.cos(a), r*f[1]*math.sin(t)*math.sin(a)+.02, r*f[2]*math.cos(t)+(.035*max(0, math.cos(t)) if kind == "short" else 0)])
-                if part and p[1] < .1 and p[2] > 0: p *= 1-.05*math.exp(-(p[0]/.022)**2)
-                row.append(p)
-            P.append(row)
-        grid("hair", P, H, hc)
-        if kind == "short":   # soft side-swept front
-            for i in range(6): a = -.30+i*.115; tube("lock", [(a-.12, -.16, .53), (a, -.37, .475-.12*abs(a)), (a+.13, -.44, .37-.25*abs(a+.05))], [.05, .085, .03], H, hc, seg=18, n=22, flat=.55)
-        if kind == "long":
-            for q in (-1, 1):
-                for j in range(4): tube("lock", [(q*(.40+.02*j), -.12+.12*j, .2), (q*(.50+.015*j), -.13+.12*j, -.1), (q*(.47-.01*j), -.2+.12*j, -.45), (q*(.40-.02*j), -.24+.13*j, -.82-.03*(j % 2))], [.07, .095, .1, .02], H, hc, seg=18, n=40, flat=.75)
-            tube("back", [(0, .3, .2), (0, .42, -.2), (0, .38, -.6), (0, .34, -.86)], [.3, .38, .34, .2], H, hc, flat=.4)
+            W_ = strandmat("#F2EFEA", .4); P = []; tries = 0
+            while len(P) < 5200:
+                a = rng.uniform(-.35, math.pi+.35); t = rng.uniform(1.0, 2.05); side = abs(math.cos(a))
+                if t < 1.02+.28*(1-side): continue
+                p = surf(t, a, 1.0); n = p/np.linalg.norm(p); l = rng.uniform(.07, .15)*(1.15 if side > .6 else .8); d = n*.75+np.array([.25*math.copysign(1, p[0]), .25, .28+.5*(1.45-t)])+rng.normal(size=3)*.35; d /= np.linalg.norm(d); g_ = np.array([0, .1, -.55]); P.append([p+d*l*u+g_*l*u*u*.8+rng.normal(size=3)*.004*u for u in np.linspace(0, 1, 6)])
+            strands("whair", P, .0026, W_, hc); return
+        HM = strandmat("#0B0605", .42); part = kind in ("long", "bun"); SCALP = M("scalp", "#0E0908", .9); P = []
+        lim = lambda fr: np.interp(fr, [-1, -.2, .25, .6, .85, 1], [2.10, 1.98, 1.50, 1.04, .82, .76]) if not part else np.interp(fr, [-1, -.2, .3, .65, .9, 1], [2.15, 2.0, 1.55, 1.12, .80, .66])
+        for v in np.linspace(0, 1, 30): P.append([surf(.001+v*(lim(-math.sin(a))-.03), a, 1.012 if v < .97 else .985) for a in np.linspace(0, 2*math.pi, 90, endpoint=False)])
+        grid("scalp", P, SCALP, hc); P = []; N = 11000 if kind == "short" else 9500
+        while len(P) < N:
+            a = rng.uniform(0, 2*math.pi); L = lim(-math.sin(a)); t = L*math.sqrt(rng.random()); p = surf(t, a, 1.005); n = p/np.linalg.norm(p); u_ = np.linspace(0, 1, 9)
+            if kind == "short":   # side-swept: from a parting on the viewer's left, over the top to the right; short at the sides
+                top = max(0, math.cos(t)); fr = max(0, -math.sin(a))*math.sin(t); l = .10+.17*top+.10*fr*top; d = np.array([.95*math.tanh((p[0]+.20)*14), -.55*fr-.05, .05])*(.35+.65*top)+np.array([0, .25*(1-top)*(1 if p[1] > 0 else -.3), -.75*(1-top)]); d -= n*d.dot(n); d /= np.linalg.norm(d)+1e-6; lift = .055*top+.018; k_ = rng.uniform(.75, 1.15); cl = .012*math.sin(a*14+t*9)
+                P.append([p+d*l*k_*u+n*(lift*math.sin(math.pi*min(1, u*.62))*rng.uniform(.8, 1.2)+cl*u+.03*top*math.exp(-((p[0]+.20)/.06)**2)*u)-n*n.dot(p)*0+np.array([0, 0, -.05*l*u*u*(1-top)])+rng.normal(size=3)*.0035*u for u in u_])
+            elif kind == "bun":   # combed back into the bun
+                B = np.array([0, .16, .47]); q = []
+                for u in u_:
+                    w = p*(1-u)+B*u; nn = np.linalg.norm(w/F); r_ = 1.03+.02*math.sin(a*20); w = w/nn*r_ if u < .93 else w/nn*1.05; q.append(w+rng.normal(size=3)*.002)
+                if p[0]*0 == 0: P.append(q)
+            else:                 # long: from the centre parting down over the ears to below the shoulders
+                sg = 1 if p[0] >= 0 else -1; ln = rng.uniform(.88, 1.06); bk_ = max(0, p[1])/F[1]; q = []; zt = -.93*ln+.06*bk_; x1 = sg*(F[0]*1.13+.03*rng.random()); y1 = np.clip(p[1]*1.12+.03, -.17, .36); xb = p[0]*1.25 if bk_ > .55 else x1; clump = .016*math.sin(y1*42+sg)+.010*math.sin(y1*90)
+                for u in np.linspace(0, 1, 14):
+                    if u < .32: w = u/.32; h_ = p*(1-w)+np.array([xb, y1, -.02])*w; nn = np.linalg.norm(h_/F); h_ = h_/nn*(1.045+.05*w) if nn < 1.045+.05*w else h_
+                    else: w = (u-.32)/.68; h_ = np.array([xb*(1.02-.10*w)+clump*w+.012*math.sin(w*7+y1*20), y1*(1-.1*w)-.06*w*(bk_ < .3), -.02+(zt+.02)*w])
+                    q.append(h_+rng.normal(size=3)*.0025)
+                P.append(q)
+        strands("hair", P, .0030 if kind != "short" else .0028, HM, hc)
         if kind == "bun":
-            ball("bun", (0, .16, .56), .19, H, hc, s=(1.1, 1, .85)); ring("bunr", (0, .12, .46), .13, .12, .035, M("flower", "#FFF7E8", .7), hc)
-            for i in range(15): a = i*.419; ball("fl", (.17*math.cos(a), .13+.15*math.sin(a), .455), .036, M("flower", "#FFF7E8", .7), hc, seg=12)
+            ball("bunc", (0, .16, .56), .165, SCALP, hc, s=(1.1, 1, .85)); P = []
+            for i in range(3600): a0 = rng.uniform(0, 6.283); el = rng.uniform(-1.2, 1.4); tw = rng.uniform(1.0, 2.0); rr = rng.uniform(.98, 1.05); P.append([np.array([.19*rr*math.cos(el+.5*u)*math.cos(a0+tw*u)*1.08, .16+.18*rr*math.cos(el+.5*u)*math.sin(a0+tw*u), .56+.158*rr*math.sin(el+.5*u)]) for u in np.linspace(0, 1, 9)])
+            strands("bunh", P, .003, HM, hc)
+            for i in range(17): a = i*.3696; fl = (.185*math.cos(a), .13+.165*math.sin(a), .452); [ball("ptl", (fl[0]+.02*math.cos(b), fl[1]+.012*math.sin(b), fl[2]+.02*math.sin(b)), .017, M("flower", "#FFF7E8", .7, sss=.3), hc, s=(1, .7, 1), seg=8) for b in np.linspace(0, 6.283, 5, endpoint=False)]
     MOOD = dict(happy=(0, -.08, "up", .012), smile=(0, -.08, "up", 0), neutral=(.06, 0, "up", 0), sad=(.25, -.38, "down", 0), worry=(.0, -.34, "down", .02), angry=(.3, .42, "down", -.045), shock=(-.32, 0, None, .075), sly=(.5, .16, "up", 0), sleepy=(.85, 0, "down", 0), cry=(.45, -.5, "down", .01), proud=(.3, .05, "up", .02))
     def pose(s, t, talk=0., mood="happy", look=(0, 0), L=None, R=None, head=(0, 0, 0), lean=0, hop=0, rotL=None, rotR=None, x=None, y=None, turn=None, alive=1.):
         """head = extra (nod, tilt, turn) radians; look = eyes (-1..1, -1..1); L/R = hand targets; rotL/rotR = euler of the hand (needed for grip hands holding sticks)."""

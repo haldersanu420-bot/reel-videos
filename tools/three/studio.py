@@ -3,7 +3,7 @@ from lib3d import *
 import os, time, json, subprocess
 from bpy_extras.object_utils import world_to_camera_view as w2c
 S = None
-def setup(W=1080, H=1920, pct=67, spp=5):
+def setup(W=1080, H=1920, pct=75, spp=5):
     global S; S = bpy.context.scene; R = S.render; R.engine = "CYCLES"; R.resolution_x, R.resolution_y, R.resolution_percentage = W, H, pct; C = S.cycles; C.samples = spp; C.use_denoising = True; C.denoiser = "OPENIMAGEDENOISE"
     C.max_bounces = 5; C.diffuse_bounces = 2; C.glossy_bounces = 3; C.transparent_max_bounces = 6; C.sample_clamp_indirect = 4; C.caustics_reflective = C.caustics_refractive = False; C.use_adaptive_sampling = False; C.use_light_tree = False; R.use_persistent_data = True
     S.view_settings.view_transform = "Khronos PBR Neutral"; S.view_settings.exposure = .12; R.image_settings.file_format = "PNG"
