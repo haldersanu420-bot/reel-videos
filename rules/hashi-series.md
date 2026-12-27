@@ -1,5 +1,6 @@
 # ৭ দিনের হাসির রিল — "রায়বাড়ির হাসি" H1–H7 (মালিক, ২৪ ডিসেম্বর ২০২৬)
 OWNER 24 Dec 2026 14:38: for 7 days (25–31 Dec) make ONLY these 7 comedy reels, one a day; everything else is OFF (T debate, ghost, YouTube queue, long, all other agents). They must make people laugh and send them to somebody. **This file wins over every other rules file and every older prompt until the owner says otherwise.**
+**🔴 OWNER 27 Dec 2026 19:25 (wins over the scheduled task prompt, which still says "28 Dec = H4 READY"): H3 picnic is going viral, so Monday 28 Dec = H3b, a NEW reel on the same topic (picnic group, part 2), script in scripts/hashi-7.md. BUILD it like H3 and post it. H4 is only the fallback if H3b is not ready by 12:00. H5–H7 stay on their dates.**
 স্ক্রিপ্ট: `scripts/hashi-7.md`। বানানো: `tools/hashi_build.sh`।
 
 ## ১. কেন (ডেটা, ২৪ ডিসেম্বর)
