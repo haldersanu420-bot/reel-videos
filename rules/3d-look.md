@@ -1,9 +1,9 @@
 # 3D লুক — এখন থেকে সব রিল এভাবে (মালিক, ২৭ ডিসেম্বর ২০২৬ ২০:৩৯)
-OWNER 27 Dec 20:39 (after seeing the 3D picnic sample): "দারুণ হয়েছে… এরকমই তুমি করো… প্রডিউসারকে ইনস্ট্রাকশন দাও যে এরকমভাবে এরপর থেকে করতে হবে" and "আরেকটু বেটার করতে হবে". **From the reel of 29 Dec on, every new reel is made in this 3D look.** It wins over every older rule about the flat 2D drawing. Story, voice, captions, CTA, INDIA RULE, music and posting rules stay as they are. **FINAL (owner 27 Dec 22:19): this look, with the realistic faces of 27 Dec night (skin pores, real hair strands, sculpted nose and cheeks). NO anime: he saw a trial and disliked it. Never draw anime eyes, ink outlines or speed-line characters.** Exception: H3b (28 Dec) stays 2D, because it has to be built the same morning.
+OWNER 27 Dec 20:39 (after seeing the 3D picnic sample): "দারুণ হয়েছে… এরকমই তুমি করো… প্রডিউসারকে ইনস্ট্রাকশন দাও যে এরকমভাবে এরপর থেকে করতে হবে" and "আরেকটু বেটার করতে হবে". **🔴 OWNER 28 Dec 00:07: "কাল থেকে সব 3D হবে, আর 2D হবে না, পুরনো সব মুছে ফেলো." Every reel from the morning of 28 Dec (H3b) on is 3D. There is NO 2D any more, not even as a fallback.** This file wins over every older rule about drawing. Story, voice, captions, CTA, INDIA RULE, music and posting rules stay as they are. **FINAL (owner 27 Dec 22:19): this look, with the realistic faces of 27 Dec night (skin pores, real hair strands, sculpted nose and cheeks). NO anime: he saw a trial and disliked it. Never draw anime eyes, ink outlines or speed-line characters.**
 
 ## ১. কী দিয়ে
-- `tools/three/people.py` = পুরো পরিবার (mama, dadu, tumpa, ma, baba, bablu), মুখের ভাব, হাত, চোখ, ঠোঁট নড়া। `sets.py` = picnic, room, uthon + জিনিস (trunk, gur_pot, plate, phone, card)। `studio.py` = ক্যামেরা, আলো, burst (রঙিন গ্যাগ-পর্দা)। `reel3d.py` = পুরো রিল।
-- নমুনা: `scripts/specs/H5-shots.py` (৮টা দৃশ্য, সব স্টিল দেখা)। প্রতি রিলে কপি → `scripts/specs/H<n>-shots.py`।
+- `tools/three/people.py` = পুরো পরিবার (mama, dadu, tumpa, ma, baba, bablu), মুখের ভাব, হাত, চোখ, ঠোঁট নড়া। অতিথি/ভিড়ের জন্য raju, pintu, mithu, kaka (`instance` + `as_collection` = ২৫ জনের ভিড়, সস্তায়)। `sets.py` = picnic, room, uthon + জিনিস (trunk, gur_pot, plate, phone, card, handi, cat, suitcase, bone, thermometer)। `studio.py` = ক্যামেরা, আলো, burst (রঙিন গ্যাগ-পর্দা)। `reel3d.py` = পুরো রিল।
+- নমুনা: `scripts/specs/H3b-shots.py` (প্রথম পুরো 3D রিল, ন'টা দৃশ্য, `H3b-mix.json` সহ) আর `H5-shots.py`। প্রতি রিলে কপি → `scripts/specs/H<n>-shots.py`।
 - একবার: `pip install --break-system-packages bpy opencv-python-headless scipy` (Blender, ৪২৮ MB, ফ্রি)। ইনস্টল না হলে মালিককে বলো, চুপচাপ 2D নয়।
 
 ## ২. ধাপ (আগের সন্ধ্যায়)
@@ -23,7 +23,7 @@ OWNER 27 Dec 20:39 (after seeing the 3D picnic sample): "দারুণ হয�
 - নতুন সেট বা জিনিস বানালে `sets.py`-তে রেখে push করো, পরের রিলে কাজে লাগবে।
 
 ## ৪. সময়ে না হলে
-3D রাত ১১:৩০-এর মধ্যে শেষ না হলে যা হয়েছে push করে (shots ফাইল + গলা `voice/H<n>/`) খাতায় লেখো কোথায় আটকেছে। সকালের রান তখন পুরনো 2D লুকে বানাবে, আর মালিককে সোজা বলবে কেন। দিন ফাঁকা যাবে না, আধখানা 3D-ও যাবে না।
+3D রাত ১১:৩০-এর মধ্যে শেষ না হলে যা হয়েছে push করে (shots ফাইল + গলা `voice/H<n>/`) খাতায় লেখো কোথায় আটকেছে। সকালের রান তখন 3D-টাই শেষ করে পোস্ট করবে, দেরি হলে হোক (রাত ৯টা পর্যন্ত)। তাও না হলে সেদিন রিল নেই, মালিককে সোজা কারণ বলো। **2D কখনো নয়**, আধখানা 3D-ও নয়।
 
 ## ৫. মাপা
-প্রথম তিনটে 3D রিলের (H5–H7) skip %, গড় দেখা, শেয়ার 2D-র H2, H3, H3b-র পাশে রেখে ২ জানুয়ারির রিপোর্টে সোজা বলো: 3D-তে ভালো হলো, না খারাপ।
+3D রিলগুলোর (H3b, H5–H7) skip %, গড় দেখা, শেয়ার আগের 2D-র H2, H3-র পাশে রেখে ২ জানুয়ারির রিপোর্টে সোজা বলো: 3D-তে ভালো হলো, না খারাপ।

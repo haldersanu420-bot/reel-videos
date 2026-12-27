@@ -14,7 +14,7 @@ def words(W, i, who, text):
 def audio(M, W):
     import numpy as np, cartoon_reel as CR
     sc = [{"lines": [{"who": M.WHO[i], "text": " ".join(w["text"] for w in words(W, i, 0, 0)), "pace": "normal", "pause_before": 0, "pause_after": s.get("after", .1), "audio": {"url": f"file://{W}/l{i}.mp3", "words": words(W, i, 0, 0)}} for i in s["lines"]]} for s in M.SHOTS]
-    spec = {"cast": {w: {} for w in M.WHO}, "premade_speed": 1.0, "pause_scale": .10, "scenes": sc}; json.dump(spec, open(W+"/cartoon.json", "w"), ensure_ascii=False, indent=1)
+    spec = {"cast": {w: {} for w in M.WHO}, "premade_speed": getattr(M, "SPEED", 1.0), "pause_scale": .10, "scenes": sc}; json.dump(spec, open(W+"/cartoon.json", "w"), ensure_ascii=False, indent=1)
     a, rng, sents = CR.build_audio(spec); a = np.asarray(a, np.float32); a.tofile(W+"/voice.f32"); n = CR.SR//FPS; N = math.ceil(len(a)/n); e = np.array([math.sqrt(float((a[i*n:(i+1)*n]**2).mean())+1e-12) if len(a[i*n:(i+1)*n]) else 0 for i in range(N)]); on = e[e > e.max()*.06]
     lo, hi = np.percentile(on, 8), np.percentile(on, 92); e = np.clip((e-lo)/(hi-lo), 0, 1)**.8; e = .8*e+.2*np.r_[0, e[:-1]]
     json.dump({"sr": CR.SR, "len": len(a)/CR.SR, "shots": rng, "sents": sents, "env": [round(float(x), 3) for x in e]}, open(W+"/timing.json", "w"), ensure_ascii=False); print("length %.1f s, %d frames" % (len(a)/CR.SR, N)); [print("shot", i, "%.2f-%.2f" % tuple(r)) for i, r in enumerate(rng)]

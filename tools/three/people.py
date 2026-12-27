@@ -134,10 +134,15 @@ KINDS = {
  "tumpa": dict(sk=SK3, hair="long", brow="#1A1310", top="kurti", col="#7B3FC4", trim="#F2C04A", low="#EFE3FA", girl=1, sc=.93),
  "ma":    dict(sk=SK3, hair="bun", brow="#1A1310", top="saree", col="#C9202F", trim="#E9B33A", girl=1, bindi=1, sc=.97),
  "baba":  dict(sk=SK1, hair="short", mus="#17120F", brow="#17120F", top="shirt", col="#EE8A17", low="#3B3F63", sc=1.02, stubble=1),
- "bablu": dict(sk=SK3, hair="short", brow="#1A1310", top="tee", col="#1E9E6A", low="#2F4F86", sc=.76, shoe="#F1F1F1", kid=1)}
+ "bablu": dict(sk=SK3, hair="short", brow="#1A1310", top="tee", col="#1E9E6A", low="#2F4F86", sc=.76, shoe="#F1F1F1", kid=1),
+ # picnic guests (extras): use them for crowds, never as family
+ "raju":  dict(sk=SK1, hair="short", brow="#17120F", top="shirt", col="#2E9E6B", low="#6B5238", sc=.98, stubble=1),
+ "pintu": dict(sk=SK2, hair="short", brow="#17120F", top="tee", col="#D9482B", low="#33415E", sc=.95),
+ "mithu": dict(sk=SK3, hair="long", brow="#1A1310", top="kurti", col="#E0457B", trim="#FFE08A", low="#FFF3E0", girl=1, sc=.93),
+ "kaka":  dict(sk=SK2, hair="short", mus="#2A221E", brow="#17120F", top="shirt", col="#3C78C8", low="#4A4D57", sc=1.0)}
 class Person:
-    def __init__(s, kind, x=0, y=0, turn=0, gripL=False, gripR=False, scale=None, wear=()):
-        k = s.k = KINDS[kind]; s.kind = kind; SK = skin(*k["sk"]); FS = skin(*k["sk"], face=dict(stubble=k.get("stubble", 0), age=k.get("age", 0))); s.root = empty(kind, (x, y, 0)); s.turn = math.radians(turn); s.root.rotation_euler = (0, 0, s.turn); s.sc = k["sc"] if scale is None else scale; s.root.scale = (s.sc,)*3
+    def __init__(s, kind, x=0, y=0, turn=0, gripL=False, gripR=False, scale=None, wear=(), **over):
+        k = s.k = {**KINDS[kind], **over}; s.kind = kind; SK = skin(*k["sk"]); FS = skin(*k["sk"], face=dict(stubble=k.get("stubble", 0), age=k.get("age", 0))); s.root = empty(kind, (x, y, 0)); s.turn = math.radians(turn); s.root.rotation_euler = (0, 0, s.turn); s.sc = k["sc"] if scale is None else scale; s.root.scale = (s.sc,)*3
         s.bod = empty("bod", (0, 0, 0), s.root); s.x, s.y = x, y; b = s.bod; R = s.root; WHITE = M("teeth", "#F7F1E4", .25, coat=.5)
         prof = [(.02, .66), (.36, .66), (.43, .74), (.45, .95), (.42, 1.2), (.37, 1.42), (.26, 1.57), (.14, 1.62)]; s.rad = lambda z: float(np.interp(z, [p[1] for p in prof[1:]], [p[0] for p in prof[1:]]))
         top = k["top"]; low = k.get("low", "#4A4D57"); SH = M("shoe", k.get("shoe", "#5B2F16"), .32, bump=.15, bscale=60, coat=.3)
@@ -288,7 +293,7 @@ class Person:
     MOOD = dict(happy=(0, -.08, "up", .012), smile=(0, -.08, "up", 0), neutral=(.06, 0, "up", 0), sad=(.25, -.38, "down", 0), worry=(.0, -.34, "down", .02), angry=(.3, .42, "down", -.045), shock=(-.32, 0, None, .075), sly=(.5, .16, "up", 0), sleepy=(.85, 0, "down", 0), cry=(.45, -.5, "down", .01), proud=(.3, .05, "up", .02))
     def pose(s, t, talk=0., mood="happy", look=(0, 0), L=None, R=None, head=(0, 0, 0), lean=0, hop=0, rotL=None, rotR=None, x=None, y=None, turn=None, alive=1.):
         """head = extra (nod, tilt, turn) radians; look = eyes (-1..1, -1..1); L/R = hand targets; rotL/rotR = euler of the hand (needed for grip hands holding sticks)."""
-        ph = {"mama": 0, "dadu": 1.7, "tumpa": 3.1, "ma": 4.4, "baba": 5.2, "bablu": 2.4}[s.kind]; li, br, sm, up = s.MOOD[mood]; a = alive
+        ph = {"mama": 0, "dadu": 1.7, "tumpa": 3.1, "ma": 4.4, "baba": 5.2, "bablu": 2.4}.get(s.kind, len(s.kind)*1.3+ord(s.kind[0])%5); li, br, sm, up = s.MOOD[mood]; a = alive
         sq = 1+a*(.011*math.sin(t*4.2+ph)+.028*talk); s.bod.scale = (2-sq, 2-sq, sq); s.bod.rotation_euler = (0, lean, 0); s.root.location = (s.x if x is None else x, s.y if y is None else y, hop); s.root.rotation_euler = (0, 0, s.turn if turn is None else math.radians(turn))
         s.head.location = (math.sin(lean)*1.6, -.02, s.hz+(sq-1)*1.5); s.head.rotation_euler = (head[0]-.03+a*(.05*math.sin(t*3.9+ph)-.05*talk), head[1]+lean*.6+a*.055*math.sin(t*2.6+ph), head[2]+look[0]*.22+a*.05*math.sin(t*1.9+ph))
         bk = max(0, 1-abs(((t+ph) % 2.7)-2.3)/.08) if mood != "shock" else 0

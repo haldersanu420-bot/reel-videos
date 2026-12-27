@@ -1,8 +1,8 @@
 # ৭ দিনের হাসির রিল — "রায়বাড়ির হাসি" H1–H7 (মালিক, ২৪ ডিসেম্বর ২০২৬)
 OWNER 24 Dec 2026 14:38: for 7 days (25–31 Dec) make ONLY these 7 comedy reels, one a day; everything else is OFF (T debate, ghost, YouTube queue, long, all other agents). They must make people laugh and send them to somebody. **This file wins over every other rules file and every older prompt until the owner says otherwise.**
-**🔴 OWNER 27 Dec 2026 19:25 (wins over the scheduled task prompt, which still says "28 Dec = H4 READY"): H3 picnic is going viral, so Monday 28 Dec = H3b, a NEW reel on the same topic (picnic group, part 2), script in scripts/hashi-7.md. BUILD it like H3 and post it. H4 is only the fallback if H3b is not ready by 12:00. H5–H7 stay on their dates.**
-**🔴 OWNER 27 Dec 2026 20:39: H5, H6, H7 (29–31 Dec) and everything after are made in 3D → `rules/3d-look.md` replaces §3 points 3 and 5 below. Built the evening before.**
-স্ক্রিপ্ট: `scripts/hashi-7.md`। বানানো: `tools/hashi_build.sh`।
+**🔴 OWNER 27 Dec 2026 19:25: H3 picnic went viral, so Monday 28 Dec = H3b, the same topic, part 2.**
+**🔴 OWNER 28 Dec 2026 00:07: every reel from H3b on is 3D → `rules/3d-look.md`. No 2D at all any more; the old 2D drawing files are deleted. H4 is cancelled.**
+স্ক্রিপ্ট: `scripts/hashi-7.md`। বানানো: `rules/3d-look.md` §২।
 
 ## ১. কেন (ডেটা, ২৪ ডিসেম্বর)
 - ডিসেম্বরের ২৪টা IG রিলে মোট শেয়ার ৪, কমেন্ট ১। IG-তে প্রথম ৩ সেকেন্ডে সরে যাওয়া ≤ ৩১% হলে (T1, T3, T4) ১,২০০–১,৮০০ ভিউ; ৩৭–৩৯% হলে (T2, T5) ১৫৫–২৬৬।
@@ -23,12 +23,12 @@ OWNER: tie every reel to what is trending on that date (Christmas, year end, New
 6. CTA (মালিকের নিয়ম): শেষ লাইনে কমেন্ট + লাইক + ফলো, প্রশ্নটা রিলের মানুষকে নিয়ে ("তোমার বাড়িতে এমন কে?")।
 7. নিষেধ: জাত, ধর্ম, শরীর, গরিব মানুষ, কোনো দল বা ভারতকে ছোট করা; অন্যের সংলাপ/চরিত্র কপি; বাংলাদেশি টান। খবর/তথ্য নেই, তাই তথ্যসূত্র লাগে না।
 
-## ৩. বানানো (H1 আর H4 = নমুনা)
+## ৩. বানানো (ছবি শুধু 3D: `rules/3d-look.md`)
 1. ভয়েস: VOICE CAST (খাতায়), `eleven_v4`, প্রতি লাইনে ১টা টেক, এক flow। `creative_get_flow_run_status` (`_save_result_to_file: true`) → `python3 tools/el_fetch.py <ফাইল> <ফোল্ডার>` → `l<n>.mp3` + `l<n>.json` (শব্দের সময়; `[ট্যাগ]` শব্দ বাদ)।
 2. `python3 tools/tighten.py <ফোল্ডার>` — ফাঁকা কাটে (হাসির ছন্দ); মোচড়ের আগে থামতে `gaps.json`।
-3. `scripts/specs/H1-spec-maker.py` কপি → `H<n>-spec-maker.py`। রেন্ডারারে নতুন (২৪ ডিসে): bg `bath`, `pond`, `xmas`; চরিত্রে `wear` ["cap","muffler","santa","beard","coat"], `top`/`top_c`, `hold` (হাতে SVG), `arm` [বাঁ কোণ, ডান কোণ], `shiver`; prop `water`, `stamp`, `sway`, `toss` (উড়ে পড়া); mg `scene` (যেকোনো গ্যাগ-ছবি), `slip` (পুকুরে পড়া)। নতুন গ্যাগ লাগলে SVG এঁকে `scene`-এ দাও।
+3. ছবি: `scripts/specs/H<n>-shots.py` → `rules/3d-look.md`।
 4. মিউজিক: নতুন, ২৮–৩০ সে. (~২০০ ক্রেডিট); এফেক্ট ৩টে নতুন (~৮ করে)। `mix.json`: `"music_db": -8`, প্রতি লাইনে ≥ ১২ dB। মোচড়ের আগে মিউজিক থামে।
-5. `tools/hashi_build.sh <n> <ফোল্ডার> <তারিখ>` → qc + retention দুটোই PASS, তারপর `look.png` **চোখে দেখো**: ঢাকা, কাটা, ভুল বানান, উল্টো হাত। খারাপ হলে ঠিক করো (≤ ৩ বার)।
+5. `rules/3d-look.md` §২ ধাপ ৪ → qc + retention দুটোই PASS, তারপর ফ্রেম **চোখে দেখো**।
 6. EL ~৫০০ ক্রেডিট প্রতি রিল; ৫০০ রিজার্ভ।
 7. **ক্রেডিট বাঁচাও (মালিক, ২৪ ডিসে ১৪:৫৭):** দিনে এই একটাই রান। স্ক্রিপ্ট ডাক্তার, চেকার, রিপোর্ট, ফেসবুক ম্যানেজার বন্ধ; দরকার হলে প্রোডিউসার নিজেই সেটুকু করবে। vidIQ-এর পেইড কল নয়।
 

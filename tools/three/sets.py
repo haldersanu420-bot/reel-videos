@@ -172,7 +172,60 @@ def trunk():
     lock = empty("lock", (0, -d/2-.07, h-.12), e); cube("lk", (0, 0, -.05), (.17, .06, .17), PP.steel("brass", "#D9A441"), lock, bev=.03); tube("sh", [(-.05, 0, .03), (-.05, 0, .11), (0, 0, .15), (.05, 0, .11), (.05, 0, .03)], [.016, .016], PP.steel(), lock, seg=12); ball("kh", (0, -.035, -.05), .022, PP.M("dk2", "#1D1510", .8), lock, s=(1, .4, 1.6), seg=12); return e, lid, lock
 def phone(img, w=1.5):
     """big smartphone standing up; img = 9:16 picture of the screen (draw it with rsvg-convert)"""
-    h = w*16/9; e = empty("phone"); cube("ph", (0, .04, 0), (w+.14, .1, h+.2), PP.M("pb", "#16191D", .25, coat=1.), e, bev=.045); grid("sc", [[(-w/2, -.018, -h/2), (w/2, -.018, -h/2)], [(-w/2, -.018, h/2), (w/2, -.018, h/2)]], picmat(img, .15, .75), e, wrap=False, smooth=False); return e
+    h = w*16/9; e = empty("phone"); cube("ph", (0, .04, 0), (w+.14, .1, h+.2), PP.M("pb", "#16191D", .25, coat=1.), e, bev=.045); grid("sc", [[(-w/2, -.018, -h/2), (w/2, -.018, -h/2)], [(-w/2, -.018, h/2), (w/2, -.018, h/2)]], picmat(img, .25, .35), e, wrap=False, smooth=False); return e
 def card(img, w, h):
     """flat paper/board with a picture or Bengali text: price tag, calendar page, note"""
     e = empty("card"); cube("cb", (0, .012, 0), (w, .02, h), PP.M("paper", "#FFF9EA", .9), e, bev=.004); grid("cs", [[(-w/2, 0, -h/2), (w/2, 0, -h/2)], [(-w/2, 0, h/2), (w/2, 0, h/2)]], picmat(img), e, wrap=False, smooth=False); return e
+def handi():
+    """the big cooking pot, empty; origin = centre of the bottom"""
+    e = empty("handi"); pr = [(.02, 0), (.4, .0), (.62, .1), (.78, .36), (.82, .66), (.79, .9), (.80, .98), (.88, 1.0), (.89, 1.03), (.84, 1.045)]; pi_ = [(.845, 1.045), (.765, 1.0), (.755, .9), (.785, .66), (.745, .37), (.59, .13), (.38, .04), (.002, .035)]; lathe("pot", pr, _soot("pot2", "#D3D6DA", True), e, seg=96, n=120)
+    I_ = NT("inner"); o_ = I_.sep(I_.coord()); f_ = I_.math("MULTIPLY", I_.math("SUBTRACT", 1, I_.math("DIVIDE", I_.math("ADD", o_[2], I_.math("MULTIPLY", I_.noise(4, 4), .5)), .72), clamp=True), 2.2, clamp=True); I_.set(Base_Color=I_.mix(f_, lin("#D9DCDF"), lin("#B4511B")), Metallic=I_.math("SUBTRACT", .75, I_.math("MULTIPLY", f_, .75)), Roughness=.42, Normal=I_.bump(I_.noise(6, 3), .3, .04)); lathe("poti", pi_, I_.m, e, seg=96, n=100)
+    for q in (-1, 1): tube("hd", [(q*.8, 0, .74), (q*1.0, -.02, .8), (q*1.0, -.02, .93), (q*.8, 0, .92)], [.03, .032, .03], PP.steel(), e, seg=16)
+    return e
+def bone(s=1.):
+    e = empty("bone"); B = PP.M("bone", "#F0E2C4", .45, bump=.2); tube("b", [(0, 0, -.16), (0, .01, 0), (0, 0, .16)], [.034, .026, .034], B, e, seg=16)
+    for z in (-1, 1):
+        for q in (-1, 1): ball("k", (q*.032, 0, z*.18), .045, B, e, seg=16)
+    e.scale = (s,)*3; return e
+def thermometer():
+    e = empty("th"); tube("t", [(0, 0, 0), (0, -.30, .05)], [.020, .020], PP.M("tg", "#F4F8FA", .12, coat=1.), e, seg=14); tube("r", [(0, -.02, .012), (0, -.22, .045)], [.0215, .0215], PP.M("tr", "#E0202B", .3), e, seg=14, flat=.6); ball("tip", (0, -.31, .052), .026, PP.M("tr", "#E0202B", .3), e, seg=16); return e
+def suitcase():
+    e = empty("suit"); L_ = PP.M("lea", "#8A3B1E", .45, bump=.5, bscale=30, coat=.2); D_ = PP.M("lea2", "#4A1E10", .5); cube("s", (0, 0, .30), (.52, .22, .42), L_, e, bev=.05)
+    for x in (-.15, .15): cube("st", (x, 0, .30), (.05, .235, .43), D_, e, bev=.008); cube("bk", (x, -.125, .34), (.07, .02, .05), PP.steel("brass", "#D9A441"), e, bev=.006)
+    tube("h", [(-.09, 0, .51), (-.08, 0, .60), (.08, 0, .60), (.09, 0, .51)], [.018, .018], D_, e, seg=12)
+    for x in (-.18, .18): ball("w", (x, 0, .05), .05, PP.M("whl", "#1C1C1C", .4), e, s=(1, .5, 1), seg=20)
+    return e
+def cat(hat=True):
+    """orange party cat with real fur; returns (whole, head, tail, arms) - arms[0]/[1] = left/right paw empties"""
+    e = empty("cat"); F_ = PP.M("fur0", "#D9781F", .9); W_ = PP.M("fur1", "#FFF1DC", .9); SO = PP.strandmat("#E8872A", .5); SW = PP.strandmat("#FFF4E2", .5); SD = PP.strandmat("#A8500F", .5)
+    def fur(c, r, s, n, ln, par, skip=None):
+        P1, P2, P3 = [], [], []
+        while len(P1)+len(P2)+len(P3) < n:
+            d = rng.normal(size=3); d /= np.linalg.norm(d); p = np.array(c)+d*r*np.array(s)
+            if skip and skip(p, d): continue
+            g = d*.55+np.array([d[0]*.2, .10, -.75]); g /= np.linalg.norm(g); l = ln*rng.uniform(.7, 1.2); q = [p+(d*.45*(1-u)+g*u)*l*u+rng.normal(size=3)*.003*u for u in np.linspace(0, 1, 5)]; belly = r < .07 or d[1] < -.55 and abs(d[0]) < .5 and d[2] < .35; st = math.sin(p[2]*34+abs(p[0])*9) > .72 and not belly
+            (P2 if belly else P3 if st else P1).append(q)
+        for P, m in ((P1, SO), (P2, SW), (P3, SD)):
+            if P: PP.strands("fur", P, .0032, m, par)
+    ball("body", (0, 0, .42), .30, F_, e, s=(1, .85, 1.25)); fur((0, 0, .42), .30, (1, .85, 1.25), 5200, .07, e)
+    for q in (-1, 1): ball("foot", (q*.15, -.12, .06), .10, W_, e, s=(.85, 1.35, .65)); fur((q*.15, -.12, .06), .10, (.85, 1.35, .65), 500, .03, e)
+    h = empty("chead", (0, -.03, .86), e); ball("hd", (0, 0, .10), .29, F_, h, s=(1.08, .92, .92)); eye_ = lambda p, d: any((p[0]-q*.12)**2+(p[2]-.13)**2 < .0068 and d[1] < 0 for q in (-1, 1)) or (abs(p[0]) < .05 and -.02 < p[2] < .06 and d[1] < -.6); fur((0, 0, .10), .29, (1.08, .92, .92), 5200, .055, h, eye_)
+    for q in (-1, 1):
+        tube("er", [(q*.17, .0, .28), (q*.215, .0, .40), (q*.235, .0, .50)], [.10, .062, .010], F_, h, seg=18, flat=.45); tube("ei", [(q*.175, -.035, .30), (q*.212, -.030, .38), (q*.230, -.02, .45)], [.062, .038, .006], PP.M("pink", "#F2A08E", .6, sss=.3), h, seg=14, flat=.3)
+        G = NT("ceye"); o = G.sep(G.coord()); r_ = G.math("SQRT", G.math("ADD", G.math("POWER", G.math("MULTIPLY", o[0], 1.9), 2), G.math("POWER", G.math("MULTIPLY", o[2], .85), 2))); G.set(Base_Color=G.ramp(G.math("MULTIPLY", r_, 9), [(0, (.004, .004, .004, 1)), (.42, (.004, .004, .004, 1)), (.47, lin("#B7D843")), (1, lin("#5E9A1E"))]), Roughness=.04, Coat_Weight=1.); ball("ey", (q*.12, -.215, .13), .078, G.m, h, s=(1, .7, 1.05), seg=32)
+        ball("mz", (q*.05, -.265, .0), .062, W_, h, s=(1.1, .8, .8)); fur((q*.05, -.265, .0), .062, (1.1, .8, .8), 260, .022, h)
+        PP.strands("wh", [[np.array([q*.08, -.30, .0+.018*i]), np.array([q*.24, -.33, .02+.04*i]), np.array([q*.40, -.28, -.01+.06*i])] for i in (-1, 0, 1)], .0028, SW, h)
+    ball("ns", (0, -.325, .035), .026, PP.M("pink2", "#D9626B", .3, coat=.6), h, s=(1.3, .7, .8), seg=20)
+    if hat:
+        H_ = NT("hat"); uv = H_.sep(H_.coord("UV")); H_.set(Base_Color=H_.mix(H_.math("LESS_THAN", H_.math("FRACT", H_.math("ADD", H_.math("MULTIPLY", uv[1], 4), uv[0])), .35), lin("#6A35C9"), lin("#FFD23F")), Roughness=.5); lathe("hat", [(.13, 0), (.07, .17), (.004, .34)], H_.m, h, sm=False, loc=(0, .02, .345)); fuzz("hp", (0, .02, .69), .05, PP.M("pom2", "#FF5C8A", .9), h, n=900, w=.006)
+    tl = empty("tail", (0, .22, .22), e); q_ = [(0, 0, 0), (.14, .14, .06), (.30, .12, .24), (.30, .06, .46), (.22, .04, .56)]; tube("tl", q_, [.055, .055, .055, .05, .03], F_, tl, seg=16); PP.strands("tf", PP.along(q_, [.06, .062, .062, .056, .02], 1500, .10, .35, 5), .003, SO, tl)
+    ar = []
+    for q in (-1, 1): a = empty("paw", (q*.24, -.06, .62), e); tube("pw", [(0, 0, 0), (q*.08, -.10, .02), (q*.10, -.22, .08)], [.075, .066, .06], F_, a, seg=16); ball("pt", (q*.10, -.24, .09), .060, W_, a); fur((q*.10, -.24, .09), .060, (1, 1, 1), 420, .022, a, lambda p, d: False); PP.strands("pf", PP.along([(0, 0, 0), (q*.08, -.10, .02), (q*.10, -.22, .08)], [.078, .070, .062], 700, .25, .3, 4), .003, SO, a); ar.append(a)
+    return e, h, tl, ar
+def instance(col, loc, rotz=0., s=1.):
+    """cheap copy of a whole character: col = as_collection(person)"""
+    o = bpy.data.objects.new("inst", None); o.instance_type = "COLLECTION"; o.instance_collection = col; o.location = loc; o.rotation_euler = (0, 0, rotz); o.scale = (s,)*3; bpy.context.scene.collection.objects.link(o); return o
+def as_collection(root):
+    c = bpy.data.collections.new("crowd"); sc = bpy.context.scene.collection
+    for o in [root]+list(root.children_recursive): c.objects.link(o); sc.objects.unlink(o)
+    return c
