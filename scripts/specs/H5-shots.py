@@ -13,7 +13,7 @@ def pots(x=0, y=-.9, n=5):
     for i, g in enumerate(o): g.location = (x-.56+.28*i, y+.1*(-1)**i, .33+.08*(i % 2))
     return o
 def glow(x, y, z=.7):
-    l = bpy.data.lights.new("gl", "POINT"); l.color = (1, .62, .15); l.shadow_soft_size = .3; o = bpy.data.objects.new("gl", l); o.location = (x, y, z); ST.S.collection.objects.link(o); return l
+    l = bpy.data.lights.new("gl", "POINT"); l.color = (1, .72, .12); l.shadow_soft_size = .3; o = bpy.data.objects.new("gl", l); o.location = (x, y, z); ST.S.collection.objects.link(o); return l
 def spoon():
     e = empty("sp"); tube("h", [(0, 0, -.1), (0, 0, .32)], [.016, .02], PP.steel(), e, seg=12); ball("b", (0, 0, .42), .1, PP.steel(), e, s=(.75, .25, 1)); return e
 def key():
@@ -36,10 +36,10 @@ def s2(T):   # dadu, calm, the key
     return up, lambda t: d.bbox()
 def s3(T):   # the lid opens: golden light, five pots of nolen gur
     SE.room("#E0A95C"); cam(64, 0, 1.4, 3.3); e, lid, lock = box(0, -.95, 1.15); lock.location.z = -9; pots(0, -.95); l = glow(0, -1.0, 1.05); m = P("mama", -.72, .35, 12); u = P("tumpa", .74, .35, -12)
-    def up(t): g = T.pop(t, .05, .45); lid.rotation_euler = (-1.75*g, 0, 0); l.energy = 190*g+6*math.sin(t*9); m.pose(t, T.talk("mama", t), "shock", (.35, -.8), L=(-.62, -.2, 1.35+.6*g), R=(.60, -.3, 1.3+.55*g), hop=.12*max(0, math.sin(min(t, .5)*6.28))); u.pose(t, 0, "shock", (-.35, -.8), L=(-.42, -.42, 1.3+.3*g), R=(.5, -.4, 1.3+.3*g))
+    def up(t): g = T.pop(t, .05, .45); lid.rotation_euler = (-1.75*g, 0, 0); l.energy = 95*g+6*math.sin(t*9); m.pose(t, T.talk("mama", t), "shock", (.35, -.8), L=(-.62, -.2, 1.35+.6*g), R=(.60, -.3, 1.3+.55*g), hop=.12*max(0, math.sin(min(t, .5)*6.28))); u.pose(t, 0, "shock", (-.35, -.8), L=(-.42, -.42, 1.3+.3*g), R=(.5, -.4, 1.3+.3*g))
     return up, lambda t: m.bbox()+u.bbox()+[(-1, -1.5, .3), (1, 0, 1.9)]
 def s4(T):   # tumpa begs with a spoon
-    SE.room("#E0A95C"); cam(70, 0, 1.5); box(.0, -1.25, .92, 1.75)[2].location.z = -9; pots(0, -1.25, 4); glow(0, -1.3, .95).energy = 120; u = P("tumpa", -.52, 0, 12, gripR=True); d = P("dadu", .66, .05, -10); s = spoon(); u.hold("R", s)
+    SE.room("#E0A95C"); cam(70, 0, 1.5); box(.0, -1.25, .92, 1.75)[2].location.z = -9; pots(0, -1.25, 4); glow(0, -1.3, .95).energy = 65; u = P("tumpa", -.52, 0, 12, gripR=True); d = P("dadu", .66, .05, -10); s = spoon(); u.hold("R", s)
     def up(t): u.pose(t, T.talk("tumpa", t), "worry", (.7, .15), L=(-.2, -.46, 1.25), R=(.42, -.45, 1.35+.05*math.sin(t*12)), hop=.03*abs(math.sin(t*9)), rotR=(.1, .15, 0)); d.pose(t, 0, "neutral", (-.7, 0), L=(-.12, -.47, 1.12), R=(.14, -.49, 1.06), head=(0, 0, .12*math.sin(t*7)))
     return up, lambda t: u.bbox()+d.bbox()
 def s5(T):   # mama bids: ₹10 -> ₹500, then his phone
