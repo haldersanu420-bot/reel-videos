@@ -5,7 +5,7 @@ import people as PP, sets as SE, studio as ST
 P = PP.Person
 WHO = ["mama", "tumpa", "dadu", "mama", "tumpa", "mama", "dadu", "tumpa"]
 HEAD = ["ট্রাঙ্কের ভেতরে", "কী আছে?!"]
-def cam(lens=62, x=0, z=1.55, cz=2.9, f=2.): ST.camera((x, -9, cz), (x, 0, z), lens=lens, fstop=f)
+def cam(lens=62, x=0, z=1.55, cz=2.9, f=2.): ST.camera((x, -9, cz), (x, 0, z), lens=lens*1.09, fstop=f)   # closer: skin and hair must read on a phone
 def box(x=0, y=-.9, s=1.12, op=0):
     e, lid, lock = SE.trunk(); e.location = (x, y, 0); e.scale = (s,)*3; lid.rotation_euler = (-op, 0, 0); return e, lid, lock
 def pots(x=0, y=-.9, n=5):

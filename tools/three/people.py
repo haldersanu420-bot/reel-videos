@@ -249,7 +249,7 @@ class Person:
             q = pt(p, op(p)); n1 = q/np.linalg.norm(q); n2 = np.array([math.cos(p), .75, math.sin(p)]); n2 = n2-n1*n1.dot(n2); n2 /= np.linalg.norm(n2); rp.append([q+.052*(math.cos(b)*n1+math.sin(b)*n2) for b in np.linspace(0, 2*math.pi, 20, endpoint=False)])
         grid("rim", rp, RIM, hc); fuzz("pom", (0, 0, .66), .14, M("pom", "#F2B62F", .95), hc, n=5000)
     def _hair(s, hc, kind, f, SK):
-        for q in (-1, 1): ball("ear", (q*.47, .02, .0), .105, SK, hc, s=(.55, .8, 1.1)); ball("earin", (q*.505, -.01, .0), .06, skin("#B9694A", "#A85A3E"), hc, s=(.5, .7, 1.1))
+        for q in (-1, 1) if kind != "long" else (): ball("ear", (q*.47, .02, .0), .105, SK, hc, s=(.55, .8, 1.1)); ball("earin", (q*.505, -.01, .0), .06, skin("#B9694A", "#A85A3E"), hc, s=(.5, .7, 1.1))
         F = np.array(f)*.5; surf = lambda t, a, r=1.: np.array([F[0]*r*math.sin(t)*math.cos(a), F[1]*r*math.sin(t)*math.sin(a)+.01, F[2]*r*math.cos(t)])
         if kind == "bald":
             W_ = strandmat("#F2EFEA", .4); P = []; tries = 0
