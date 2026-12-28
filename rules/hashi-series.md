@@ -2,6 +2,7 @@
 OWNER 24 Dec 2026 14:38: for 7 days (25–31 Dec) make ONLY these 7 comedy reels, one a day; everything else is OFF (T debate, ghost, YouTube queue, long, all other agents). They must make people laugh and send them to somebody. **This file wins over every other rules file and every older prompt until the owner says otherwise.**
 **🔴 OWNER 27 Dec 2026 19:25: H3 picnic went viral, so Monday 28 Dec = H3b, the same topic, part 2.**
 **🔴 OWNER 28 Dec 2026 00:07: every reel from H3b on is 3D → `rules/3d-look.md`. No 2D at all any more; the old 2D drawing files are deleted. H4 is cancelled.**
+**🔴 OWNER 28 Dec 2026 11:30: from today the same reel that goes to Facebook + Instagram also goes to YouTube; the old YouTube system (ghost queue) is stopped → §৫।**
 স্ক্রিপ্ট: `scripts/hashi-7.md`। বানানো: `rules/3d-look.md` §২।
 
 ## ১. কেন (ডেটা, ২৪ ডিসেম্বর)
@@ -36,3 +37,10 @@ OWNER: tie every reel to what is trending on that date (Christmas, year end, New
 - রোজ আগের H রিলের: IG ভিউ, ৩-সেকেন্ডে সরে যাওয়া %, গড় দেখা, শেয়ার, সেভ, কমেন্ট; FB প্লে, গড় দেখা, শেয়ার, ফলো। খাতার "## হাসি" টেবিলে।
 - ভালো = IG skip ≤ ৩০% আর শেয়ার ≥ ৫ প্রতি ১,০০০ রিচ। একটা চললে পরেরটায় সেই ধরনের গ্যাগ বাড়াও; বিষয় বা সিরিজ বদলানো নয়।
 - ৭টা শেষে (২ জানুয়ারি) মালিককে সোজা হিসেব: কোনটা চলল, কেন, এবার কী।
+
+## ৫. YouTube (মালিক, ২৮ ডিসেম্বর ১১:৩০)
+- একই MP4, একই দিনে, ১৩:৩৩ IST-র পরে। Windsor `youtube_upload_video`, account 140901, public, made_for_kids false, category_id "23"। Windsor দিনে ১টাই আপলোড দেয়, আর সীমা ~১৩:৩০-এ খোলে; তার আগে চেষ্টা নয়।
+- আপলোডের আগে দেখো ভিডিওটা উঠে গেছে কিনা (Gemini `yt_channel` UCllGznUS59oxKeFVk0v664Q + Windsor `get_action_history` youtube)। ব্যর্থ হলে ১৫ মিনিট পরে আবার, মোট ৩ বার; দুবার পোস্ট কখনো নয়।
+- টাইটেল: `scripts/hashi-7.md`-র "YouTube টাইটেল" টেবিল। বিবরণ = একই ক্যাপশন, শুধু "ফলো" → "সাবস্ক্রাইব", হ্যাশট্যাগের আগে #Shorts। ট্যাগ ১০–১৫টা: রিলের বিষয় + bangla comedy, bengali comedy, bangla cartoon, bangla funny video, বাংলা কমেডি, বাংলা কার্টুন, হাসির ভিডিও।
+- MP4 রিপো থেকে মুছবে শুধু YouTube-এ ওঠার পরে (আর পোস্টের ৩ দিন পরে)।
+- মাপা: রোজ আগের H রিলের YT ভিউ (Gemini `yt_videos`, ফ্রি)।
