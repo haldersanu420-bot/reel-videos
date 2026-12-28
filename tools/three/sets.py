@@ -229,3 +229,32 @@ def as_collection(root):
     c = bpy.data.collections.new("crowd"); sc = bpy.context.scene.collection
     for o in [root]+list(root.children_recursive): c.objects.link(o); sc.objects.unlink(o)
     return c
+
+# ---- look v2 helpers (28 Dec 2026): glowing lamps (6) and water (5). Particles (7) = fx=[...] in the shots file, crowds (3) = instance + as_collection
+def _bulbmat(col, e):
+    m = NT("bulb"); m.set(Base_Color=lin(col), Emission_Color=lin(col), Emission_Strength=e, Roughness=.3); return m.m
+def string_lights(a, b, n=14, sag=.35, cols=("#FFC861", "#FF6B4A", "#7CE08A", "#6FB7FF"), e=3.2, lamps=3, power=14):
+    """coloured party bulbs on a hanging wire from point a to point b; a few real lamps so that they light the people too. Returns up(t) (gentle twinkle)"""
+    a, b = np.array(a, float), np.array(b, float); q = [a+(b-a)*u-np.array([0, 0, sag*4*u*(1-u)]) for u in np.linspace(0, 1, n)]; tube("wire", q, [.008, .008], PP.M("wire", "#1B1B1B", .6), seg=6, n=n*4); M_ = [_bulbmat(c, e) for c in cols]
+    for i, p in enumerate(q): ball("bulb", p-np.array([0, 0, .055]), .042, M_[i % len(M_)], None, s=(1, 1, 1.3), seg=16)
+    L = []
+    for i in range(lamps): l = bpy.data.lights.new("bl", "POINT"); l.energy = power; l.color = (1, .74, .42); l.shadow_soft_size = .12; o = bpy.data.objects.new("bl", l); o.location = q[int((i+.5)*n/lamps)]+np.array([0, -.15, -.2]); bpy.context.scene.collection.objects.link(o); L.append(l)
+    def up(t):
+        for i, m in enumerate(M_): next(x for x in m.node_tree.nodes if x.type == "BSDF_PRINCIPLED").inputs["Emission Strength"].default_value = e*(.75+.25*math.sin(t*5+i*1.6))
+    return up
+def diya(x, y, z=0., s=1., power=7):
+    """small clay lamp with a living flame; returns up(t). Keep it inside the `moving` window"""
+    C = memo_("terra2", lambda: plain("terra2", "#A9502A", .8, bump=.3, bscale=24)); O = memo_("oil", lambda: plain("oil", "#8A5A12", .08, coat=1.)); e = empty("diya", (x, y, z)); e.scale = (s,)*3; lathe("d", [(.002, 0), (.06, 0), (.12, .035), (.145, .075), (.132, .078), (.10, .045), (.002, .035)], C, e, sm=False, seg=40); lathe("o", [(.002, .058), (.12, .06)], O, e, sm=False, seg=32); F_ = _bulbmat("#FFA836", 26.); f = lathe("flame", [(.004, 0), (.026, .03), (.030, .06), (.016, .11), (.002, .16)], F_, e, seg=16, n=20, loc=(0, -.10, .07)); f.visible_shadow = False
+    l = bpy.data.lights.new("dl", "POINT"); l.color = (1, .50, .16); l.energy = power*s*s; l.shadow_soft_size = .03; o = bpy.data.objects.new("dl", l); o.parent = e; o.location = (0, -.12, .22); bpy.context.scene.collection.objects.link(o); k = random.random()*9
+    def up(t): f.scale = (1+.10*math.sin(t*17+k), 1, 1+.18*math.sin(t*13+k*2)); f.rotation_euler = (.10*math.sin(t*9+k), .12*math.sin(t*7+k), 0); l.energy = power*s*s*(1+.18*math.sin(t*19+k))
+    return up
+_mm = {}
+def memo_(k, f):
+    try: _mm[k].name
+    except Exception: _mm[k] = f()
+    return _mm[k]
+def water(x0, x1, y0, y1, z=.012, col="#0E4A50", wave=.35):
+    """pond or puddle: dark clear water with moving ripples that mirrors lamps and people. Returns up(t); if the ripples move, put the whole water in `moving`"""
+    m = NT("water"); mp = m.n.new("ShaderNodeMapping"); m.t.links.new(m.coord(), mp.inputs[0]); mp.inputs["Scale"].default_value = (1, 2.6, 1); h = m.math("ADD", m.noise(3.2, 3, mp.outputs[0], .5, .6), m.math("MULTIPLY", m.noise(11, 2, mp.outputs[0]), .35)); m.set(Base_Color=lin(col), Roughness=.03, Coat_Weight=1., IOR=1.33, Specular_IOR_Level=.9, Normal=m.bump(h, wave, .04)); obj("water", [(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)], [(0, 1, 2, 3)], m.m, smooth=False)
+    def up(t): mp.inputs["Location"].default_value = (.12*t, .30*t, 0)
+    return up

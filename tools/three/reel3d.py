@@ -6,7 +6,7 @@
   reel3d.py render SHOTS W [seconds]  all frames; skips finished ones, stops after [seconds] (use 560 inside a 10-minute command) and says how many are left: run it again until "ALL DONE"
   reel3d.py join   SHOTS W            text + smooth 30 fps + voice -> W/raw.mp4   (then watermark.py, soundtrack.py, qc.py, retention_check.py)"""
 import sys, os, json, math, subprocess, importlib.util, time
-H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, "..")]; FPS = 15
+H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, "..")]; FPS = 15; import look as LK
 def load(p): s = importlib.util.spec_from_file_location("shots", p); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 def words(W, i, who, text):
     f = f"{W}/l{i}.json"
@@ -33,13 +33,17 @@ class T:
     @staticmethod
     def pop(t, a, d=.35): k = min(1, max(0, (t-a)/d)); return 0 if k <= 0 else 1+2.2*(k-1)**3+1.2*(k-1)**2   # springy 0 -> 1
 def build(M, J, k, **kw):
-    import bpy, studio as ST, people as PP; bpy.ops.wm.read_factory_settings(use_empty=True); PP._m.clear(); ST.setup(**kw); t = T(J, k); up, mv = M.SHOTS[k]["build"](t); return t, up, mv, ST
+    import bpy, studio as ST, people as PP; bpy.ops.wm.read_factory_settings(use_empty=True); PP._m.clear(); ST.setup(**kw); t = T(J, k); up, mv = M.SHOTS[k]["build"](t); LK.KEY.clear()
+    if M.SHOTS[k].get("look", True): LK.pbr(); LK.shadows(**M.SHOTS[k].get("shadows", {}))
+    return t, up, mv, ST
+def grade_of(M, k): s = M.SHOTS[k]; return (s.get("grade", "gag" if "ST.burst" in __import__("inspect").getsource(s["build"]) else "warm") if s.get("look", True) else "off", s.get("bloom"))
 def still(M, J, W, k, t=None, out=None):
-    x, up, mv, ST = build(M, J, k, pct=50, spp=6); import bpy; up(x.dur*.7 if t is None else t); ST.S.render.filepath = out or f"{W}/still_{k}.png"; bpy.ops.render.render(write_still=True)
+    x, up, mv, ST = build(M, J, k, pct=50, spp=6); import bpy; up(x.dur*.7 if t is None else t); p = out or f"{W}/still_{k}.png"; ST.S.render.filepath = p; bpy.ops.render.render(write_still=True); g = grade_of(M, k)
+    if g[0] != "off": import cv2; cv2.imwrite(p, LK.grade(cv2.imread(p), *g))
 def one(M, J, W, k, budget): t, up, mv, ST = build(M, J, k); ok = ST.render_shot(W+"/frames", t.f0, t.dur, up, mv, FPS, budget); sys.exit(0 if ok else 7)
 def left(J, W): n = round(J["shots"][-1][1]*FPS); return [i for i in range(n) if not os.path.exists(f"{W}/frames/{i:04d}.png")]
 def overlay(M, J, k, t, CR, x):
-    s = M.SHOTS[k]; g = t+x.t0; b = ""; O = CR.OL
+    s = M.SHOTS[k]; g = t+x.t0; b = LK.fx_svg(s.get("fx"), t, k+1); O = CR.OL
     if k == 0 and t < getattr(M, "HEAD_UNTIL", 2.4): b += CR.txt(540, 185, M.HEAD[0], 92, "#fff", sw=22)+CR.txt(540, 310, M.HEAD[1], 118, "#FFD23F", sw=26)
     for o in s.get("over", []):
         a = x.at(o["at"]) if isinstance(o["at"], str) else o["at"]; u = (x.at(o["until"]) if isinstance(o["until"], str) else o["until"]) if "until" in o else 99
@@ -58,14 +62,14 @@ def join(M, J, W):
     if m: raise SystemExit(f"{len(m)} frames still missing, run render again")
     os.makedirs(W+"/ov", exist_ok=True); parts = []
     for k in range(len(M.SHOTS)):
-        x = T(J, k); n = x.f1-x.f0
+        x = T(J, k); n = x.f1-x.f0; LK.grade_frames(f"{W}/frames", f"{W}/graded", range(x.f0, x.f1), *grade_of(M, k))
         for i in range(n*2):
             f = f"{W}/ov/{x.f0*2+i:05d}"; open(f+".svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">{overlay(M, J, k, i/30, CR, x)}</svg>')
         from concurrent.futures import ThreadPoolExecutor
         with ThreadPoolExecutor(4) as p: list(p.map(lambda i: subprocess.run(["rsvg-convert", "-o", f"{W}/ov/{x.f0*2+i:05d}.png", f"{W}/ov/{x.f0*2+i:05d}.svg"], check=True), range(n*2)))
         z = M.SHOTS[k].get("zoom", .05); D = n*2   # slow 2D push-in, sharp because it is done on the enlarged picture
         fl = f"[0]scale=1080:1920:flags=lanczos,minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none,tpad=stop_mode=clone:stop=4,scale=2160:3840,zoompan=z='1+{z}*on/{D}':x='iw/2-(iw/zoom/2)':y='ih*0.42-(ih/zoom*0.42)':d=1:s=1080x1920:fps=30,unsharp=5:5:0.5[a];[a][1]overlay,format=yuv420p[v]"
-        p = f"{W}/part{k:02d}.mp4"; parts.append(p); subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-start_number", str(x.f0), "-i", f"{W}/frames/%04d.png", "-framerate", "30", "-start_number", str(x.f0*2), "-i", f"{W}/ov/%05d.png", "-filter_complex", fl.replace("[0]", f"[0]trim=end_frame={n},", 1), "-map", "[v]", "-frames:v", str(D), "-c:v", "libx264", "-crf", "17", "-preset", "veryfast", p], check=True); print("part", k, flush=True)
+        p = f"{W}/part{k:02d}.mp4"; parts.append(p); subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-start_number", str(x.f0), "-i", f"{W}/graded/%04d.png", "-framerate", "30", "-start_number", str(x.f0*2), "-i", f"{W}/ov/%05d.png", "-filter_complex", fl.replace("[0]", f"[0]trim=end_frame={n},", 1), "-map", "[v]", "-frames:v", str(D), "-c:v", "libx264", "-crf", "17", "-preset", "veryfast", p], check=True); print("part", k, flush=True)
     open(W+"/parts.txt", "w").write("".join(f"file '{p}'\n" for p in parts)); subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", W+"/parts.txt", "-f", "f32le", "-ar", str(J["sr"]), "-ac", "1", "-i", W+"/voice.f32", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", W+"/raw.mp4"], check=True); print("OK", W+"/raw.mp4")
 if __name__ == "__main__":
     if len(sys.argv) < 4: sys.exit(__doc__)
@@ -86,5 +90,5 @@ if __name__ == "__main__":
             q = subprocess.run([sys.executable, __file__, "_one", sp, W, str(k), str(r)], stdout=open(W+"/render.log", "a"), stderr=subprocess.STDOUT).returncode
             if q not in (0, 7): sys.exit(f"shot {k} failed, see {W}/render.log")
             if q == 7: break
-        m = left(J, W); print("ALL DONE" if not m else f"{len(m)} frames left (~{len(m)*15//60} min)")
+        m = left(J, W); print("ALL DONE" if not m else f"{len(m)} frames left (~{len(m)*23//60} min)")
     elif c == "join": join(M, J, W)
