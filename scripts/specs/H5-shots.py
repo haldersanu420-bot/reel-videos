@@ -35,8 +35,8 @@ def s2(T):   # dadu, calm, the key
     def up(t): g = T.pop(t, a); d.pose(t, T.talk("dadu", t), "proud" if t > a else "neutral", (.45*min(1, g), 0), L=(-.36, -.44, 1.0), R=(.55, -.45, .95+.68*g), rotR=(0, .15*math.sin(t*9), 0)); 
     return up, lambda t: d.bbox()
 def s3(T):   # the lid opens: golden light, five pots of nolen gur
-    SE.room("#E0A95C"); cam(64, 0, 1.4, 3.3); e, lid, lock = box(0, -.95, 1.15); lock.location.z = -9; pots(0, -.95); l = glow(0, -1.0, 1.05); m = P("mama", -.72, .35, 12); u = P("tumpa", .74, .35, -12)
-    def up(t): g = T.pop(t, .05, .45); lid.rotation_euler = (-1.75*g, 0, 0); l.energy = 95*g+6*math.sin(t*9); m.pose(t, T.talk("mama", t), "shock", (.35, -.8), L=(-.62, -.2, 1.35+.6*g), R=(.60, -.3, 1.3+.55*g), hop=.12*max(0, math.sin(min(t, .5)*6.28))); u.pose(t, 0, "shock", (-.35, -.8), L=(-.42, -.42, 1.3+.3*g), R=(.5, -.4, 1.3+.3*g))
+    SE.room("#E0A95C"); cam(60, 0, 1.3, 3.6); e, lid, lock = box(0, -.95, 1.15); lock.location.z = -9; pots(0, -.95); l = glow(0, -1.0, 1.05); m = P("mama", -1.02, .15, 18); u = P("tumpa", 1.02, .15, -18)
+    def up(t): g = T.pop(t, .05, .45); lid.rotation_euler = (-1.75*g, 0, 0); l.energy = 240*g+12*math.sin(t*9); m.pose(t, T.talk("mama", t), "shock", (.35, -.8), L=(-.62, -.2, 1.35+.6*g), R=(.60, -.3, 1.3+.55*g), hop=.12*max(0, math.sin(min(t, .5)*6.28))); u.pose(t, 0, "shock", (-.35, -.8), L=(-.42, -.42, 1.3+.3*g), R=(.5, -.4, 1.3+.3*g))
     return up, lambda t: m.bbox()+u.bbox()+[(-1, -1.5, .3), (1, 0, 1.9)]
 def s4(T):   # tumpa begs with a spoon
     SE.room("#E0A95C"); cam(70, 0, 1.5); box(.0, -1.25, .92, 1.75)[2].location.z = -9; pots(0, -1.25, 4); glow(0, -1.3, .95).energy = 65; u = P("tumpa", -.52, 0, 12, gripR=True); d = P("dadu", .66, .05, -10); s = spoon(); u.hold("R", s)
@@ -47,7 +47,7 @@ def s5(T):   # mama bids: ₹10 -> ₹500, then his phone
     def up(t): g = T.pop(t, a-.1); p.scale = (max(.001, g),)*3; p.rotation_euler = (0, 0, 0); m.pose(t, T.talk("mama", t), "worry" if t < a else "cry", (0, .1), L=(-.62, -.35, 1.45+.16*math.sin(t*13)*(t < a)), R=(.55, -.48, 1.3+.35*g), rotR=(0, 0, 0), hop=.05*abs(math.sin(t*8)))
     return up, lambda t: m.bbox()
 def s6(T):   # everybody queues with a plate; mama last
-    SE.room("#E0A95C"); cam(56, 0, 1.5); d = P("dadu", -.82, -.55, 10); q = [P("ma", .02, -.15, -14), P("tumpa", .60, .25, -12), P("mama", 1.12, .7, -10)]; pl = []
+    SE.room("#E0A95C"); cam(56, .22, 1.5); d = P("dadu", -.62, -.55, 10); q = [P("ma", .12, -.2, -14), P("tumpa", .66, .2, -12), P("mama", 1.30, .55, -16)]; pl = []
     for x in q: o = SE.plate(.3); x.hold("L", o); o.location = (.13, -.02, .11); pl.append(o)
     b = T.at("লাইনে")
     def up(t):
