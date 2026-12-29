@@ -42,12 +42,12 @@ def s2(T):   # PING-PONG: tumpa bounces between ma and baba, calendar pages fly 
     ST.burst("#6A1B9A", "#8E24AA"); cam(50, 0, 1.6, 3.0); m = P("ma", -1.5, .35, 22); b = P("baba", 1.5, .35, -22); u = P("tumpa", 0, -.3, 0)
     C = [cal("৩০"), cal("৩১"), cal("১", "জানুয়ারি"), cal("২", "জানুয়ারি")]; [calhdr(c) for c in C]; W = [x for s in T.S for x in s["words"]]; ts = [q["s"]-T.t0 for q in W]
     def up(t):
-        k = sum(1 for q in ts if q-.1 <= t)-1; i = max(0, k); tg = [-.6, .6, -.6, .6]; pv = 0 if k <= 0 else tg[k-1]; q = T.ez(t, ts[i]-.1, .22) if k >= 0 else 0; x = pv+((tg[k] if k >= 0 else 0)-pv)*q
-        u.pose(t, T.talk("tumpa", t), "cry" if k >= 2 else "worry", (-1 if x < 0 else 1, .1), x=x, hop=.45*abs(math.sin(q*math.pi)), L=(-.55, -.4, 1.75+.15*math.sin(t*14)), R=(.55, -.4, 1.75+.15*math.sin(t*14+1)), lean=.15*(1 if x > 0 else -1)*math.sin(q*math.pi))
-        m.pose(t, 0, "angry", (.6, 0), L=(-.3, -.45, 1.0), R=(.62, -.45, 1.62)); b.pose(t, 0, "angry", (-.6, 0), L=(-.62, -.45, 1.62), R=(.3, -.45, 1.0))
+        k = sum(1 for q in ts if q-.1 <= t)-1; i = max(0, k); tg = [-.38, .38, -.38, .38]; pv = 0 if k <= 0 else tg[k-1]; q = T.ez(t, ts[i]-.1, .22) if k >= 0 else 0; x = pv+((tg[k] if k >= 0 else 0)-pv)*q
+        u.pose(t, T.talk("tumpa", t), "cry" if k >= 2 else "worry", (-1 if x < 0 else 1, .1), x=x, hop=.38*abs(math.sin(q*math.pi)), L=(-.62, -.32, 1.0+.06*math.sin(t*14)), R=(.62, -.32, 1.0+.06*math.sin(t*14+1)), lean=.10*(1 if x > 0 else -1)*math.sin(q*math.pi))
+        m.pose(t, 0, "angry", (.6, 0), L=(-.38, -.3, .95), R=(.7, -.55, 1.28)); b.pose(t, 0, "angry", (-.6, 0), L=(-.7, -.55, 1.28), R=(.38, -.3, .95))
         for j, c in enumerate(C):
-            if j < i: f = t-ts[j+1] if j+1 < len(ts) else 0; c.location = (0+.9*f*(1 if j % 2 else -1), -.6, 3.15+2.2*f); c.rotation_euler = (.8*f, 3*f, 4*f)
-            elif j == i: c.location = (0, -.6, 3.15); c.rotation_euler = (0, .06*math.sin(t*9), 0)
+            if j < i: f = t-ts[j+1] if j+1 < len(ts) else 0; c.location = (0, -.55, -9)
+            elif j == i: c.location = (0, -.6, 3.15); c.rotation_euler = (0, .06*math.sin(t*9), 0); c.scale = (1+.25*max(0, 1-(t-ts[i]+.1)/.2) if k >= 1 else 1,)*3
             else: c.location = (0, -.55, -9)
     return up, lambda t: m.bbox()+b.bbox()+u.bbox()+[(-1.6, -.6, 2.3), (1.6, -.6, 2.3), (-1.6, -.6, 5.5), (1.6, -.6, 5.5)]
 def s3(T):   # night door: 25 friends asleep with bags, the cat too, party lights over the door; bablu shouts
@@ -68,19 +68,19 @@ def s4(T):   # baba lowers the paper at last, proud and generous
     SE.room(); cam(72, 0, 1.75, 2.6); b = P("baba", 0, 0, 0); n = paper(); n.parent = b.root; a = T.at("অনুমতি")
     def up(t):
         g = T.ez(t, 0, .35); n.location = (0, -.72, 1.58-.75*g); n.rotation_euler = (-.08-.9*g, 0, 0)
-        b.pose(t, T.talk("baba", t), "proud", (0, .1), L=(-.5, -.66, 1.6-.72*g), R=(.5, -.66, 1.6-.72*g) if t < a else (.55, -.5, 1.62+.05*math.sin(t*8)), head=(-.06, 0, 0), lean=.03*math.sin(t*4))
+        b.pose(t, T.talk("baba", t), "proud", (0, .1), L=(-.5, -.66, 1.6-.72*g), R=(.5, -.66, 1.6-.72*g) if t < a else (.45, -.7, 1.22+.03*math.sin(t*8)), head=(-.06, 0, 0), lean=.03*math.sin(t*4))
     return up, lambda t: b.bbox()
 def s5(T):   # dadu points at the calendar: 2 January. Tumpa with a cobweb in her hair.
     SE.room(); cam(60, .1, 1.85, 3.1); c = cal("২", "জানুয়ারি", .58); calhdr(c, .58); c.location = (-.13, 1.88, 2.62); d = P("dadu", .95, .1, -18); u = P("tumpa", -.75, -.15, 14); web(u); a = T.at("দোসরা")
     def up(t):
         g = T.ez(t, a-.15, .3); c.scale = (1+.15*T.pop(t, a-.1)*math.exp(-3*max(0, t-a)),)*3
-        d.pose(t, T.talk("dadu", t), "sly", (-.3, .4), L=(-.6, -.42, 1.3+.55*g), R=(.4, -.45, 1.0))
+        d.pose(t, T.talk("dadu", t), "sly", (-.3, .4), L=(-.62, -.62, 1.2+.28*g), R=(.4, -.45, 1.0))
         u.pose(t, 0, "shock" if t > a else "worry", (.3, .4 if t < a else 0), L=(-.3, -.5, 1.0), R=(.3, -.5, 1.0), hop=.08*max(0, math.sin((t-a)*8))*(a < t < a+.4))
     return up, lambda t: d.bbox()+u.bbox()+[(-.4, 1.85, 1.9), (.7, 1.85, 3.1)]
 def s6(T):   # CTA: tumpa cries with the cobweb, then laughs and points
     ST.burst("#1565C0", "#1E88E5"); cam(64, 0, 1.85, 2.6); u = P("tumpa", 0, 0, 0); web(u); b = T.at("কমেন্ট")
     def up(t):
-        u.pose(t, T.talk("tumpa", t), "cry" if t < b else "happy", (0, .05), L=(-.45, -.55, 1.55+.06*math.sin(t*9)) if t < b else (-.6, -.4, 1.2), R=(.45, -.55, 1.55+.06*math.sin(t*9+1)) if t < b else (.5, -.55, 1.6+.08*math.sin(t*7)), hop=.04*abs(math.sin(t*6)))
+        u.pose(t, T.talk("tumpa", t), "cry" if t < b else "happy", (0, .05), L=(-.06, -.55, 1.36+.04*math.sin(t*9)) if t < b else (-.5, -.3, .95), R=(.06, -.55, 1.36+.04*math.sin(t*9)) if t < b else (.32, -.85, 1.38+.03*math.sin(t*7)), hop=.04*abs(math.sin(t*6)))
     return up, lambda t: u.bbox()
 S_ = lambda text, at, **k: dict(k="stamp", text=text, at=at, **k)
 SHOTS = [dict(lines=[0, 1], build=s0, zoom=.07, over=[S_("বাবাকে বল!", "বাবাকে", x=330, y=560, size=84, rot=-6, color="#C2185B")], cap_y=1480),
