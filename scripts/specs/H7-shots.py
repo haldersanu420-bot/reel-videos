@@ -31,8 +31,8 @@ def s1(T):   # BIG GAG (~4 s): seven mamas, 2020-2026, all swearing the same "fr
     src = P("mama", 0, 0, 0); src.pose(1.0, 0, "proud", (0, .15), L=(-.5, -.3, .9), R=(.12, -.44, 1.32), head=(-.05, 0, 0)); col = SE.as_collection(src.root)
     I = []; C = []
     for i in range(7):
-        x = -1.86+i*.62; y = 2.4+.25*(i % 2); I.append(SE.instance(col, (x, y, 0), -.08*x, .72)); c = yearcard(["২০২০", "২০২১", "২০২২", "২০২৩", "২০২৪", "২০২৫", "২০২৬"][i]); c.location = (x, y-.55, 2.45); c.scale = (.001,)*3; c.rotation_euler = (0, 0, 0); C.append(c)
-    d = P("dadu", 1.2, -1.25, -18); ts = [.05+i*.2 for i in range(7)]
+        x = -1.88+i*.555; y = 2.4+.25*(i % 2); I.append(SE.instance(col, (x, y, 0), -.08*x, .72)); c = yearcard(["২০২০", "২০২১", "২০২২", "২০২৩", "২০২৪", "২০২৫", "২০২৬"][i]); c.location = (x, y-.55, 2.45); c.scale = (.001,)*3; c.rotation_euler = (0, 0, 0); C.append(c)
+    d = P("dadu", 1.26, -1.7, -28, scale=.86); ts = [.05+i*.2 for i in range(7)]
     def up(t):
         for j, (o, c) in enumerate(zip(I, C)):
             g = T.pop(t, ts[j], .3); c.scale = (max(.001, .88*g),)*3; c.rotation_euler = (0, .06*math.sin(t*4+j), 0); o.location.z = .03*abs(math.sin(t*5+j)); o.rotation_euler.y = .03*math.sin(t*3+j)
@@ -54,7 +54,7 @@ def s3(T):   # close: mama shows "this year's last rasgulla" and pops it in; bow
         r.hide_render = t > a+.68; r.scale = (1-.4*g,)*3; r.location = (.30-.24*g, -.86-.05*g, 1.40+.3*g)
     return up, lambda t: m.bbox()
 def s4(T):   # BIG GAG 2: tower of 11 empty bowls next to mama, the cat licks one, tumpa deadpan
-    ST.burst("#E65100", "#F57C00"); cam(56, 0, 1.5, 2.8, 3.); u = P("tumpa", -1.05, -.3, 16); m = P("mama", 1.1, .3, -14); m.head.scale = (.98, .91, .9)
+    ST.burst("#E65100", "#F57C00"); cam(56, 0, 1.5, 2.8, 3.); u = P("tumpa", -1.05, -.3, 16); m = P("mama", .95, .3, -16); m.head.scale = (.98, .91, .9)
     B = []
     for i in range(11): b = bowl(False); b.location = (.15, -.35, .002+i*.1); b.rotation_euler = (0, 0, .4*i); B.append(b)
     cat_, h, tl, ar = SE.cat(hat=True); cat_.location = (-.25, -.9, 0); cat_.scale = (.75,)*3; cb = bowl(False); cb.location = (-.05, -1.3, .002); cb.rotation_euler = (.35, 0, 0)
